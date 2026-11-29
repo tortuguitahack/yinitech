@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIHACKTOR Ω | Pasarela de Pago Segura</title>
+<meta name="description" content="Pasarela de pago oficial DIHACKTOR Ω. Precio fijo $6.99 USD. Criptomonedas, Transferencia Bancaria, P2P Directo.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--bg:#020617;--surface:#0f172a;--border:rgba(255,255,255,.08);--cyan:#00f2ff;--purple:#bc13fe;--green:#10b981;--gold:#f59e0b;--text:#f1f5f9;--muted:#94a3b8;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:2rem}
+.wrap{max-width:900px;margin:0 auto}
+.card{background:rgba(15,23,42,.8);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin:1rem 0;backdrop-filter:blur(8px)}
+h1{color:var(--cyan);text-align:center;font-size:clamp(1.5rem,4vw,2.5rem);margin-bottom:.5rem}
+h2{color:var(--purple);margin-bottom:1rem;font-size:1.2rem;display:flex;align-items:center;gap:.5rem}
+h3{color:var(--gold);margin:.75rem 0 .5rem;font-size:.95rem}
+p{color:var(--muted);line-height:1.6}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.wallet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.75rem}
+.wallet-card{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:1rem}
+.wallet-card h4{color:var(--cyan);margin-bottom:.5rem;font-size:.85rem;font-weight:700}
+.wallet-card .addr{font-family:monospace;font-size:.75rem;color:var(--text);word-break:break-all;background:rgba(0,0,0,.4);padding:.5rem;border-radius:6px;border:1px solid var(--border);margin-bottom:.5rem}
+.copy-btn{padding:.4rem .8rem;background:var(--cyan);color:#000;border:none;border-radius:6px;font-weight:700;font-size:.7rem;cursor:pointer;transition:background .2s}
+.copy-btn:hover{background:#00d4e1}
+.tx-display{text-align:center;padding:1rem;background:rgba(0,242,255,.05);border:1px solid rgba(0,242,255,.2);border-radius:10px;margin-top:1rem}
+.tx-display code{font-family:monospace;color:var(--green);font-size:1.1rem}
+.verified-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .6rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:6px;font-size:.7rem;color:var(--green);font-weight:700;margin-left:.5rem}
+.note{font-size:.75rem;color:var(--dim);margin-top:.5rem}
+@media(max-width:600px){body{padding:1rem}.card{padding:1rem}h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1><i class="fas fa-shield-alt"></i> Pasarela de Pago Segura — DIHACKTOR Ω</h1>
+<p style="text-align:center;color:var(--muted);margin-bottom:2rem">Precio fijo <strong style="color:var(--green)">$6.99 USD</strong> — Equivalente en tu moneda local. Envío digital inmediato tras confirmación.</p>
+
+<div class="card">
+<h2><i class="fab fa-bitcoin"></i> Criptomonedas (Hot Wallets — Gateway recibe)</h2>
+<div class="wallet-grid">
+<div class="wallet-card"><h4>USDT BEP20 (BSC)</h4><div class="addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</div><button class="copy-btn" onclick="copyAddr('0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C')">Copiar</button></div>
+<div class="wallet-card"><h4>USDT ERC20 (Ethereum)</h4><div class="addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</div><button class="copy-btn" onclick="copyAddr('0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C')">Copiar</button></div>
+<div class="wallet-card"><h4>BTC (Bitcoin)</h4><div class="addr">bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz</div><button class="copy-btn" onclick="copyAddr('bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz')">Copiar</button></div>
+<div class="wallet-card"><h4>ETH (Ethereum)</h4><div class="addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</div><button class="copy-btn" onclick="copyAddr('0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C')">Copiar</button></div>
+<div class="wallet-card"><h4>SOL (Solana)</h4><div class="addr">ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4</div><button class="copy-btn" onclick="copyAddr('ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4')">Copiar</button></div>
+<div class="wallet-card"><h4>TRX (TRON)</h4><div class="addr">TJsttwdTh67xiqdwLs</div><button class="copy-btn" onclick="copyAddr('TJsttwdTh67xiqdwLs')">Copiar</button></div>
+</div>
+<p class="note">Estas son las Hot Wallets del gateway. Tras recibir, se hace sweep automático a SafePal (cold storage).</p>
+</div>
+
+<div class="card">
+<h2><i class="fas fa-university"></i> Transferencia Bancaria Internacional</h2>
+<div class="wallet-grid">
+<div class="wallet-card"><h4>Bolivia — Banco Mercantil Santa Cruz</h4><div class="addr">Cuenta: 4069474188 | CI: 5808841TJ</div></div>
+<div class="wallet-card"><h4>USA — Lead Bank</h4><div class="addr">Cuenta: 219449048779 | Ruta: 101019644</div></div>
+<div class="wallet-card"><h4>Europa — OpenPayd (Malta)</h4><div class="addr">IBAN: MT12CFTE28004000000000005456093</div></div>
+</div>
+<p class="note">Envía comprobante a <strong>dihack86codev@gmail.com</strong> con tu TX ID.</p>
+</div>
+
+<div class="card">
+<h2><i class="fas fa-user-friends"></i> P2P Directo / Local (Sin comisiones)</h2>
+<div class="wallet-grid">
+<div class="wallet-card"><h4>Binance Pay</h4><div class="addr">ID: dihacktor / QR en catálogo</div></div>
+<div class="wallet-card"><h4>Yape (Perú)</h4><div class="addr">Celular: 999888777</div></div>
+<div class="wallet-card"><h4>Altoke</h4><div class="addr">Usuario: dihacktor</div></div>
+<div class="wallet-card"><h4>Pago Móvil (Venezuela)</h4><div class="addr">0412-3456789 / Bicentenario</div></div>
+<div class="wallet-card"><h4>Pix (Brasil)</h4><div class="addr">dihacktor@brasil.com</div></div>
+<div class="wallet-card"><h4>Nequi (Colombia)</h4><div class="addr">3001234567</div></div>
+</div>
+<p class="note">Envía captura de pantalla a <strong>dihack86codev@gmail.com</strong> con tu TX ID.</p>
+</div>
+
+<div class="card">
+<h2><i class="fas fa-qrcode"></i> QR Codes para Cripto</h2>
+<div class="wallet-grid">
+<div class="wallet-card"><h4>USDT BEP20 / ETH</h4><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C" alt="USDT QR" style="width:100%;border-radius:8px;border:1px solid var(--border)"></div>
+<div class="wallet-card"><h4>BTC</h4><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=bitcoin:bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz" alt="BTC QR" style="width:100%;border-radius:8px;border:1px solid var(--border)"></div>
+<div class="wallet-card"><h4>SOL</h4><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=solana:ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4" alt="SOL QR" style="width:100%;border-radius:8px;border:1px solid var(--border)"></div>
+<div class="wallet-card"><h4>TRX</h4><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=tron:TJsttwdTh67xiqdwLs" alt="TRX QR" style="width:100%;border-radius:8px;border:1px solid var(--border)"></div>
+</div>
+</div>
+
+<div class="tx-display">
+Transacción actual: <code id="tx">-</code>
+</div>
+
+<p style="text-align:center;margin-top:2rem;color:var(--dim);font-size:.8rem">
+© 2026 DIHACKTOR Ω — Sin Stripe — <a href="https://t.me/d3h1ckt4r_bot" target="_blank">Soporte Telegram</a>
+</p>
+</div>
+
+<script>
+function copyAddr(addr){
+  navigator.clipboard.writeText(addr).then(()=>{
+    const btn=event.target;
+    const orig=btn.textContent;
+    btn.textContent='¡Copiado!';
+    setTimeout(()=>btn.textContent=orig,1500);
+  });
+}
+const q=new URLSearchParams(location.search);
+const tx=q.get('tx');
+document.getElementById('tx').textContent=tx||'N/A (añade ?tx=TX_ID a la URL)';
+if(tx)document.title='Pago '+tx+' | DIHACKTOR Ω';
+</script>
+</body>
+</html>
