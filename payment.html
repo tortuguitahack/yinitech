@@ -27,7 +27,8 @@ a:hover{text-decoration:underline}
 .tx-display{text-align:center;padding:1rem;background:rgba(0,242,255,.05);border:1px solid rgba(0,242,255,.2);border-radius:10px;margin-top:1rem}
 .tx-display code{font-family:monospace;color:var(--green);font-size:1.1rem}
 .verified-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .6rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:6px;font-size:.7rem;color:var(--green);font-weight:700;margin-left:.5rem}
-.note{font-size:.75rem;color:var(--dim);margin-top:.5rem}
+.note{font-size:.75rem;color:var(--muted);margin-top:.5rem}
+.qr-img{width:100%;border-radius:8px;border:1px solid var(--border);background:rgba(0,0,0,.2);padding:.5rem}
 @media(max-width:600px){body{padding:1rem}.card{padding:1rem}h1{font-size:1.5rem}}
 </style>
 </head>
@@ -73,12 +74,14 @@ a:hover{text-decoration:underline}
 </div>
 
 <div class="card">
-<h2><i class="fas fa-qrcode"></i> QR Codes para Cripto</h2>
+<h2><i class="fas fa-qrcode"></i> QR Codes para Cripto (Local)</h2>
 <div class="wallet-grid">
-<div class="wallet-card"><h4>USDT BEP20 / ETH</h4><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C" alt="USDT QR" style="width:100%;border-radius:8px;border:1px solid var(--border)"></div>
-<div class="wallet-card"><h4>BTC</h4><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=bitcoin:bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz" alt="BTC QR" style="width:100%;border-radius:8px;border:1px solid var(--border)"></div>
-<div class="wallet-card"><h4>SOL</h4><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=solana:ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4" alt="SOL QR" style="width:100%;border-radius:8px;border:1px solid var(--border)"></div>
-<div class="wallet-card"><h4>TRX</h4><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=tron:TJsttwdTh67xiqdwLs" alt="TRX QR" style="width:100%;border-radius:8px;border:1px solid var(--border)"></div>
+<div class="wallet-card"><h4>USDT BEP20 / ETH</h4><img class="qr-img" src="/qr/USDTBEP20.png" alt="USDT BEP20 QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C'"></div>
+<div class="wallet-card"><h4>BTC</h4><img class="qr-img" src="/qr/BTC NATIVE.png" alt="BTC QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=bitcoin:bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz'"></div>
+<div class="wallet-card"><h4>SOL</h4><img class="qr-img" src="/qr/SOLANA.png" alt="SOL QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=solana:ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4'"></div>
+<div class="wallet-card"><h4>TRX</h4><img class="qr-img" src="/qr/TRON.png" alt="TRX QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=tron:TJsttwdTh67xiqdwLs'"></div>
+<div class="wallet-card"><h4>USDT ERC20</h4><img class="qr-img" src="/qr/USDT_ERC20.png" alt="USDT ERC20 QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C'"></div>
+<div class="wallet-card"><h4>BNB / OPBNB</h4><img class="qr-img" src="/qr/BNB_opbnb.png" alt="BNB QR" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C'"></div>
 </div>
 </div>
 
@@ -86,7 +89,7 @@ a:hover{text-decoration:underline}
 Transacción actual: <code id="tx">-</code>
 </div>
 
-<p style="text-align:center;margin-top:2rem;color:var(--dim);font-size:.8rem">
+<p style="text-align:center;margin-top:2rem;color:var(--muted);font-size:.8rem">
 © 2026 DIHACKTOR Ω — Sin Stripe — <a href="https://t.me/d3h1ckt4r_bot" target="_blank">Soporte Telegram</a>
 </p>
 </div>

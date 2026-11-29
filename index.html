@@ -295,11 +295,14 @@ function renderProducts(filter='all'){
 // ================= CHECKOUT - Redirect to Payment Gateway =================
 function initPurchase(name,price){
   const tx_id='TX_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  // Store in sessionStorage for payment-gateway.html to read
+  // Generate product key for catalog lookup
+  const productKey = name.toLowerCase().replace(/[^a-z0-9]/g,'-').substring(0,50);
+  // Store in sessionStorage for payment-gateway.html AND access.html to read
   sessionStorage.setItem('pendingPurchase',JSON.stringify({
     name:name,
     price:price,
     tx_id:tx_id,
+    product_key:productKey,
     timestamp:Date.now(),
     country:state.country,
     lang:state.lang

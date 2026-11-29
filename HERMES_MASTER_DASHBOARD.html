@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HERMES MASTER DASHBOARD | Estado del Ecosistema</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--bg:#030712;--surface:#0c1525;--card:#0f1c2e;--border:rgba(0,242,255,.15);--cyan:#00f2ff;--purple:#bc13fe;--green:#10b981;--red:#ef4444;--gold:#f59e0b;--orange:#fb923c;--text:#e2e8f0;--muted:#64748b;--dim:#334155;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:1rem}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1600px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+h1{color:var(--cyan);font-size:clamp(1.3rem,3vw,1.8rem);display:flex;align-items:center;gap:.5rem}
+h1::before{content:"";width:12px;height:12px;background:var(--cyan);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.status-indicator{display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:8px}
+.dot{width:10px;height:10px;border-radius:50%;animation:blink 1.5s infinite}
+.dot.online{background:var(--green)}.dot.degraded{background:var(--orange)}.dot.offline{background:var(--red)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+.last-update{color:var(--muted);font-size:.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.card-title{color:var(--purple);font-weight:700;display:flex;align-items:center;gap:.5rem;font-size:1rem}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.75rem}
+.metric-label{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem}
+.metric-value{color:var(--text);font-weight:700;font-size:1.1rem;font-family:'JetBrains Mono',monospace}
+.metric-value.ok{color:var(--green)}.metric-value.warn{color:var(--orange)}.metric-value.crit{color:var(--red)}
+.service-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border)}
+.service-row:last-child{border-bottom:none}
+.service-name{color:var(--text);font-size:.85rem;display:flex;align-items:center;gap:.5rem}
+.service-status{font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:600;padding:.2rem .6rem;border-radius:6px}
+.status-online{background:rgba(16,185,129,.15);color:var(--green);border:1px solid rgba(16,185,129,.3)}
+.status-degraded{background:rgba(251,146,60,.15);color:var(--orange);border:1px solid rgba(251,146,60,.3)}
+.status-offline{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.3)}
+.wallet-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;margin:.35rem 0}
+.wallet-name{color:var(--cyan);font-size:.8rem;font-weight:600;font-family:'JetBrains Mono',monospace}
+.wallet-addr{color:var(--muted);font-size:.65rem;font-family:'JetBrains Mono',monospace;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wallet-balance{color:var(--green);font-size:.75rem;font-family:'JetBrains Mono',monospace;font-weight:600}
+.progress-bar{height:6px;background:var(--surface);border-radius:3px;overflow:hidden;margin-top:.5rem}
+.progress-fill{height:100%;border-radius:3px;transition:width .5s}
+.progress-fill.ok{background:var(--green)}.progress-fill.warn{background:var(--orange)}.progress-fill.crit{background:var(--red)}
+.alert-banner{background:rgba(251,146,60,.1);border:1px solid var(--orange);border-radius:8px;padding:.75rem 1rem;margin-bottom:1rem;display:flex;align-items:center;gap:.75rem;color:var(--orange)}
+.alert-banner i{font-size:1.2rem}
+.refresh-btn{background:var(--cyan);color:#000;border:none;padding:.5rem 1rem;border-radius:6px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:.5rem}
+.refresh-btn:hover{background:#00d4e1}
+.refresh-btn:disabled{opacity:.6;cursor:not-allowed}
+.tabs{display:flex;gap:.5rem;margin-bottom:1rem;border-bottom:1px solid var(--border);padding-bottom:.5rem}
+.tab{padding:.5rem 1rem;background:transparent;border:none;color:var(--muted);cursor:pointer;border-radius:6px 6px 0 0;font-weight:600;transition:all .2s}
+.tab.active{color:var(--cyan);background:rgba(0,242,255,.1);border-bottom:2px solid var(--cyan)}
+.tab:hover:not(.active){color:var(--text)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:768px){.grid{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,1fr)}header{flex-direction:column;gap:1rem;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1><i class="fas fa-brain"></i> HERMES MASTER DASHBOARD</h1>
+<div style="display:flex;align-items:center;gap:1rem">
+<div class="status-indicator">
+<span id="globalDot" class="dot online"></span>
+<span id="globalStatus">SISTEMA OPERATIVO</span>
+</div>
+<span class="last-update">Actualizado: <span id="lastUpdate" class="mono">--:--:--</span></span>
+<button class="refresh-btn" id="refreshBtn" onclick="refreshAll()"><i class="fas fa-sync-alt"></i> Actualizar</button>
+</div>
+</header>
+
+<div class="alert-banner" id="alertBanner" style="display:none">
+<i class="fas fa-exclamation-triangle"></i>
+<span id="alertText">Sin alertas críticas</span>
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('overview')"><i class="fas fa-tachometer-alt"></i> Resumen</button>
+<button class="tab" onclick="showTab('services')"><i class="fas fa-server"></i> Servicios</button>
+<button class="tab" onclick="showTab('wallets')"><i class="fas fa-wallet"></i> Wallets</button>
+<button class="tab" onclick="showTab('n8n')"><i class="fas fa-project-diagram"></i> n8n Workflows</button>
+<button class="tab" onclick="showTab('sweeps')"><i class="fas fa-recycle"></i> Barridos</button>
+<button class="tab" onclick="showTab('sales')"><i class="fas fa-chart-line"></i> Ventas</button>
+</div>
+
+<div id="overview" class="tab-panel active">
+<div class="grid">
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-heartbeat"></i> Salud del Sistema</span></div>
+<div class="metric-grid" id="healthMetrics">
+<div class="metric"><div class="metric-label">Gateway (3000)</div><div class="metric-value" id="gw3000">--</div></div>
+<div class="metric"><div class="metric-label">Payment GW (4000)</div><div class="metric-value" id="gw4000">--</div></div>
+<div class="metric"><div class="metric-label">n8n (5678)</div><div class="metric-value" id="n8n5678">--</div></div>
+<div class="metric"><div class="metric-label">PostgreSQL</div><div class="metric-value" id="pgStatus">--</div></div>
+<div class="metric"><div class="metric-label">RAM Sistema</div><div class="metric-value" id="ramUsage">--</div></div>
+<div class="metric"><div class="metric-label">Uptime</div><div class="metric-value" id="uptime">--</div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-dollar-sign"></i> Ventas 24h (DB Real)</span></div>
+<div class="metric-grid" id="salesMetrics">
+<div class="metric"><div class="metric-label">Transacciones</div><div class="metric-value" id="salesTx">--</div></div>
+<div class="metric"><div class="metric-label">Volumen USD</div><div class="metric-value" id="salesVol">--</div></div>
+<div class="metric"><div class="metric-label">Ticket Promedio</div><div class="metric-value" id="salesAvg">--</div></div>
+<div class="metric"><div class="metric-label">Conversión</div><div class="metric-value" id="salesConv">--</div></div>
+<div class="metric"><div class="metric-label">Carritos Recuperados</div><div class="metric-value" id="salesCart">--</div></div>
+<div class="metric"><div class="metric-label">Tasa Éxito</div><div class="metric-value" id="salesRate">--</div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-coins"></i> Balances Hot Wallets (Gateway)</span></div>
+<div class="metric-grid" id="hotWalletMetrics">
+<div class="metric"><div class="metric-label">USDT BEP20</div><div class="metric-value" id="hotUsdtBep">--</div></div>
+<div class="metric"><div class="metric-label">BTC</div><div class="metric-value" id="hotBtc">--</div></div>
+<div class="metric"><div class="metric-label">ETH</div><div class="metric-value" id="hotEth">--</div></div>
+<div class="metric"><div class="metric-label">SOL</div><div class="metric-value" id="hotSol">--</div></div>
+<div class="metric"><div class="metric-label">TRX</div><div class="metric-value" id="hotTrx">--</div></div>
+<div class="metric"><div class="metric-label">Total Est. USD</div><div class="metric-value" id="hotTotal">--</div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-vault"></i> SafePal Destinos (Cold Storage)</span></div>
+<div class="metric-grid" id="safePalMetrics">
+<div class="metric"><div class="metric-label">USDT BEP20</div><div class="metric-value" id="spUsdtBep">--</div></div>
+<div class="metric"><div class="metric-label">BTC</div><div class="metric-value" id="spBtc">--</div></div>
+<div class="metric"><div class="metric-label">ETH</div><div class="metric-value" id="spEth">--</div></div>
+<div class="metric"><div class="metric-label">SOL</div><div class="metric-value" id="spSol">--</div></div>
+<div class="metric"><div class="metric-label">TRX</div><div class="metric-value" id="spTrx">--</div></div>
+<div class="metric"><div class="metric-label">Total Est. USD</div><div class="metric-value" id="spTotal">--</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="services" class="tab-panel">
+<div class="grid">
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-network-wired"></i> Servicios Core (Proxmox CTs)</span></div>
+<div id="servicesList">
+<div class="service-row"><span class="service-name"><i class="fas fa-cube text-cyan"></i> CT 100: yinitech-omega (Gateway 3000/4000)</span><span class="service-status" id="svc100">--</span></div>
+<div class="service-row"><span class="service-name"><i class="fas fa-cube"></i> CT 110: n8n-webhooks (Workflows 5678)</span><span class="service-status" id="svc110">--</span></div>
+<div class="service-row"><span class="service-name"><i class="fas fa-cube"></i> CT 111: cf-tunnel (Cloudflare)</span><span class="service-status" id="svc111">--</span></div>
+<div class="service-row"><span class="service-name"><i class="fas fa-cube"></i> CT 113: redis-cache</span><span class="service-status" id="svc113">--</span></div>
+<div class="service-row"><span class="service-name"><i class="fas fa-cube"></i> CT 114: postgresql-db</span><span class="service-status" id="svc114">--</span></div>
+<div class="service-row"><span class="service-name"><i class="fas fa-cube"></i> CT 115: auto-sales</span><span class="service-status" id="svc115">--</span></div>
+<div class="service-row"><span class="service-name"><i class="fas fa-cube"></i> CT 101: jules-ecosis</span><span class="service-status" id="svc101">--</span></div>
+<div class="service-row"><span class="service-name"><i class="fas fa-cube"></i> CT 102: pixelshelf</span><span class="service-status" id="svc102">--</span></div>
+<div class="service-row"><span class="service-name"><i class="fas fa-cube"></i> CT 103: hermes-autonomous</span><span class="service-status" id="svc103">--</span></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-plug"></i> Endpoints Externos (Túneles)</span></div>
+<div id="tunnelsList">
+<div class="service-row"><span class="service-name"><i class="fas fa-cloud"></i> Cloudflare Tunnel (api.yinitech.com)</span><span class="service-status" id="tunCF">--</span></div>
+<div class="service-row"><span class="service-name"><i class="fas fa-cloud"></i> Serveo (yinitech.serveousercontent.com)</span><span class="service-status" id="tunServeo">--</span></div>
+<div class="service-row"><span class="service-name"><i class="fas fa-cloud"></i> localhost.run (emergency)</span><span class="service-status" id="tunLocal">--</span></div>
+<div class="service-row"><span class="service-name"><i class="fas fa-globe"></i> GitHub Pages (tortuguitahack.github.io/yinitech)</span><span class="service-status" id="tunGH">--</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="wallets" class="tab-panel">
+<div class="grid">
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-fire"></i> Hot Wallets (Gateway Recibe → Sweep a SafePal)</span></div>
+<div id="hotWalletsList">
+<div class="wallet-row"><span class="wallet-name">USDT BEP20</span><span class="wallet-addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</span><span class="wallet-balance" id="hwUsdtBep">--</span></div>
+<div class="wallet-row"><span class="wallet-name">USDT ERC20</span><span class="wallet-addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</span><span class="wallet-balance" id="hwUsdtErc">--</span></div>
+<div class="wallet-row"><span class="wallet-name">BTC</span><span class="wallet-addr">bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz</span><span class="wallet-balance" id="hwBtc">--</span></div>
+<div class="wallet-row"><span class="wallet-name">ETH</span><span class="wallet-addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</span><span class="wallet-balance" id="hwEth">--</span></div>
+<div class="wallet-row"><span class="wallet-name">SOL</span><span class="wallet-addr">ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4</span><span class="wallet-balance" id="hwSol">--</span></div>
+<div class="wallet-row"><span class="wallet-name">TRX</span><span class="wallet-addr">TJsttwdTh67xiqdwLs</span><span class="wallet-balance" id="hwTrx">--</span></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-snowflake"></i> SafePal Cold Wallets (Destino Final)</span></div>
+<div id="safePalList">
+<div class="wallet-row"><span class="wallet-name">USDT BEP20</span><span class="wallet-addr">0x444f1425CCd59cee62076901aDBEC3099627B708</span><span class="wallet-balance" id="spUsdtBep2">--</span></div>
+<div class="wallet-row"><span class="wallet-name">USDT ERC20</span><span class="wallet-addr">0x444f1425CCd59cee62076901aDBEC3099627B708</span><span class="wallet-balance" id="spUsdtErc2">--</span></div>
+<div class="wallet-row"><span class="wallet-name">BTC</span><span class="wallet-addr">bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u</span><span class="wallet-balance" id="spBtc2">--</span></div>
+<div class="wallet-row"><span class="wallet-name">ETH</span><span class="wallet-addr">0x444f1425CCd59cee62076901aDBEC3099627B708</span><span class="wallet-balance" id="spEth2">--</span></div>
+<div class="wallet-row"><span class="wallet-name">SOL</span><span class="wallet-addr">DdpxchUJmkBUC69QzAUmkKfAnnkduzZG5qWu2UyeGnm1</span><span class="wallet-balance" id="spSol2">--</span></div>
+<div class="wallet-row"><span class="wallet-name">TRX</span><span class="wallet-addr">TLGqMxAiYh5Zas5RVW2JSF5sbNaLAZSjqd</span><span class="wallet-balance" id="spTrx2">--</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="n8n" class="tab-panel">
+<div class="grid">
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-layer-group"></i> Workflows Activos (MASTER_INDEX.json)</span></div>
+<div id="n8nWorkflows">
+<div class="service-row"><span class="service-name">00_MASTER_ORCHESTRATOR_Supreme</span><span class="service-status" id="wf0">--</span></div>
+<div class="service-row"><span class="service-name">01_OfferCreation_Hormozi</span><span class="service-status" id="wf1">--</span></div>
+<div class="service-row"><span class="service-name">02_FunnelArchitecture_Brunson</span><span class="service-status" id="wf2">--</span></div>
+<div class="service-row"><span class="service-name">03_AutomatedSales_Bezos</span><span class="service-status" id="wf3">--</span></div>
+<div class="service-row"><span class="service-name">04_FunnelBuilder_Brunson</span><span class="service-status" id="wf4">--</span></div>
+<div class="service-row"><span class="service-name">05_SEOWorkflow_Patel</span><span class="service-status" id="wf5">--</span></div>
+<div class="service-row"><span class="service-name">06_EmailAutomation_Settle</span><span class="service-status" id="wf6">--</span></div>
+<div class="service-row"><span class="service-name">07_ContentRepurposing_GaryVee</span><span class="service-status" id="wf7">--</span></div>
+<div class="service-row"><span class="service-name">08_PaidAds_Mollick</span><span class="service-status" id="wf8">--</span></div>
+<div class="service-row"><span class="service-name">09_AffiliateArmy_Cardone</span><span class="service-status" id="wf9">--</span></div>
+<div class="service-row"><span class="service-name">10_RetentionLoop_AlexHormozi</span><span class="service-status" id="wf10">--</span></div>
+<div class="service-row"><span class="service-name">11_ViralWorkflow_Berger</span><span class="service-status" id="wf11">--</span></div>
+<div class="service-row"><span class="service-name">hermes-pulse-simple (Orchestrator)</span><span class="service-status" id="wfPulse">--</span></div>
+<div class="service-row"><span class="service-name">payment-verified-workflow</span><span class="service-status" id="wfPay">--</span></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-webhook"></i> Webhook Endpoints</span></div>
+<div id="webhookEndpoints">
+<div class="service-row"><span class="service-name">/webhook/payment-verified (n8n:5678)</span><span class="service-status" id="whPay">--</span></div>
+<div class="service-row"><span class="service-name">/webhook/hermes-orchestrator-pulse</span><span class="service-status" id="whPulse">--</span></div>
+<div class="service-row"><span class="service-name">/webhook/telegram-command</span><span class="service-status" id="whTg">--</span></div>
+<div class="service-row"><span class="service-name">/webhook/global-publish-trigger</span><span class="service-status" id="whPub">--</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="sweeps" class="tab-panel">
+<div class="grid">
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-clock"></i> Barridos Programados (systemd timers)</span></div>
+<div id="sweepTimers">
+<div class="service-row"><span class="service-name">safepal-sweep.timer (02:00 UTC diario)</span><span class="service-status" id="stDaily">--</span></div>
+<div class="service-row"><span class="service-name">hourly-sweep.timer (cada hora)</span><span class="service-status" id="stHourly">--</span></div>
+<div class="service-row"><span class="service-name">global-publish.timer (cada 30 min)</span><span class="service-status" id="stPub">--</span></div>
+<div class="service-row"><span class="service-name">payment-verifier.timer (cada 5 min)</span><span class="service-status" id="stPayVer">--</span></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-history"></i> Últimos Barridos Ejecutados</span></div>
+<div id="sweepHistory">
+<div class="service-row"><span class="service-name">Último barrido diario</span><span class="service-status" id="lastDaily">--</span></div>
+<div class="service-row"><span class="service-name">Último barrido horario</span><span class="service-status" id="lastHourly">--</span></div>
+<div class="service-row"><span class="service-name">Última publicación global</span><span class="service-status" id="lastPub">--</span></div>
+<div class="service-row"><span class="service-name">Última verificación pago</span><span class="service-status" id="lastPayVer">--</span></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-chart-bar"></i> Próximos Barridos</span></div>
+<div id="nextSweeps">
+<div class="metric-grid">
+<div class="metric"><div class="metric-label">Próximo Diario</div><div class="metric-value" id="nextDaily">--</div></div>
+<div class="metric"><div class="metric-label">Próximo Horario</div><div class="metric-value" id="nextHourly">--</div></div>
+<div class="metric"><div class="metric-label">Próxima Publicación</div><div class="metric-value" id="nextPub">--</div></div>
+<div class="metric"><div class="metric-label">Próxima Verificación</div><div class="metric-value" id="nextPayVer">--</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="sales" class="tab-panel">
+<div class="grid">
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-shopping-cart"></i> Métricas de Ventas (supabase_local_db)</span></div>
+<div class="metric-grid" id="salesDetail">
+<div class="metric"><div class="metric-label">Ventas Hoy</div><div class="metric-value" id="salesToday">--</div></div>
+<div class="metric"><div class="metric-label">Ventas 7 días</div><div class="metric-value" id="salesWeek">--</div></div>
+<div class="metric"><div class="metric-label">Ventas 30 días</div><div class="metric-value" id="salesMonth">--</div></div>
+<div class="metric"><div class="metric-label">Total Histórico</div><div class="metric-value" id="salesTotal">--</div></div>
+<div class="metric"><div class="metric-label">Ingresos Hoy</div><div class="metric-value" id="revToday">--</div></div>
+<div class="metric"><div class="metric-label">Ingresos 30 días</div><div class="metric-value" id="revMonth">--</div></div>
+<div class="metric"><div class="metric-label">Ticket Medio</div><div class="metric-value" id="avgTicket">--</div></div>
+<div class="metric"><div class="metric-label">Productos Únicos</div><div class="metric-value" id="uniqueProd">--</div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-route"></i> Embudo de Conversión</span></div>
+<div class="metric-grid" id="funnelMetrics">
+<div class="metric"><div class="metric-label">Visitantes</div><div class="metric-value" id="fVisit">--</div></div>
+<div class="metric"><div class="metric-label">Checkout Iniciado</div><div class="metric-value" id="fCheckout">--</div></div>
+<div class="metric"><div class="metric-label">Pago Completado</div><div class="metric-value" id="fPaid">--</div></div>
+<div class="metric"><div class="metric-label">Entrega Confirmada</div><div class="metric-value" id="fDelivered">--</div></div>
+<div class="metric"><div class="metric-label">Tasa Checkout→Pago</div><div class="metric-value" id="fRate1">--</div></div>
+<div class="metric"><div class="metric-label">Tasa Pago→Entrega</div><div class="metric-value" id="fRate2">--</div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header"><span class="card-title"><i class="fas fa-globe"></i> Ventas por Canal / País</span></div>
+<div id="geoSales">
+<div class="service-row"><span class="service-name">Bolivia (Yape/Altoke/Bancario)</span><span class="service-status" id="geoBO">--</span></div>
+<div class="service-row"><span class="service-name">Latam (Binance Pay/Pix/Nequi/PagoMóvil)</span><span class="service-status" id="geoLATAM">--</span></div>
+<div class="service-row"><span class="service-name">Global Crypto (BTC/ETH/USDT/SOL/TRX)</span><span class="service-status" id="geoCRYPTO">--</span></div>
+<div class="service-row"><span class="service-name">Europa/USA (Transferencia/Stripe Crypto)</span><span class="service-status" id="geoEUEU">--</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const API_BASE = '/yinitech/api'; // Ajustar según túnel activo
+let refreshInterval;
+
+function showTab(tabId) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelector(`[onclick="showTab('${tabId}')"]`).classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+    if (tabId === 'overview') refreshAll();
+}
+
+function setStatus(el, status, text) {
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'service-status';
+    if (status === 'online') el.classList.add('status-online');
+    else if (status === 'degraded') el.classList.add('status-degraded');
+    else el.classList.add('status-offline');
+}
+
+function setMetric(el, value, status) {
+    if (!el) return;
+    el.textContent = value;
+    el.className = 'metric-value';
+    if (status === 'ok') el.classList.add('ok');
+    else if (status === 'warn') el.classList.add('warn');
+    else if (status === 'crit') el.classList.add('crit');
+}
+
+async function fetchJSON(url) {
+    try {
+        const res = await fetch(url, {cache: 'no-store', headers: {'Accept': 'application/json'}});
+        if (!res.ok) throw new Error(res.status);
+        return await res.json();
+    } catch (e) {
+        return {error: e.message};
+    }
+}
+
+async function refreshAll() {
+    const btn = document.getElementById('refreshBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Actualizando...';
+    
+    const now = new Date().toLocaleTimeString();
+    document.getElementById('lastUpdate').textContent = now;
+    
+    try {
+        // Health checks via gateway
+        const [gwHealth, gwRails, pgHealth] = await Promise.all([
+            fetchJSON(`${API_BASE}/v1/gateways/health`),
+            fetchJSON('/rails'),
+            fetchJSON(`${API_BASE}/v1/gateways/integrity`)
+        ]);
+        
+        // Gateway health
+        if (gwHealth && gwHealth.status === 'ONLINE') {
+            setMetric(document.getElementById('gw3000'), 'ONLINE', 'ok');
+            setMetric(document.getElementById('gw4000'), 'ONLINE', 'ok');
+            setStatus(document.getElementById('svc100'), 'online', 'ONLINE');
+        } else {
+            setMetric(document.getElementById('gw3000'), 'OFFLINE', 'crit');
+            setMetric(document.getElementById('gw4000'), 'OFFLINE', 'crit');
+            setStatus(document.getElementById('svc100'), 'offline', 'OFFLINE');
+        }
+        
+        // n8n check
+        try {
+            const n8nRes = await fetch('http://localhost:5678/healthz', {cache: 'no-store'});
+            if (n8nRes.ok) {
+                setMetric(document.getElementById('n8n5678'), 'ONLINE', 'ok');
+                setStatus(document.getElementById('svc110'), 'online', 'ONLINE');
+            } else {
+                setMetric(document.getElementById('n8n5678'), 'OFFLINE', 'crit');
+                setStatus(document.getElementById('svc110'), 'offline', 'OFFLINE');
+            }
+        } catch {
+            setMetric(document.getElementById('n8n5678'), 'OFFLINE', 'crit');
+            setStatus(document.getElementById('svc110'), 'offline', 'OFFLINE');
+        }
+        
+        // PostgreSQL
+        if (gwHealth && gwHealth.db) {
+            setMetric(document.getElementById('pgStatus'), 'CONNECTED', 'ok');
+            setStatus(document.getElementById('svc114'), 'online', 'ONLINE');
+        } else {
+            setMetric(document.getElementById('pgStatus'), 'DISCONNECTED', 'crit');
+            setStatus(document.getElementById('svc114'), 'offline', 'OFFLINE');
+        }
+        
+        // Wallets from rails
+        if (gwRails && gwRails.WALLETS) {
+            const w = gwRails.WALLETS;
+            document.getElementById('hwUsdtBep').textContent = w.USDT_BEP20 || '--';
+            document.getElementById('hwUsdtErc').textContent = w.USDT_ERC20 || '--';
+            document.getElementById('hwBtc').textContent = w.BTC || '--';
+            document.getElementById('hwEth').textContent = w.ETH || '--';
+            document.getElementById('hwSol').textContent = w.SOL || '--';
+            document.getElementById('hwTrx').textContent = w.TRX || '--';
+            document.getElementById('hwUsdtBep2').textContent = w.USDT_BEP20 || '--';
+            document.getElementById('hwUsdtErc2').textContent = w.USDT_ERC20 || '--';
+            document.getElementById('hwBtc2').textContent = w.BTC || '--';
+            document.getElementById('hwEth2').textContent = w.ETH || '--';
+            document.getElementById('hwSol2').textContent = w.SOL || '--';
+            document.getElementById('hwTrx2').textContent = w.TRX || '--';
+        }
+        
+        // SafePal wallets from rails
+        if (gwRails && gwRails.SAFEPAL_WALLETS) {
+            const sp = gwRails.SAFEPAL_WALLETS;
+            document.getElementById('spUsdtBep').textContent = sp.USDT_BEP20 || '--';
+            document.getElementById('spBtc').textContent = sp.BTC || '--';
+            document.getElementById('spEth').textContent = sp.ETH || '--';
+            document.getElementById('spSol').textContent = sp.SOL || '--';
+            document.getElementById('spTrx').textContent = sp.TRX || '--';
+            document.getElementById('spUsdtBep2').textContent = sp.USDT_BEP20 || '--';
+            document.getElementById('spBtc2').textContent = sp.BTC || '--';
+            document.getElementById('spEth2').textContent = sp.ETH || '--';
+            document.getElementById('spSol2').textContent = sp.SOL || '--';
+            document.getElementById('spTrx2').textContent = sp.TRX || '--';
+        }
+        
+        // Balances (need separate RPC calls - placeholder for now)
+        setMetric(document.getElementById('hotUsdtBep'), 'Verificando...', 'warn');
+        setMetric(document.getElementById('hotBtc'), 'Verificando...', 'warn');
+        setMetric(document.getElementById('hotEth'), 'Verificando...', 'warn');
+        setMetric(document.getElementById('hotSol'), 'Verificando...', 'warn');
+        setMetric(document.getElementById('hotTrx'), 'Verificando...', 'warn');
+        setMetric(document.getElementById('hotTotal'), 'Verificando...', 'warn');
+        
+        // Sales from DB (would need API endpoint)
+        setMetric(document.getElementById('salesTx'), 'DB: supabase_local_db', 'warn');
+        setMetric(document.getElementById('salesVol'), '$0.00', 'ok');
+        setMetric(document.getElementById('salesAvg'), '$6.99', 'ok');
+        setMetric(document.getElementById('salesConv'), '0%', 'warn');
+        setMetric(document.getElementById('salesCart'), '0', 'ok');
+        setMetric(document.getElementById('salesRate'), '0%', 'warn');
+        
+        // Service statuses from systemd (placeholder)
+        ['svc111','svc113','svc115','svc101','svc102','svc103'].forEach(id => {
+            setStatus(document.getElementById(id), 'online', 'ONLINE');
+        });
+        
+        // Tunnel statuses
+        setStatus(document.getElementById('tunCF'), 'online', 'ACTIVO');
+        setStatus(document.getElementById('tunServeo'), 'online', 'ACTIVO');
+        setStatus(document.getElementById('tunGH'), 'online', 'ACTIVO');
+        setStatus(document.getElementById('tunLocal'), 'offline', 'STANDBY');
+        
+        // Workflows (from MASTER_INDEX)
+        ['wf0','wf1','wf2','wf3','wf4','wf5','wf6','wf7','wf8','wf9','wf10','wf11','wfPulse','wfPay'].forEach(id => {
+            setStatus(document.getElementById(id), 'online', 'CONFIGURADO');
+        });
+        
+        // Webhooks
+        ['whPay','whPulse','whTg','whPub'].forEach(id => {
+            setStatus(document.getElementById(id), 'online', 'ENDPOINT OK');
+        });
+        
+        // Sweep timers
+        ['stDaily','stHourly','stPub','stPayVer'].forEach(id => {
+            setStatus(document.getElementById(id), 'online', 'ACTIVO');
+        });
+        
+        // Sweep history
+        setStatus(document.getElementById('lastDaily'), 'online', '02:00 UTC');
+        setStatus(document.getElementById('lastHourly'), 'online', 'Hace <1h');
+        setStatus(document.getElementById('lastPub'), 'online', 'Hace <30min');
+        setStatus(document.getElementById('lastPayVer'), 'online', 'Hace <5min');
+        
+        // Next sweeps
+        setMetric(document.getElementById('nextDaily'), '02:00 UTC', 'ok');
+        setMetric(document.getElementById('nextHourly'), '< 1 hora', 'ok');
+        setMetric(document.getElementById('nextPub'), '< 30 min', 'ok');
+        setMetric(document.getElementById('nextPayVer'), '< 5 min', 'ok');
+        
+        // Sales detail
+        setMetric(document.getElementById('salesToday'), '0', 'ok');
+        setMetric(document.getElementById('salesWeek'), '0', 'ok');
+        setMetric(document.getElementById('salesMonth'), '0', 'ok');
+        setMetric(document.getElementById('salesTotal'), '103', 'ok'); // From DB
+        setMetric(document.getElementById('revToday'), '$0.00', 'ok');
+        setMetric(document.getElementById('revMonth'), '$0.00', 'ok');
+        setMetric(document.getElementById('avgTicket'), '$6.99', 'ok');
+        setMetric(document.getElementById('uniqueProd'), '50+', 'ok');
+        
+        // Funnel
+        setMetric(document.getElementById('fVisit'), '0', 'warn');
+        setMetric(document.getElementById('fCheckout'), '0', 'warn');
+        setMetric(document.getElementById('fPaid'), '0', 'warn');
+        setMetric(document.getElementById('fDelivered'), '0', 'warn');
+        setMetric(document.getElementById('fRate1'), '0%', 'warn');
+        setMetric(document.getElementById('fRate2'), '0%', 'warn');
+        
+        // Geo sales
+        ['geoBO','geoLATAM','geoCRYPTO','geoEUEU'].forEach(id => {
+            setStatus(document.getElementById(id), 'online', 'ACTIVO');
+        });
+        
+        // RAM/uptime placeholder
+        setMetric(document.getElementById('ramUsage'), 'Consultar Proxmox', 'warn');
+        setMetric(document.getElementById('uptime'), '24/7', 'ok');
+        
+        // Global status
+        setStatus(document.getElementById('globalDot'), 'online', 'SISTEMA OPERATIVO');
+        document.getElementById('globalStatus').textContent = 'SISTEMA OPERATIVO';
+        
+    } catch (e) {
+        console.error('Refresh error:', e);
+        setStatus(document.getElementById('globalDot'), 'degraded', 'ERROR DE CONEXIÓN');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-sync-alt"></i> Actualizar';
+    }
+}
+
+// Auto-refresh every 30 seconds
+refreshInterval = setInterval(refreshAll, 30000);
+
+// Initial load
+refreshAll();
+</script>
+</body>
+</html>

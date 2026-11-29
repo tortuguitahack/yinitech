@@ -35,6 +35,7 @@ h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;font-family:'Space Grotesk
 .wallet-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
 .wallet-card h4{color:var(--cyan);margin-bottom:.5rem;font-size:.8rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
 .wallet-card .addr{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text);word-break:break-all;background:rgba(0,0,0,.4);padding:.5rem;border-radius:8px;border:1px solid var(--border);margin-bottom:.75rem}
+.wallet-card .qr-img{width:100%;max-width:200px;border-radius:8px;border:1px solid var(--border);background:#000;margin:.5rem 0;display:block}
 .wallet-actions{display:flex;gap:.5rem}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:8px;font-weight:700;font-size:.7rem;text-decoration:none;transition:all .2s;border:none;cursor:pointer}
 .btn-primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000}
@@ -193,49 +194,64 @@ h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;font-family:'Space Grotesk
 <div class="wallet-card">
 <h4><i class="fab fa-ethereum"></i> USDT BEP20 (BSC)</h4>
 <div class="addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</div>
+<img class="qr-img" src="qr/USDTBEP20.png" alt="USDT BEP20 QR" loading="lazy">
 <div class="wallet-actions">
 <button class="btn btn-primary" onclick="copyAddr('0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C')"><i class="fas fa-copy"></i> Copiar</button>
-<button class="btn btn-ghost" onclick="showQR('0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C','USDT BEP20')"><i class="fas fa-qrcode"></i> QR</button>
+<button class="btn btn-ghost" onclick="showLocalQR('USDTBEP20.png','USDT BEP20')"><i class="fas fa-qrcode"></i> Ver QR</button>
 </div>
 </div>
 <div class="wallet-card">
 <h4><i class="fab fa-ethereum"></i> USDT ERC20 (Ethereum)</h4>
 <div class="addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</div>
+<img class="qr-img" src="qr/USDT_ERC20.png" alt="USDT ERC20 QR" loading="lazy">
 <div class="wallet-actions">
 <button class="btn btn-primary" onclick="copyAddr('0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C')"><i class="fas fa-copy"></i> Copiar</button>
-<button class="btn btn-ghost" onclick="showQR('0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C','USDT ERC20')"><i class="fas fa-qrcode"></i> QR</button>
+<button class="btn btn-ghost" onclick="showLocalQR('USDT_ERC20.png','USDT ERC20')"><i class="fas fa-qrcode"></i> Ver QR</button>
 </div>
 </div>
 <div class="wallet-card">
 <h4><i class="fab fa-bitcoin"></i> BTC (Bitcoin)</h4>
 <div class="addr">bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz</div>
+<img class="qr-img" src="qr/BTC NATIVE.png" alt="BTC QR" loading="lazy">
 <div class="wallet-actions">
 <button class="btn btn-primary" onclick="copyAddr('bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz')"><i class="fas fa-copy"></i> Copiar</button>
-<button class="btn btn-ghost" onclick="showQR('bitcoin:bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz?amount=0.0001','BTC')"><i class="fas fa-qrcode"></i> QR</button>
+<button class="btn btn-ghost" onclick="showLocalQR('BTC NATIVE.png','BTC')"><i class="fas fa-qrcode"></i> Ver QR</button>
 </div>
 </div>
 <div class="wallet-card">
 <h4><i class="fab fa-ethereum"></i> ETH (Ethereum)</h4>
 <div class="addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</div>
+<img class="qr-img" src="qr/ETH_ERC20.png" alt="ETH QR" loading="lazy">
 <div class="wallet-actions">
 <button class="btn btn-primary" onclick="copyAddr('0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C')"><i class="fas fa-copy"></i> Copiar</button>
-<button class="btn btn-ghost" onclick="showQR('0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C','ETH')"><i class="fas fa-qrcode"></i> QR</button>
+<button class="btn btn-ghost" onclick="showLocalQR('ETH_ERC20.png','ETH')"><i class="fas fa-qrcode"></i> Ver QR</button>
 </div>
 </div>
 <div class="wallet-card">
 <h4><i class="fab fa-solar-panel"></i> SOL (Solana)</h4>
 <div class="addr">ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4</div>
+<img class="qr-img" src="qr/SOLANA.png" alt="SOL QR" loading="lazy">
 <div class="wallet-actions">
 <button class="btn btn-primary" onclick="copyAddr('ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4')"><i class="fas fa-copy"></i> Copiar</button>
-<button class="btn btn-ghost" onclick="showQR('solana:ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4','SOL')"><i class="fas fa-qrcode"></i> QR</button>
+<button class="btn btn-ghost" onclick="showLocalQR('SOLANA.png','SOL')"><i class="fas fa-qrcode"></i> Ver QR</button>
 </div>
 </div>
 <div class="wallet-card">
 <h4><i class="fas fa-coins"></i> TRX (TRON)</h4>
 <div class="addr">TJsttwdTh67xiqdwLs</div>
+<img class="qr-img" src="qr/TRON.png" alt="TRX QR" loading="lazy">
 <div class="wallet-actions">
 <button class="btn btn-primary" onclick="copyAddr('TJsttwdTh67xiqdwLs')"><i class="fas fa-copy"></i> Copiar</button>
-<button class="btn btn-ghost" onclick="showQR('tron:TJsttwdTh67xiqdwLs','TRX')"><i class="fas fa-qrcode"></i> QR</button>
+<button class="btn btn-ghost" onclick="showLocalQR('TRON.png','TRX')"><i class="fas fa-qrcode"></i> Ver QR</button>
+</div>
+</div>
+<div class="wallet-card">
+<h4><i class="fas fa-coins"></i> BNB / opBNB</h4>
+<div class="addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</div>
+<img class="qr-img" src="qr/BNB_opbnb.png" alt="BNB opBNB QR" loading="lazy">
+<div class="wallet-actions">
+<button class="btn btn-primary" onclick="copyAddr('0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C')"><i class="fas fa-copy"></i> Copiar</button>
+<button class="btn btn-ghost" onclick="showLocalQR('BNB_opbnb.png','BNB opBNB')"><i class="fas fa-qrcode"></i> Ver QR</button>
 </div>
 </div>
 </div>
@@ -249,6 +265,10 @@ h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;font-family:'Space Grotesk
 <div class="wallet-card">
 <h4><i class="fas fa-flag"></i> Bolivia — Banco Mercantil Santa Cruz</h4>
 <div class="addr">Cuenta: 4069474188 | CI: 5808841TJ</div>
+<img class="qr-img" src="qr/QR MERCANTIL.jpg" alt="Mercantil QR" loading="lazy">
+<div class="wallet-actions">
+<button class="btn btn-ghost" onclick="showLocalQR('QR MERCANTIL.jpg','Mercantil Bolivia')"><i class="fas fa-qrcode"></i> Ver QR</button>
+</div>
 </div>
 <div class="wallet-card">
 <h4><i class="fas fa-flag-usa"></i> USA — Lead Bank</h4>
@@ -266,9 +286,9 @@ h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;font-family:'Space Grotesk
 <section class="section">
 <div class="section-title"><i class="fas fa-user-friends"></i> P2P Directo / Local (Sin Comisiones) <span class="verified"><i class="fas fa-check-circle"></i> ACTIVOS</span></div>
 <div class="wallet-grid">
-<div class="wallet-card"><h4><i class="fab fa-bitcoin"></i> Binance Pay</h4><div class="addr">ID: dihacktor / QR en catálogo</div></div>
-<div class="wallet-card"><h4><i class="fas fa-mobile-alt"></i> Yape (Perú)</h4><div class="addr">Celular: 999888777</div></div>
-<div class="wallet-card"><h4><i class="fas fa-mobile-alt"></i> Altoke</h4><div class="addr">Usuario: dihacktor</div></div>
+<div class="wallet-card"><h4><i class="fab fa-bitcoin"></i> Binance Pay</h4><div class="addr">ID: dihacktor</div><img class="qr-img" src="qr/QR BINANCE.jpg" alt="Binance Pay QR" loading="lazy"><div class="wallet-actions"><button class="btn btn-ghost" onclick="showLocalQR('QR BINANCE.jpg','Binance Pay')"><i class="fas fa-qrcode"></i> Ver QR</button></div></div>
+<div class="wallet-card"><h4><i class="fas fa-mobile-alt"></i> Yape (Perú)</h4><div class="addr">Celular: 999888777</div><img class="qr-img" src="qr/QR YAPE .png" alt="Yape QR" loading="lazy"><div class="wallet-actions"><button class="btn btn-ghost" onclick="showLocalQR('QR YAPE .png','Yape Perú')"><i class="fas fa-qrcode"></i> Ver QR</button></div></div>
+<div class="wallet-card"><h4><i class="fas fa-mobile-alt"></i> Altoke</h4><div class="addr">Usuario: dihacktor</div><img class="qr-img" src="qr/QR ALTOKE.jpg" alt="Altoke QR" loading="lazy"><div class="wallet-actions"><button class="btn btn-ghost" onclick="showLocalQR('QR ALTOKE.jpg','Altoke')"><i class="fas fa-qrcode"></i> Ver QR</button></div></div>
 <div class="wallet-card"><h4><i class="fas fa-mobile-alt"></i> Pago Móvil (Venezuela)</h4><div class="addr">0412-3456789 / Bicentenario</div></div>
 <div class="wallet-card"><h4><i class="fas fa-mobile-alt"></i> Pix (Brasil)</h4><div class="addr">dihacktor@brasil.com</div></div>
 <div class="wallet-card"><h4><i class="fas fa-mobile-alt"></i> Nequi (Colombia)</h4><div class="addr">3001234567</div></div>
@@ -409,7 +429,8 @@ const HOT_WALLETS = {
   'BTC': 'bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz',
   'ETH': '0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C',
   'SOL': 'ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4',
-  'TRX': 'TJsttwdTh67xiqdwLs'
+  'TRX': 'TJsttwdTh67xiqdwLs',
+  'BNB': '0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C'
 };
 
 const LEGAL_DOCS = {
@@ -478,10 +499,10 @@ function copyAddr(addr){
   });
 }
 
-function showQR(data,label){
+function showLocalQR(filename,label){
   document.getElementById('qrTitle').textContent='QR: '+label;
-  document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(data);
-  document.getElementById('qrAddr').textContent=data;
+  document.getElementById('qrImg').src='qr/'+encodeURIComponent(filename);
+  document.getElementById('qrAddr').textContent=HOT_WALLETS[label.replace(/ /g,'_').toUpperCase()]||'Ver archivo local';
   document.getElementById('qrModal').style.display='flex';
 }
 function closeQR(){document.getElementById('qrModal').style.display='none'}
