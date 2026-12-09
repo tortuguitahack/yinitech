@@ -1,353 +1,340 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DIHACKTOR Ω | Productos IA — $6.99 USD</title>
-    <meta name="description" content="La colección más grande de tutoriales de IA del mundo. Video HD + PDF + Audio + Workflows n8n. Pago seguro con Cripto, Tarjeta o Transferencia Bancaria.">
-    <meta property="og:title" content="DIHACKTOR Ω | Productos IA — $6.99 USD">
-    <meta property="og:description" content="1M+ productos IA. 80+ expertos. 20 categorías. Pago seguro con cripto y transferencia bancaria.">
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <style>
-        :root {
-            --neon-green: #00ff41;
-            --neon-red: #ff0033;
-            --neon-cyan: #0ff0fc;
-            --bg-black: #050505;
-            --card-bg: #0a0a0a;
-            --text-main: #e0e0e0;
-        }
-        body {
-            font-family: 'Share Tech Mono', monospace;
-            background-color: var(--bg-black);
-            color: var(--text-main);
-            overflow-x: hidden;
-        }
-        .cyber-card {
-            border: 1px solid #333;
-            background: #0a0a0a;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .cyber-card:hover {
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 15px rgba(15, 240, 252, 0.2);
-            transform: translateY(-5px);
-        }
-        .hidden { display: none; }
-        .btn-neon {
-            background: transparent;
-            border: 1px solid var(--neon-green);
-            color: var(--neon-green);
-            padding: 10px 20px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-        .btn-neon:hover {
-            background: var(--neon-green);
-            color: black;
-            box-shadow: 0 0 20px var(--neon-green);
-        }
-        .wallet-badge {
-            display: inline-block;
-            padding: 4px 8px;
-            background: #111;
-            border: 1px solid var(--neon-cyan);
-            color: var(--neon-cyan);
-            font-family: monospace;
-            font-size: 11px;
-            border-radius: 4px;
-            margin: 2px;
-        }
-        .status-online {
-            color: var(--neon-green);
-            font-weight: bold;
-        }
-        .status-offline {
-            color: var(--neon-red);
-            font-weight: bold;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIHACKTOR Ω | Catálogo de Productos IA — $6.99 USD</title>
+<meta name="description" content="1,000,000 productos digitales. Video HD + PDF + Audio + Workflows n8n. Pago con Cripto, Transferencia, P2P. Sin email obligatorio.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--bg:#020617;--surface:#0f172a;--border:rgba(255,255,255,0.08);--cyan:#00f2ff;--purple:#bc13fe;--pink:#ff00bd;--green:#10b981;--gold:#f59e0b;--red:#ef4444;--text:#f1f5f9;--muted:#94a3b8;--dim:#64748b;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(139,19,254,0.15),transparent),radial-gradient(ellipse 60% 40% at 80% 50%,rgba(0,242,255,0.08),transparent),radial-gradient(ellipse 60% 40% at 20% 80%,rgba(255,0,189,0.05),transparent)}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:80px 80px}
+.nav{position:sticky;top:0;z-index:100;background:rgba(2,6,23,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.nav-logo-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:#000}
+.nav-logo-text{font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:600;transition:color .2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-cta{padding:.6rem 1.5rem;border-radius:10px;font-weight:700;font-size:.85rem;text-decoration:none;transition:all .2s;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,242,255,.3)}
+.country-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;background:rgba(0,242,255,.08);border:1px solid rgba(0,242,255,.15);border-radius:100px;font-size:.7rem;font-weight:700;color:var(--cyan);margin-left:1rem}
+.hero{position:relative;z-index:1;padding:5rem 2rem 3rem;text-align:center;max-width:1000px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.25rem;border-radius:100px;background:rgba(0,242,255,.08);border:1px solid rgba(0,242,255,.15);font-size:.75rem;font-weight:700;color:var(--cyan);margin-bottom:2rem;text-transform:uppercase;letter-spacing:.1em}
+.hero-badge .shield{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .5rem;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);border-radius:100px;font-size:.6rem;color:var(--green);font-weight:700}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;font-family:'Space Grotesk',sans-serif}
+.hero h1 .g{background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);max-width:600px;margin:0 auto 2.5rem;line-height:1.7}
+.hero-stats{display:flex;justify-content:center;gap:3rem;margin:3rem 0;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-v{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-stat-l{font-size:.7rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-top:.25rem}
+.hero-cta{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 2rem;border-radius:12px;font-weight:700;font-size:.95rem;text-decoration:none;transition:all .3s;border:none;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,242,255,.35)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--cyan);background:rgba(0,242,255,.05)}
+.section{position:relative;z-index:1;padding:4rem 2rem;max-width:1400px;margin:0 auto}
+.section-hd{text-align:center;margin-bottom:3rem}
+.section-hd h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;margin-bottom:.5rem}
+.section-hd p{color:var(--muted);max-width:600px;margin:0 auto}
+.search-wrap{max-width:600px;margin:0 auto 1.5rem;position:relative}
+.search-inp{width:100%;padding:1rem 1.5rem 1rem 3.25rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;color:var(--text);font-size:1rem;outline:none;transition:border-color .2s}
+.search-inp:focus{border-color:var(--cyan)}
+.search-ico{position:absolute;left:1.25rem;top:50%;transform:translateY(-50%);color:var(--dim)}
+.filters{display:flex;justify-content:center;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.filter{padding:.5rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s}
+.filter:hover,.filter.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,242,255,.05)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all .4s;position:relative}
+.card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 12px 40px rgba(0,242,255,.1)}
+.card-img-wrap{overflow:hidden;position:relative;height:180px}
+.card-img{width:100%;height:100%;object-fit:cover;transition:transform .4s;loading:lazy}
+.card:hover .card-img{transform:scale(1.05)}
+.card-level{position:absolute;top:10px;left:10px;padding:.3rem .75rem;border-radius:6px;font-size:.65rem;font-weight:700;text-transform:uppercase}
+.l-starter{background:rgba(16,185,129,.2);color:var(--green)}
+.l-ready{background:rgba(0,242,255,.2);color:var(--cyan)}
+.l-super{background:rgba(245,158,11,.2);color:var(--gold)}
+.card-price{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000;padding:.35rem .85rem;border-radius:8px;font-weight:900;font-size:.85rem}
+.card-body{padding:1.25rem}
+.card-cat{font-size:.65rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:.4rem}
+.card-title{font-size:.95rem;font-weight:700;margin-bottom:.4rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-desc{font-size:.8rem;color:var(--dim);line-height:1.5;margin-bottom:.75rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-exp{font-size:.75rem;color:var(--muted);margin-bottom:1rem}
+.card-exp span{color:var(--purple);font-weight:600}
+.card-actions{display:flex;gap:.5rem}
+.card-actions button{flex:1;padding:.7rem;border-radius:10px;border:none;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .3s}
+.card-actions button:first-child{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.card-actions button:first-child:hover{border-color:var(--cyan)}
+.card-actions button.primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000}
+.card-actions button.primary:hover{transform:scale(1.02);box-shadow:0 4px 15px rgba(0,242,255,.3)}
+.pagination{display:flex;justify-content:center;align-items:center;gap:.75rem;margin-top:1rem}
+.pagination button{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:.5rem 1rem;border-radius:6px;cursor:pointer;font-size:.9rem}
+.pagination button:disabled{opacity:.5;cursor:not-allowed}
+.pagination button:hover:not(:disabled){border-color:var(--cyan)}
+#page-indicator{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--muted)}
+.skeleton{background:var(--surface);border-radius:8px;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.skeleton-img{width:100%;height:180px;border-radius:12px}
+.skeleton-text{height:12px;border-radius:4px;margin:.5rem 0}
+.skeleton-text.short{width:60%}
+.toast{position:fixed;bottom:1rem;right:1rem;background:var(--cyan);color:#000;padding:.75rem 1rem;border-radius:8px;font-weight:700;transform:translatey(100px);transition:transform .3s;z-index:1000}
+.toast.show{transform:translatey(0)}
+/* Modal */
+.modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.9);padding:2rem}
+.modal-content{background:var(--card);border:1px solid var(--border);border-radius:20px;max-width:600px;max-height:85vh;overflow-y:auto;margin:2rem auto;padding:1.5rem}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.modal-title{font-size:1.25rem;font-weight:700;color:var(--cyan)}
+.close-modal{background:none;border:none;font-size:1.5rem;color:var(--muted);cursor:pointer}
+.tab-btn{background:transparent;border:none;padding:.5rem 1rem;color:var(--muted);cursor:pointer;font-size:.85rem;border-bottom:2px solid transparent}
+.tab-btn.active{color:var(--cyan);border-bottom-color:var(--cyan)}
+.tab-content{margin-top:1rem}
+.redirect-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;margin-top:1rem}
+.redirect-box p{color:var(--muted);margin-bottom:1rem}
+.redirect-box .primary{background:var(--green);color:#fff;width:auto;padding:.75rem 1.5rem}
+.redirect-box .primary:hover{background:var(--green)}
+.security-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:100px;font-size:.7rem;font-weight:700;color:var(--green);margin-top:1rem}
+.security-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@media(max-width:768px){.hero-stats{gap:1.5rem}.hero-stat-v{font-size:1.3rem}.grid{grid-template-columns:1fr}}
+</style>
 </head>
-<body class="text-gray-300">
+<body>
+<div class="bg"></div><div class="bg-grid"></div>
 
-    <!-- HEADER -->
-    <header class="border-b border-gray-800 p-4 md:p-6 sticky top-0 bg-black/90 z-50 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 border-2 border-green-500 rounded-full flex items-center justify-center animate-pulse text-green-400">⚡</div>
-                <div>
-                    <h1 class="text-xl md:text-2xl font-bold text-white tracking-widest">DIHACKTOR Ω</h1>
-                    <div class="flex items-center gap-2 text-xs">
-                        <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-ping"></span>
-                        <span class="text-green-500 font-mono status-online">SISTEMA ONLINE 24/7</span>
-                    </div>
-                </div>
-            </div>
-            <div class="flex items-center gap-4 md:gap-6 text-xs md:text-sm">
-                <div class="text-center">
-                    <p class="text-gray-500 text-[10px]">PRODUCTOS IA</p>
-                    <p class="text-base md:text-xl font-bold text-cyan-400 font-mono">1,020,895</p>
-                </div>
-                <div class="text-center">
-                    <p class="text-gray-500 text-[10px]">PRECIO FIJO</p>
-                    <p class="text-base md:text-xl font-bold text-white font-mono">$6.99 USD</p>
-                </div>
-            </div>
+<nav class="nav">
+  <a href="#" class="nav-logo"><div class="nav-logo-icon">Ω</div><span class="nav-logo-text">DIHACKTOR Ω</span></a>
+  <div class="nav-links"><a href="#productos">Productos</a><a href="#categorias">Categorías</a><a href="#comprar">Comprar</a></div>
+  <div class="country-pill" id="countryPill">🌍 Detectando país…</div>
+  <a href="#comprar" class="nav-cta">Comprar Ahora — $6.99 USD</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge"><span class="shield"><i class="fas fa-shield-alt"></i></span> 1M+ Productos — Precio Fijo <span id="priceMain">$6.99 USD</span></div>
+  <h1>La colección más grande de tutoriales de IA del mundo</h1>
+  <p class="hero-sub" id="heroSub">Video HD + PDF + Audio + Workflows n8n. Pago con Cripto, Transferencia o P2P. <strong>Sin email obligatorio.</strong></p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-v" id="statProducts">1M+</div><div class="hero-stat-l">Productos</div></div>
+    <div class="hero-stat"><div class="hero-stat-v">80+</div><div class="hero-stat-l">Expertos</div></div>
+    <div class="hero-stat"><div class="hero-stat-v">20</div><div class="hero-stat-l">Categorías</div></div>
+    <div class="hero-stat"><div class="hero-stat-v" id="statPrice">$6.99</div><div class="hero-stat-l" id="statPriceLabel">Precio Fijo</div></div>
+  </div>
+  <div class="hero-cta">
+    <a href="#comprar" class="btn btn-primary" id="ctaBuy">Comprar Ahora — <span id="ctaPrice">$6.99 USD</span></a>
+    <a href="#productos" class="btn btn-ghost"><i class="fas fa-compass"></i> Explorar Catálogo</a>
+  </div>
+  <div class="security-badge"><span class="dot"></span> Sin email · Pago directo · Entrega inmediata</div>
+</section>
+
+<section class="section" id="categorias">
+  <div class="section-hd"><h2>Explora por Categoría</h2><p>Más de 1 millón de productos organizados por categoría y nivel</p></div>
+  <div class="search-wrap"><i class="fas fa-search search-ico"></i><input type="text" class="search-inp" placeholder="Buscar productos de IA…" id="searchInput"></div>
+  <div class="filters"><div class="filter active" data-filter="ALL" id="fltAll">Todos</div><div class="filter" data-filter="IA y Automatización" id="fltIA">IA y Automatización</div><div class="filter" data-filter="Marketing Digital" id="fltMKT">Marketing Digital</div><div class="filter" data-filter="Ventas y Cierre" id="fltVENTAS">Ventas y Cierre</div><div class="filter" data-filter="Finanzas y Cripto" id="fltCRIPTO">Finanzas y Cripto</div><div class="filter" data-filter="Desarrollo Web" id="fltWEB">Desarrollo Web</div><div class="filter" data-filter="Diseño y UX/UI" id="fltDISENO">Diseño y UX/UI</div><div class="filter" data-filter="Super Premium" id="fltSUPER">Super Premium</div></div>
+  <div class="grid" id="productsGrid">
+    <div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--dim)"><div class="skeleton-img"></div><div class="skeleton-text"></div><div class="skeleton-text short"></div></div>
+  </div>
+  <nav class="pagination" id="pagination">
+    <button id="prev-page" disabled>Anterior</button>
+    <span id="page-indicator">Página 1 de 1</span>
+    <button id="next-page">Siguiente</button>
+  </nav>
+</section>
+
+<section class="section" id="comprar">
+  <div style="max-width:600px;margin:0 auto;text-align:center">
+    <h2>¿Listo para dominar la IA?</h2>
+    <p>1,000,000 productos. Precio fijo: <strong id="buyPrice" style="color:var(--green)">$6.99 USD</strong></p>
+    <p style="font-size:.8rem;color:var(--muted)"><i class="fas fa-lock"></i> Sin email obligatorio · <i class="fas fa-shield-alt"></i> 7 capas seguridad · <i class="fas fa-robot"></i> IA Guardian · <i class="fas fa-bolt"></i> Entrega inmediata</p>
+  </div>
+</section>
+
+<!-- Modal de vista previa y compra -->
+<div class="modal" id="previewModal">
+  <div class="modal-content">
+    <div class="modal-header"><span class="modal-title" id="modalTitle">Producto</span><button class="close-modal" onclick="closeModal()">×</button></div>
+    <div class="modal-tabs">
+      <button class="tab-btn active" data-tab="preview" onclick="setTab('preview')">Vista Previa</button>
+      <button class="tab-btn" data-tab="buy" onclick="setTab('buy')">Comprar ($6.99)</button>
+    </div>
+    <div class="tab-content" id="tabContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Producto añadido al carrito de pago</div>
+
+<script>
+const BASE_PRICE = 6.99;
+let state = {
+  version: '1',
+  pageSize: 18,
+  totalItems: 0,
+  totalPages: 1,
+  totalShards: 1,
+  page: 1,
+  items: [],
+  filterMode: false,
+  matches: [],
+  shardCache: new Map(),
+  pageCache: new Map(),
+  selectedItem: null
+};
+
+const CANONICAL_WALLETS = {
+  hot: {
+    USDT_BEP20: '0x444f1425CCd59cee62076901aDBEC3099627B708',
+    USDT_ERC20: '0x444f1425CCd59cee62076901aDBEC3099627B708',
+    ETH: '0x444f1425CCd59cee62076901aDBEC3099627B708',
+    BTC: 'bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz',
+    SOL: 'ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4',
+    TRX: 'TJsttwdTh67xiqdwLs'
+  }
+};
+
+const els = {
+  section: document.getElementById('productsGrid'),
+  prevBtn: document.getElementById('prev-page'),
+  nextBtn: document.getElementById('next-page'),
+  indicator: document.getElementById('page-indicator'),
+  searchInput: document.getElementById('searchInput'),
+  modal: document.getElementById('previewModal'),
+  modalTitle: document.getElementById('modalTitle'),
+  tabContent: document.getElementById('tabContent')
+};
+
+function escapeHtml(str=''){return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[m]))}
+
+async function init(){
+  try{
+    const res=await fetch('./data/manifest.json?t='+Date.now());
+    if(!res.ok)throw new Error('Manifest no disponible');
+    const m=await res.json();
+    state.version=m.catalog_version||'1';
+    state.pageSize=m.page_size||18;
+    state.totalItems=m.total_items||0;
+    state.totalPages=m.total_pages||1;
+    state.totalShards=m.total_shards||1;
+    document.getElementById('statProducts').textContent=state.totalItems.toLocaleString()+'+';
+    document.getElementById('catProd').textContent=state.totalItems.toLocaleString()+' productos';
+    await loadPage(1,false);
+  }catch(e){els.section.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--dim)">No se pudo cargar el catálogo. Recarga la página.</p>';}
+}
+
+async function fetchPage(p){
+  if(state.pageCache.has(p))return state.pageCache.get(p);
+  const pad=String(p).padStart(5,'0');
+  const res=await fetch(`./data/pages/page-${pad}.json?v=${encodeURIComponent(state.version)}`);
+  if(!res.ok)throw new Error('Error página '+p);
+  const d=await res.json();
+  state.pageCache.set(p,d.items||[]);
+  return d.items||[];
+}
+
+async function loadPage(p,scroll=true){
+  const safe=Math.max(1,Math.min(p,state.totalPages));
+  els.section.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--dim)"><div class="skeleton-img"></div><div class="skeleton-text"></div><div class="skeleton-text short"></div></div>';
+  try{
+    const items=await fetchPage(safe);
+    state.page=safe;state.items=items;
+    renderGrid(items);
+    updatePagination(safe,state.totalPages);
+    if(scroll)els.section.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){els.section.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--dim)">No se pudo cargar esta página.</p>';}
+}
+
+function renderGrid(items){
+  if(!items.length){els.section.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--dim)">No se encontraron productos.</p>';return;}
+  els.section.innerHTML=items.map(item=>`
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="${escapeHtml(item.cover_webp||'')}" alt="${escapeHtml(item.title)}" loading="lazy"></div>
+      <div class="card-level l-${(item.level||'starter').toLowerCase()}">${escapeHtml(item.level)}</div>
+      <div class="card-price">$${Number(item.price_usd||6.99).toFixed(2)}</div>
+      <div class="card-body">
+        <span class="card-cat">${escapeHtml(item.category)}</span>
+        <h3 class="card-title">${escapeHtml(item.title)}</h3>
+        <div class="card-exp"><span>ID: ${escapeHtml(item.id)}</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('${escapeHtml(item.id)}','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('${escapeHtml(item.id)}','buy')">Comprar</button>
         </div>
-    </header>
+      </div>
+    </article>
+  `).join('');
+}
 
-    <!-- HERO -->
-    <section class="max-w-7xl mx-auto p-4 md:p-8 text-center">
-        <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 tracking-tight">La IA no es una herramienta, es una habilidad.</h2>
-        <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">La colección más grande de tutoriales de IA del mundo. Video HD + PDF + Audio + Workflows n8n. Pago seguro con Cripto, Tarjeta o Transferencia Bancaria.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div class="cyber-card p-6">
-                <div class="text-green-400 text-2xl mb-2">1M+</div>
-                <div class="text-gray-400 text-sm">Productos IA</div>
-            </div>
-            <div class="cyber-card p-6">
-                <div class="text-cyan-400 text-2xl mb-2">80+</div>
-                <div class="text-gray-400 text-sm">Expertos</div>
-            </div>
-            <div class="cyber-card p-6">
-                <div class="text-amber-400 text-2xl mb-2">20</div>
-                <div class="text-gray-400 text-sm">Categorías</div>
-            </div>
-        </div>
-    </section>
+function updatePagination(c,t){
+  els.prevBtn.disabled=c<=1;els.nextBtn.disabled=c>=t;els.indicator.textContent=`Página ${c} de ${t}`;
+}
 
-    <!-- PASARELAS DE PAGO -->
-    <section class="max-w-7xl mx-auto p-4 md:p-8 border-t border-gray-800">
-        <h3 class="text-xl font-bold text-white mb-6">Pasarelas de Pago Disponibles</h3>
-        <p class="text-gray-400 mb-6">Elige el método que mejor se adapte a tu país. Todos los precios equivalen a $6.99 USD.</p>
+els.prevBtn.addEventListener('click',()=>loadPage(state.page-1,true));
+els.nextBtn.addEventListener('click',()=>loadPage(state.page+1,true));
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            <!-- CRIPTOMONEDAS -->
-            <div class="cyber-card p-6">
-                <h4 class="text-cyan-400 font-bold text-lg mb-4">Criptomonedas (USDT/BTC/ETH/SOL/TRX)</h4>
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
-                        <span class="text-gray-300 text-sm">USDT (BEP20/ERC20)</span>
-                        <span class="wallet-badge" title="0x444f1425CCd59cee62076901aDBEC3099627B708">0x444f1425…B708</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
-                        <span class="text-gray-300 text-sm">BTC</span>
-                        <span class="wallet-badge" title="bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz">bc1qfr4c…aynlz</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
-                        <span class="text-gray-300 text-sm">ETH</span>
-                        <span class="wallet-badge" title="0x444f1425CCd59cee62076901aDBEC3099627B708">0x444f1425…B708</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
-                        <span class="text-gray-300 text-sm">SOL</span>
-                        <span class="wallet-badge" title="ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4">ym3DLSd…3ke4</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
-                        <span class="text-gray-300 text-sm">TRX</span>
-                        <span class="wallet-badge" title="TJsttwdTh67xiqdwLs">TJsttwd…Sjqd</span>
-                    </div>
-                </div>
-                <p class="text-[10px] text-gray-500 mt-3">💡 Dirección canónica SafePal — envíos directos, sin intermediarios.</p>
-            </div>
+async function runSearch(){
+  const q=els.searchInput.value.trim().toLowerCase();
+  const cat=document.querySelector('.filter.active')?.dataset.filter||'ALL';
+  if(!q&&cat==='ALL'){loadPage(1,true);return;}
+  state.filterMode=true;els.section.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--dim)">Buscando…</div>';
+  try{
+    const all=[];
+    for(let s=1;s<=state.totalShards;s++){
+      let shard=state.shardCache.get(s);
+      if(!shard){const r=await fetch(`./data/shards/shard-${String(s).padStart(3,'0')}.json?v=${encodeURIComponent(state.version)}`);if(!r.ok)continue;shard=await r.json();state.shardCache.set(s,shard);}
+      for(const e of shard){const okCat=cat==='ALL'||e.c===cat;const okT=!q||String(e.t||'').toLowerCase().includes(q)||String(e.id||'').toLowerCase().includes(q);if(okCat&&okT)all.push(e);}
+    }
+    state.matches=all;const tp=Math.max(1,Math.ceil(all.length/state.pageSize));const safe=Math.max(1,Math.min(1,tp));
+    const slice=all.slice(0,state.pageSize);const hydrated=[];
+    for(const m of slice){const pi=await fetchPage(m.p);const f=pi.find(i=>i.id===m.id);if(f)hydrated.push(f);}
+    state.items=hydrated;renderGrid(state.items);updatePagination(safe,tp);
+  }catch(e){els.section.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--dim)">Error en búsqueda.</p>';}
+}
 
-            <!-- TRANSFERENCIA BANCARIA -->
-            <div class="cyber-card p-6">
-                <h4 class="text-amber-400 font-bold text-lg mb-4">Transferencia Bancaria (Tier 4 — Fiat)</h4>
-                <div class="space-y-3">
-                    <div class="p-3 bg-black/50 border border-gray-800 rounded">
-                        <div class="text-gray-300 text-sm">🇺🇸 Lead Bank (USA)</div>
-                        <div class="font-mono text-xs text-cyan-400">Ruta: 101019644</div>
-                        <div class="font-mono text-xs text-cyan-400">Cuenta: 219449048779</div>
-                        <div class="text-[10px] text-gray-500">Titular: Diego Edgardo Cortez Yañez</div>
-                    </div>
-                    <div class="p-3 bg-black/50 border border-gray-800 rounded">
-                        <div class="text-gray-300 text-sm">🇪🇺 OpenPayd (Europa SEPA)</div>
-                        <div class="font-mono text-xs text-cyan-400">IBAN: MT12CFTE28004000000000005456093</div>
-                        <div class="font-mono text-xs text-cyan-400">BIC: CFTEMTM1XXX</div>
-                        <div class="text-[10px] text-gray-500">Titular: Diego Edgardo Cortez Yañez</div>
-                    </div>
-                    <div class="p-3 bg-black/50 border border-gray-800 rounded">
-                        <div class="text-gray-300 text-sm">🇧🇴 Banco Mercantil Santa Cruz</div>
-                        <div class="font-mono text-xs text-cyan-400">Cuenta: 4069474188</div>
-                        <div class="font-mono text-xs text-cyan-400">CI: 5808841TJ</div>
-                        <div class="text-[10px] text-gray-500">Tipo: Caja de Ahorro</div>
-                    </div>
-                </div>
-            </div>
+els.searchInput.addEventListener('input',()=>{clearTimeout(window.st);window.st=setTimeout(runSearch,280);});
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));this.classList.add('active');runSearch();}));
 
-            <!-- SOPORTE -->
-            <div class="cyber-card p-6">
-                <h4 class="text-green-400 font-bold text-lg mb-4">Soporte y Verificación</h4>
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
-                        <span class="text-gray-300 text-sm">Comprobante de pago</span>
-                        <span class="text-cyan-400 font-mono text-xs">dihack86codev@gmail.com</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
-                        <span class="text-gray-300 text-sm">Telegram soporte</span>
-                        <span class="text-cyan-400 font-mono text-xs">@d3h1ckt4r_bot</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
-                        <span class="text-gray-300 text-sm">Garantía</span>
-                        <span class="text-green-400 font-bold">7 días</span>
-                    </div>
-                </div>
-                <p class="text-[10px] text-gray-500 mt-3">Envía tu comprobante con el tx_id para activar acceso inmediato.</p>
-            </div>
-        </div>
+window.openPreview=function(itemId,tab='preview'){
+  const item=state.items.find(x=>x.id===itemId)||state.matches.find(x=>x.id===itemId);
+  if(!item)return;
+  state.selectedItem=item;document.getElementById('modalTitle').textContent=item.title;
+  setTab(tab);document.getElementById('previewModal').style.display='block';
+};
 
-        <!-- ESTADO EN TIEMPO REAL DEL SISTEMA -->
-        <div class="cyber-card p-6 mb-8">
-            <h4 class="text-green-400 font-bold mb-4">Estado del Sistema (Tiempo Real)</h4>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs font-mono">
-                <div class="p-3 bg-black/50 border border-gray-800 rounded text-center">
-                    <div class="text-green-400 font-bold">ONLINE</div>
-                    <div class="text-gray-500">Gateway :3000</div>
-                </div>
-                <div class="p-3 bg-black/50 border border-gray-800 rounded text-center">
-                    <div class="text-green-400 font-bold">ONLINE</div>
-                    <div class="text-gray-500">Payment :4000</div>
-                </div>
-                <div class="p-3 bg-black/50 border border-gray-800 rounded text-center">
-                    <div class="text-green-400 font-bold">ONLINE</div>
-                    <div class="text-gray-500">Webhook :5680</div>
-                </div>
-                <div class="p-3 bg-black/50 border border-gray-800 rounded text-center">
-                    <div class="text-green-400 font-bold">ONLINE</div>
-                    <div class="text-gray-500">DB PostgreSQL</div>
-                </div>
-            </div>
-        </div>
-    </section>
+window.setTab=function(tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  const item=state.selectedItem;if(!item)return;
+  if(tab==='preview'){
+    const p=item.preview||{};const pages=Array.isArray(p.pdf_pages)?p.pdf_pages:[];
+    document.getElementById('tabContent').innerHTML=pages.length?`<div style="display:flex;gap:1rem;flex-wrap:wrap">${pages.map((s,i)=>`<div><div style="width:100%;height:200px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden"><img src="${escapeHtml(s)}" alt="Página ${i+1}" style="width:100%;height:100%;object-fit:cover"></div><div style="text-align:center;font-size:.7rem;color:var(--muted);margin-top:.25rem">Página ${i+1}</div></div>`).join('')</div>`:'<p>Sin páginas de muestra.</p>';
+  }else{
+    const sku=item.id;const title=encodeURIComponent(item.title);const price=item.price_usd||6.99;
+    document.getElementById('tabContent').innerHTML=`
+      <div class="redirect-box">
+        <p><strong>Producto:</strong> ${escapeHtml(item.title)} (${escapeHtml(item.id)})</p>
+        <p><strong>Monto:</strong> $${price.toFixed(2)} USD</p>
+        <p>Al continuar serás redirigido a la pasarela de pago con el código del producto adjunto. <strong>Sin email obligatorio.</strong></p>
+        <a href="payment-gateway.html?sku=${sku}&title=${title}&price=${price}" target="_blank" class="btn primary">Ir al Pago ($${price.toFixed(2)} USD)</a>
+      </div>`;
+  }
+};
 
-    <!-- FORMULARIO DE COMPRA -->
-    <section class="max-w-7xl mx-auto p-4 md:p-8">
-        <div class="cyber-card p-8 max-w-2xl mx-auto">
-            <h3 class="text-xl font-bold text-white mb-6">Comprar Producto — $6.99 USD</h3>
-            <form id="compraForm" class="space-y-4">
-                <div>
-                    <label class="block text-gray-400 text-sm mb-2">Producto</label>
-                    <select id="producto" class="w-full bg-black/50 border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-cyan-400">
-                        <option value="iapack-starter">IA Starter Pack — $6.99</option>
-                        <option value="iapack-ready">IA Ready Pack — $6.99</option>
-                        <option value="iapack-super">IA Super Premium — $6.99</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-gray-400 text-sm mb-2">Tu email (requerido para recibir acceso)</label>
-                    <input type="email" id="email" required placeholder="tu@email.com" class="w-full bg-black/50 border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-cyan-400">
-                </div>
-                <div>
-                    <label class="block text-gray-400 text-sm mb-2">Método de pago</label>
-                    <select id="metodoPago" class="w-full bg-black/50 border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-cyan-400">
-                        <option value="usdt">USDT (BEP20/ERC20)</option>
-                        <option value="btc">BTC</option>
-                        <option value="eth">ETH</option>
-                        <option value="sol">SOL</option>
-                        <option value="trx">TRX</option>
-                        <option value="transferencia">Transferencia Bancaria</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn-neon w-full py-3">Pagar y completar compra</button>
-            </form>
-            <div id="resultadoCompra" class="mt-6 hidden p-4 border border-green-500/50 bg-green-950/20 rounded">
-                <div class="text-green-400 font-bold mb-2">✅ Pago registrado</div>
-                <div class="text-xs text-gray-300 font-mono" id="detallePago"></div>
-            </div>
-        </div>
-    </section>
+window.closeModal=function(){document.getElementById('previewModal').style.display='none';};
+document.getElementById('previewModal').addEventListener('click',e=>{if(e.target===document.getElementById('previewModal'))closeModal();});
 
-    <!-- FOOTER -->
-    <footer class="border-t border-gray-800 p-4 md:p-8 text-center">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex justify-center gap-4 mb-4 text-sm">
-                <a href="https://www.linkedin.com/in/diego-cortez-b7330b295/" class="text-cyan-400 hover:text-white">LinkedIn</a>
-                <a href="https://www.instagram.com/techinnovationany/" class="text-cyan-400 hover:text-white">Instagram</a>
-                <a href="https://github.com/tortuguitahack" class="text-cyan-400 hover:text-white">GitHub</a>
-                <a href="https://t.me/d3h1ckt4r_bot" class="text-cyan-400 hover:text-white">Telegram</a>
-                <a href="https://www.facebook.com/dihacktor" class="text-cyan-400 hover:text-white">Facebook</a>
-                <a href="https://www.x.com/dihacktor" class="text-cyan-400 hover:text-white">X</a>
-                <a href="https://www.youtube.com/@dihacktor" class="text-cyan-400 hover:text-white">YouTube</a>
-                <a href="https://www.tiktok.com/@techinnovationany" class="text-cyan-400 hover:text-white">TikTok</a>
-            </div>
-            <p class="text-[10px] text-gray-600">DIHACKTOR Ω — Sistema de ventas 24/7 | Todas las direcciones cripto apuntan a SafePal directamente</p>
-        </div>
-    </footer>
-
-    <script>
-        // Real-time system status sync (poll every 5s)
-        const ECOSYSTEM_ENDPOINTS = {
-            gw3000: 'http://localhost:3000/health',
-            gw4000: 'http://localhost:4000/health',
-            webhook5680: 'http://localhost:5680/health',
-        };
-
-        async function syncEcosystemRealTime() {
-            try {
-                const results = await Promise.allSettled(
-                    Object.entries(ECOSYSTEM_ENDPOINTS).map(([name, url]) =>
-                        fetch(url, { cache: 'no-store', headers: { 'Accept': 'application/json' } })
-                            .then(r => r.ok ? 'ONLINE' : 'DEGRADED')
-                            .catch(() => 'OFFLINE')
-                    )
-                );
-                const statuses = Object.fromEntries(
-                    Object.keys(ECOSYSTEM_ENDPOINTS).map((key, i) => [key, results[i].status === 'fulfilled' ? results[i].value : 'OFFLINE'])
-                );
-                // Update UI badges if elements exist
-                document.querySelectorAll('[data-service]').forEach(el => {
-                    const svc = el.dataset.service;
-                    if (statuses[svc]) {
-                        el.textContent = statuses[svc];
-                        el.className = statuses[svc] === 'ONLINE' ? 'text-green-400 font-bold' : 'text-red-500 font-bold';
-                    }
-                });
-            } catch (e) {
-                // Silent fail — production must stay up
-            }
-        }
-
-        // Handle purchase form
-        document.getElementById('compraForm')?.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const producto = document.getElementById('producto').value;
-            const email = document.getElementById('email').value;
-            const metodo = document.getElementById('metodoPago').value;
-
-            const walletMap = {
-                usdt: '0x444f1425CCd59cee62076901aDBEC3099627B708',
-                btc: 'bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz',
-                eth: '0x444f1425CCd59cee62076901aDBEC3099627B708',
-                sol: 'ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4',
-                trx: 'TJsttwdTh67xiqdwLs',
-            };
-
-            const tx_id = 'yinitech-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
-
-            const detalle = `
-Tx ID: ${tx_id}
-Producto: ${producto}
-Email: ${email}
-Monto: $6.99 USD
-Método: ${metodo}
-Wallet destino: ${walletMap[metodo] || 'Transferencia bancaria'}
-Estado: PENDIENTE — Esperando confirmación en cadena
-            `;
-
-            document.getElementById('resultadoCompra').classList.remove('hidden');
-            document.getElementById('detallePago').textContent = detalle;
-        });
-
-        // Start real-time sync
-        setInterval(syncEcosystemRealTime, 5000);
-        syncEcosystemRealTime();
-    </script>
+// Detección de país
+function detectCountry(){
+  fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{
+    const c={BO:{sym:'Bs.',code:'BOB'},AR:{sym:'$',code:'ARS'},BR:{sym:'R$',code:'BRL'},CL:{sym:'$',code:'CLP'},CO:{sym:'$',code:'COP'},PE:{sym:'S/',code:'PEN'},EC:{sym:'$',code:'USD'},UY:{sym:'$',code:'UYU'},VE:{sym:'Bs.',code:'VES'},MX:{sym:'$',code:'MXN'},US:{sym:'$',code:'USD'}}[d.country_code]||{sym:'$',code:'USD'};
+    document.getElementById('countryPill').textContent='🌍 '+d.country_name;
+    document.getElementById('priceMain').textContent=c.sym+(BASE_PRICE*1).toFixed(2)+' '+c.code;
+    document.getElementById('ctaPrice').textContent=c.sym+(BASE_PRICE*1).toFixed(2)+' '+c.code;
+    document.getElementById('buyPrice').textContent=c.sym+(BASE_PRICE*1).toFixed(2)+' '+c.code;
+  }).catch(()=>{});
+}
+detectCountry();
+init();
+</script>
 </body>
 </html>
