@@ -590,7 +590,7 @@ window.setTab=function(tab){
         <p><strong>Producto:</strong> ${escapeHtml(item.title)} (${escapeHtml(item.id)})</p>
         <p><strong>Monto:</strong> $${price.toFixed(2)} USD</p>
         <p>Al continuar serás redirigido a la pasarela de pago con el código del producto adjunto. <strong>Sin email obligatorio.</strong></p>
-        <a href="payment-gateway.html?sku=${sku}&title=${title}&price=${price}" target="_blank" class="btn primary">Ir al Pago ($${price.toFixed(2)} USD)</a>
+        <a href="payment-gateway.html?sku=${sku}&title=${title}&price=${price}" target="_blank" rel="noopener noreferrer" class="btn primary">Ir al Pago ($${price.toFixed(2)} USD)</a>
       </div>`;
   }
 };
@@ -600,13 +600,22 @@ document.getElementById('previewModal').addEventListener('click',e=>{if(e.target
 
 // Detección de país
 function detectCountry(){
-  fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{
-    const c={BO:{sym:'Bs.',code:'BOB'},AR:{sym:'$',code:'ARS'},BR:{sym:'R$',code:'BRL'},CL:{sym:'$',code:'CLP'},CO:{sym:'$',code:'COP'},PE:{sym:'S/',code:'PEN'},EC:{sym:'$',code:'USD'},UY:{sym:'$',code:'UYU'},VE:{sym:'Bs.',code:'VES'},MX:{sym:'$',code:'MXN'},US:{sym:'$',code:'USD'}}[d.country_code]||{sym:'$',code:'USD'};
-    document.getElementById('countryPill').textContent='🌍 '+d.country_name;
-    document.getElementById('priceMain').textContent=c.sym+(BASE_PRICE*1).toFixed(2)+' '+c.code;
-    document.getElementById('ctaPrice').textContent=c.sym+(BASE_PRICE*1).toFixed(2)+' '+c.code;
-    document.getElementById('buyPrice').textContent=c.sym+(BASE_PRICE*1).toFixed(2)+' '+c.code;
-  }).catch(()=>{});
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 800);
+  fetch('https://ipapi.co/json/', { signal: controller.signal })
+    .then(r => r.json())
+    .then(d => {
+      clearTimeout(timeoutId);
+      const c={BO:{sym:'Bs.',code:'BOB'},AR:{sym:'$',code:'ARS'},BR:{sym:'R$',code:'BRL'},CL:{sym:'$',code:'CLP'},CO:{sym:'$',code:'COP'},PE:{sym:'S/',code:'PEN'},EC:{sym:'$',code:'USD'},UY:{sym:'$',code:'UYU'},VE:{sym:'Bs.',code:'VES'},MX:{sym:'$',code:'MXN'},US:{sym:'$',code:'USD'}}[d.country_code]||{sym:'$',code:'USD'};
+      document.getElementById('countryPill').textContent='🌍 '+d.country_name;
+      document.getElementById('priceMain').textContent=c.sym+(BASE_PRICE*1).toFixed(2)+' '+c.code;
+      document.getElementById('ctaPrice').textContent=c.sym+(BASE_PRICE*1).toFixed(2)+' '+c.code;
+      document.getElementById('buyPrice').textContent=c.sym+(BASE_PRICE*1).toFixed(2)+' '+c.code;
+    })
+    .catch(() => {
+      clearTimeout(timeoutId);
+      document.getElementById('countryPill').textContent='🌍 Internacional';
+    });
 }
 detectCountry();
 init();
