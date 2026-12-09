@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
+
 :root{--bg:#020617;--surface:#0f172a;--border:rgba(255,255,255,0.08);--cyan:#00f2ff;--purple:#bc13fe;--pink:#ff00bd;--green:#10b981;--gold:#f59e0b;--red:#ef4444;--text:#f1f5f9;--muted:#94a3b8;--dim:#64748b;}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -102,6 +103,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
 .security-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:100px;font-size:.7rem;font-weight:700;color:var(--green);margin-top:1rem}
 .security-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
 @media(max-width:768px){.hero-stats{gap:1.5rem}.hero-stat-v{font-size:1.3rem}.grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -115,11 +117,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
 </nav>
 
 <section class="hero">
-  <div class="hero-badge"><span class="shield"><i class="fas fa-shield-alt"></i></span> 1M+ Productos — Precio Fijo <span id="priceMain">$6.99 USD</span></div>
+  <div class="hero-badge"><span class="shield"><i class="fas fa-shield-alt"></i></span> 1,000,000+ Productos — Precio Fijo <span id="priceMain">$6.99 USD</span></div>
   <h1>La colección más grande de tutoriales de IA del mundo</h1>
   <p class="hero-sub" id="heroSub">Video HD + PDF + Audio + Workflows n8n. Pago con Cripto, Transferencia o P2P. <strong>Sin email obligatorio.</strong></p>
   <div class="hero-stats">
-    <div class="hero-stat"><div class="hero-stat-v" id="statProducts">1M+</div><div class="hero-stat-l">Productos</div></div>
+    <div class="hero-stat"><div class="hero-stat-v" id="statProducts">1,000,000+</div><div class="hero-stat-l">Productos</div></div>
     <div class="hero-stat"><div class="hero-stat-v">80+</div><div class="hero-stat-l">Expertos</div></div>
     <div class="hero-stat"><div class="hero-stat-v">20</div><div class="hero-stat-l">Categorías</div></div>
     <div class="hero-stat"><div class="hero-stat-v" id="statPrice">$6.99</div><div class="hero-stat-l" id="statPriceLabel">Precio Fijo</div></div>
@@ -132,15 +134,285 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
 </section>
 
 <section class="section" id="categorias">
-  <div class="section-hd"><h2>Explora por Categoría</h2><p>Más de 1 millón de productos organizados por categoría y nivel</p></div>
+  <div class="section-hd"><h2>Explora por Categoría</h2><p>1,000,000 productos organizados por categoría y nivel. Página 1 de 55,556</p></div>
   <div class="search-wrap"><i class="fas fa-search search-ico"></i><input type="text" class="search-inp" placeholder="Buscar productos de IA…" id="searchInput"></div>
   <div class="filters"><div class="filter active" data-filter="ALL" id="fltAll">Todos</div><div class="filter" data-filter="IA y Automatización" id="fltIA">IA y Automatización</div><div class="filter" data-filter="Marketing Digital" id="fltMKT">Marketing Digital</div><div class="filter" data-filter="Ventas y Cierre" id="fltVENTAS">Ventas y Cierre</div><div class="filter" data-filter="Finanzas y Cripto" id="fltCRIPTO">Finanzas y Cripto</div><div class="filter" data-filter="Desarrollo Web" id="fltWEB">Desarrollo Web</div><div class="filter" data-filter="Diseño y UX/UI" id="fltDISENO">Diseño y UX/UI</div><div class="filter" data-filter="Super Premium" id="fltSUPER">Super Premium</div></div>
   <div class="grid" id="productsGrid">
-    <div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--dim)"><div class="skeleton-img"></div><div class="skeleton-text"></div><div class="skeleton-text short"></div></div>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136019?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Prompt Engineering Profesional — Starter" loading="lazy"></div>
+      <div class="card-level l-starter">Starter</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">IA y Automatización</span>
+        <h3 class="card-title">Prompt Engineering Profesional — Starter</h3>
+        <div class="card-exp"><span>ID: DIH-0000001</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000001','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000001','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136020?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Branding Personal con IA — Ready" loading="lazy"></div>
+      <div class="card-level l-ready">Ready</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Marketing Digital</span>
+        <h3 class="card-title">Branding Personal con IA — Ready</h3>
+        <div class="card-exp"><span>ID: DIH-0000002</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000002','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000002','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136021?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Técnicas de Negociación Avanzada — Ready" loading="lazy"></div>
+      <div class="card-level l-ready">Ready</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Ventas y Cierre</span>
+        <h3 class="card-title">Técnicas de Negociación Avanzada — Ready</h3>
+        <div class="card-exp"><span>ID: DIH-0000003</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000003','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000003','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136022?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Sweep y Seguridad de Wallets — Starter" loading="lazy"></div>
+      <div class="card-level l-starter">Starter</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Finanzas y Cripto</span>
+        <h3 class="card-title">Sweep y Seguridad de Wallets — Starter</h3>
+        <div class="card-exp"><span>ID: DIH-0000004</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000004','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000004','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136023?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Deploy 24/7 en Proxmox/K3s — Starter" loading="lazy"></div>
+      <div class="card-level l-starter">Starter</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Desarrollo Web</span>
+        <h3 class="card-title">Deploy 24/7 en Proxmox/K3s — Starter</h3>
+        <div class="card-exp"><span>ID: DIH-0000005</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000005','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000005','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136024?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Experiencia de Usuario Conversión — Ready" loading="lazy"></div>
+      <div class="card-level l-ready">Ready</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Diseño y UX/UI</span>
+        <h3 class="card-title">Experiencia de Usuario Conversión — Ready</h3>
+        <div class="card-exp"><span>ID: DIH-0000006</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000006','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000006','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136025?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Animación y Motion Graphics — Starter" loading="lazy"></div>
+      <div class="card-level l-starter">Starter</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Video y Edición</span>
+        <h3 class="card-title">Animación y Motion Graphics — Starter</h3>
+        <div class="card-exp"><span>ID: DIH-0000007</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000007','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000007','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136026?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Música de Fondo Comercial — Starter" loading="lazy"></div>
+      <div class="card-level l-starter">Starter</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Audio y Música</span>
+        <h3 class="card-title">Música de Fondo Comercial — Starter</h3>
+        <div class="card-exp"><span>ID: DIH-0000008</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000008','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000008','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136027?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="LinkedIn B2B Automatizado — Starter" loading="lazy"></div>
+      <div class="card-level l-starter">Starter</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Redes Sociales</span>
+        <h3 class="card-title">LinkedIn B2B Automatizado — Starter</h3>
+        <div class="card-exp"><span>ID: DIH-0000009</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000009','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000009','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136028?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Secuencias de Email Persuasivas — Starter" loading="lazy"></div>
+      <div class="card-level l-starter">Starter</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Copywriting</span>
+        <h3 class="card-title">Secuencias de Email Persuasivas — Starter</h3>
+        <div class="card-exp"><span>ID: DIH-0000010</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000010','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000010','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136029?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="SEO para E-commerce — Starter" loading="lazy"></div>
+      <div class="card-level l-starter">Starter</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">SEO y Posicionamiento</span>
+        <h3 class="card-title">SEO para E-commerce — Starter</h3>
+        <div class="card-exp"><span>ID: DIH-0000011</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000011','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000011','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136030?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Meta Ads Ventas Directas — Starter" loading="lazy"></div>
+      <div class="card-level l-starter">Starter</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Tráfico Pagado</span>
+        <h3 class="card-title">Meta Ads Ventas Directas — Starter</h3>
+        <div class="card-exp"><span>ID: DIH-0000012</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000012','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000012','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136031?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Segmentación y Personalización — Starter" loading="lazy"></div>
+      <div class="card-level l-starter">Starter</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Email Marketing</span>
+        <h3 class="card-title">Segmentación y Personalización — Starter</h3>
+        <div class="card-exp"><span>ID: DIH-0000013</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000013','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000013','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136032?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Atención al Cliente E-commerce — Super Premium" loading="lazy"></div>
+      <div class="card-level l-super premium">Super Premium</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">E-commerce</span>
+        <h3 class="card-title">Atención al Cliente E-commerce — Super Premium</h3>
+        <div class="card-exp"><span>ID: DIH-0000014</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000014','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000014','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136033?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Enfoque y Concentración — Ready" loading="lazy"></div>
+      <div class="card-level l-ready">Ready</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Productividad</span>
+        <h3 class="card-title">Enfoque y Concentración — Ready</h3>
+        <div class="card-exp"><span>ID: DIH-0000015</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000015','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000015','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136034?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Escalado de Ingresos Online — Starter" loading="lazy"></div>
+      <div class="card-level l-starter">Starter</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Negocios Online</span>
+        <h3 class="card-title">Escalado de Ingresos Online — Starter</h3>
+        <div class="card-exp"><span>ID: DIH-0000016</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000016','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000016','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136035?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Portfolio Diversificado Cripto — Starter" loading="lazy"></div>
+      <div class="card-level l-starter">Starter</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Inversiones</span>
+        <h3 class="card-title">Portfolio Diversificado Cripto — Starter</h3>
+        <div class="card-exp"><span>ID: DIH-0000017</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000017','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000017','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1677442136036?w=800&amp;h=600&amp;fit=crop&amp;q=80&amp;fm=webp" alt="Análisis Forense Digital — Super Premium" loading="lazy"></div>
+      <div class="card-level l-super premium">Super Premium</div>
+      <div class="card-price">$6.99</div>
+      <div class="card-body">
+        <span class="card-cat">Ciberseguridad</span>
+        <h3 class="card-title">Análisis Forense Digital — Super Premium</h3>
+        <div class="card-exp"><span>ID: DIH-0000018</span></div>
+        <div class="card-actions">
+          <button type="button" onclick="openPreview('DIH-0000018','preview')">Ver muestra</button>
+          <button type="button" class="primary" onclick="openPreview('DIH-0000018','buy')">Comprar</button>
+        </div>
+      </div>
+    </article>
+
   </div>
   <nav class="pagination" id="pagination">
     <button id="prev-page" disabled>Anterior</button>
-    <span id="page-indicator">Página 1 de 1</span>
+    <span id="page-indicator">Página 1 de 55,556</span>
     <button id="next-page">Siguiente</button>
   </nav>
 </section>
@@ -168,6 +440,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
 <div class="toast" id="toast">Producto añadido al carrito de pago</div>
 
 <script>
+
 const BASE_PRICE = 6.99;
 let state = {
   version: '1',
@@ -335,6 +608,7 @@ function detectCountry(){
 }
 detectCountry();
 init();
+
 </script>
 </body>
 </html>
