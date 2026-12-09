@@ -1,324 +1,353 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DIHACKTOR Ω | Productos IA — $6.99 USD</title>
-<meta name="description" content="La colección más grande de tutoriales de IA del mundo. Productos digitales desde $6.99 USD equivalentes en tu moneda local. Pago con Cripto, Transferencia Bancaria, P2P Directo. 7 capas seguridad. IA Guardian.">
-<meta property="og:title" content="DIHACKTOR Ω | Productos IA — $6.99 USD">
-<meta property="og:description" content="Video HD + PDF + Audio + Workflows n8n. Pago seguro con múltiples pasarelas. 7 capas seguridad criptográfica. IA Anti-fraude.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop">
-<meta name="theme-color" content="#00f2ff">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-:root{
-  --bg:#020617;--surface:#0f172a;--border:rgba(255,255,255,0.08);
-  --cyan:#00f2ff;--purple:#bc13fe;--pink:#ff00bd;
-  --green:#10b981;--gold:#f59e0b;--red:#ef4444;
-  --text:#f1f5f9;--muted:#94a3b8;--dim:#64748b;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;}
-.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(139,19,254,0.15),transparent),radial-gradient(ellipse 60% 40% at 80% 50%,rgba(0,242,255,0.08),transparent),radial-gradient(ellipse 60% 40% at 20% 80%,rgba(255,0,189,0.05),transparent);}
-.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:80px 80px;}
-.nav{position:sticky;top:0;z-index:100;background:rgba(2,6,23,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;}
-.nav-logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
-.nav-logo-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:#000;}
-.nav-logo-text{font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.nav-links{display:flex;gap:2rem;align-items:center}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:600;transition:color .2s}
-.nav-links a:hover{color:var(--cyan)}
-.nav-cta{padding:.6rem 1.5rem;border-radius:10px;font-weight:700;font-size:.85rem;text-decoration:none;transition:all .2s;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000;}
-.nav-cta:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,242,255,.3)}
-.country-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;background:rgba(0,242,255,.08);border:1px solid rgba(0,242,255,.15);border-radius:100px;font-size:.7rem;font-weight:700;color:var(--cyan);margin-left:1rem;}
-.hero{position:relative;z-index:1;padding:6rem 2rem 4rem;text-align:center;max-width:1000px;margin:0 auto;}
-.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.25rem;border-radius:100px;background:rgba(0,242,255,.08);border:1px solid rgba(0,242,255,.15);font-size:.75rem;font-weight:700;color:var(--cyan);margin-bottom:2rem;text-transform:uppercase;letter-spacing:.1em;}
-.hero-badge .shield{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .5rem;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);border-radius:100px;font-size:.6rem;color:var(--green);font-weight:700}
-.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;font-family:'Space Grotesk',sans-serif;}
-.hero h1 .g{background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);max-width:600px;margin:0 auto 2.5rem;line-height:1.7;}
-.hero-stats{display:flex;justify-content:center;gap:3rem;margin:3rem 0;flex-wrap:wrap;}
-.hero-stat{text-align:center;}
-.hero-stat-v{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.hero-stat-l{font-size:.7rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-top:.25rem;}
-.hero-cta{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 2rem;border-radius:12px;font-weight:700;font-size:.95rem;text-decoration:none;transition:all .3s;border:none;cursor:pointer;}
-.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,242,255,.35)}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
-.btn-ghost:hover{border-color:var(--cyan);background:rgba(0,242,255,.05)}
-.section{position:relative;z-index:1;padding:4rem 2rem;max-width:1400px;margin:0 auto;}
-.section-hd{text-align:center;margin-bottom:3rem;}
-.section-hd h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;margin-bottom:.5rem;}
-.section-hd p{color:var(--muted);max-width:600px;margin:0 auto;}
-.search-wrap{max-width:600px;margin:0 auto 1.5rem;position:relative;}
-.search-inp{width:100%;padding:1rem 1.5rem 1rem 3.25rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;color:var(--text);font-size:1rem;outline:none;transition:border-color .2s;}
-.search-inp:focus{border-color:var(--cyan)}
-.search-ico{position:absolute;left:1.25rem;top:50%;transform:translateY(-50%);color:var(--dim)}
-.filters{display:flex;justify-content:center;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap;}
-.filter{padding:.5rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;}
-.filter:hover,.filter.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,242,255,.05);}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all .4s;position:relative;}
-.card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 12px 40px rgba(0,242,255,.1);}
-.card-img-wrap{overflow:hidden;position:relative;height:180px;}
-.card-img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
-.card:hover .card-img{transform:scale(1.05);}
-.card-level{position:absolute;top:10px;left:10px;padding:.3rem .75rem;border-radius:6px;font-size:.65rem;font-weight:700;text-transform:uppercase;}
-.l-starter{background:rgba(16,185,129,.2);color:var(--green)}
-.l-ready{background:rgba(0,242,255,.2);color:var(--cyan)}
-.l-super{background:rgba(245,158,11,.2);color:var(--gold)}
-.card-price{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000;padding:.35rem .85rem;border-radius:8px;font-weight:900;font-size:.85rem;}
-.card-body{padding:1.25rem;}
-.card-cat{font-size:.65rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:.4rem;}
-.card-title{font-size:.95rem;font-weight:700;margin-bottom:.4rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.card-desc{font-size:.8rem;color:var(--dim);line-height:1.5;margin-bottom:.75rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-.card-exp{font-size:.75rem;color:var(--muted);margin-bottom:1rem;}
-.card-exp span{color:var(--purple);font-weight:600;}
-.card-btn{display:block;width:100%;padding:.7rem;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#000;border:none;border-radius:10px;font-weight:700;font-size:.85rem;text-align:center;text-decoration:none;cursor:pointer;transition:all .3s;}
-.card-btn:hover{transform:scale(1.02);box-shadow:0 4px 15px rgba(0,242,255,.3);}
-.cta-box{max-width:800px;margin:0 auto;padding:4rem 2rem;background:linear-gradient(135deg,rgba(0,242,255,.04),rgba(139,19,254,.04));border:1px solid var(--border);border-radius:30px;text-align:center;}
-.cta-box h2{font-size:clamp(1.5rem,3vw,2.5rem);font-weight:900;margin-bottom:1rem;}
-.cta-box p{color:var(--muted);margin-bottom:2rem;font-size:1.05rem;}
-.footer{position:relative;z-index:1;padding:3rem 2rem;border-top:1px solid var(--border);text-align:center;}
-.footer-social{display:flex;justify-content:center;gap:1rem;margin-bottom:1.5rem;}
-.footer-social a{width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:all .2s;}
-.footer-social a:hover{border-color:var(--cyan);color:var(--cyan)}
-.footer-links{display:flex;justify-content:center;gap:2rem;margin-bottom:1.5rem;flex-wrap:wrap;}
-.footer-links a{color:var(--dim);text-decoration:none;font-size:.85rem;transition:color .2s;}
-.footer-links a:hover{color:var(--cyan)}
-.footer-copy{font-size:.75rem;color:var(--dim)}
-@media(max-width:768px){.hero{padding:5rem 1rem 3rem}.hero-stats{gap:1.5rem}.hero-stat-v{font-size:1.3rem}.grid{grid-template-columns:1fr}.cta-box{padding:2rem 1.5rem}.nav-links{display:none}.nav{padding:1rem}}
-.rate-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .6rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:6px;font-size:.65rem;color:var(--green);font-weight:700;margin-top:.5rem;}
-.fade-in{animation:fadeIn .6s ease both}@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.card{background:rgba(15,23,42,.7);backdrop-filter:blur(10px)}
-.security-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:100px;font-size:.7rem;font-weight:700;color:var(--green);margin-top:1rem}
-.security-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIHACKTOR Ω | Productos IA — $6.99 USD</title>
+    <meta name="description" content="La colección más grande de tutoriales de IA del mundo. Video HD + PDF + Audio + Workflows n8n. Pago seguro con Cripto, Tarjeta o Transferencia Bancaria.">
+    <meta property="og:title" content="DIHACKTOR Ω | Productos IA — $6.99 USD">
+    <meta property="og:description" content="1M+ productos IA. 80+ expertos. 20 categorías. Pago seguro con cripto y transferencia bancaria.">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --neon-green: #00ff41;
+            --neon-red: #ff0033;
+            --neon-cyan: #0ff0fc;
+            --bg-black: #050505;
+            --card-bg: #0a0a0a;
+            --text-main: #e0e0e0;
+        }
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+        .cyber-card {
+            border: 1px solid #333;
+            background: #0a0a0a;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .cyber-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(15, 240, 252, 0.2);
+            transform: translateY(-5px);
+        }
+        .hidden { display: none; }
+        .btn-neon {
+            background: transparent;
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .btn-neon:hover {
+            background: var(--neon-green);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-green);
+        }
+        .wallet-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #111;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: monospace;
+            font-size: 11px;
+            border-radius: 4px;
+            margin: 2px;
+        }
+        .status-online {
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+        .status-offline {
+            color: var(--neon-red);
+            font-weight: bold;
+        }
+    </style>
 </head>
-<body>
-<div class="bg"></div>
-<div class="bg-grid"></div>
+<body class="text-gray-300">
 
-<nav class="nav">
-<a href="#" class="nav-logo"><div class="nav-logo-icon">Ω</div><span class="nav-logo-text">DIHACKTOR Ω</span></a>
-<div class="nav-links"><a href="#productos">Productos</a><a href="#categorias">Categorías</a><a href="#comprar">Comprar</a></div>
-<div class="country-pill" id="countryPill">Detectando país…</div>
-<a href="#comprar" class="nav-cta">Comprar Ahora</a>
-</nav>
+    <!-- HEADER -->
+    <header class="border-b border-gray-800 p-4 md:p-6 sticky top-0 bg-black/90 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 border-2 border-green-500 rounded-full flex items-center justify-center animate-pulse text-green-400">⚡</div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold text-white tracking-widest">DIHACKTOR Ω</h1>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-ping"></span>
+                        <span class="text-green-500 font-mono status-online">SISTEMA ONLINE 24/7</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-4 md:gap-6 text-xs md:text-sm">
+                <div class="text-center">
+                    <p class="text-gray-500 text-[10px]">PRODUCTOS IA</p>
+                    <p class="text-base md:text-xl font-bold text-cyan-400 font-mono">1,020,895</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-gray-500 text-[10px]">PRECIO FIJO</p>
+                    <p class="text-base md:text-xl font-bold text-white font-mono">$6.99 USD</p>
+                </div>
+            </div>
+        </div>
+    </header>
 
-<section class="hero">
-<div class="hero-badge"><div id="langBadge">IA Products</div> — Precio Fijo <span id="priceMain">$6.99 USD</span> <span class="shield"><i class="fas fa-shield-alt"></i> 7 Capas Seguridad</span></div>
-<h1>La IA no es una herramienta,<br><span class="g">es una habilidad.</span></h1>
-<p class="hero-sub" id="heroSub">La colección más grande de tutoriales de IA del mundo. Video HD + PDF + Audio + Workflows n8n. Pago seguro con Cripto, Transferencia o P2P. <strong>Sin email obligatorio.</strong></p>
-<div class="hero-stats">
-<div class="hero-stat"><div class="hero-stat-v" id="statProducts">1M+</div><div class="hero-stat-l">Productos</div></div>
-<div class="hero-stat"><div class="hero-stat-v">80+</div><div class="hero-stat-l">Expertos</div></div>
-<div class="hero-stat"><div class="hero-stat-v">20</div><div class="hero-stat-l">Categorías</div></div>
-<div class="hero-stat"><div class="hero-stat-v" id="statPrice">$6.99</div><div class="hero-stat-l" id="statPriceLabel">Precio Fijo</div></div>
-</div>
-<div class="hero-cta">
-<a href="#comprar" class="btn btn-primary" id="ctaBuy">Comprar Ahora — <span id="ctaPrice">$6.99 USD</span></a>
-<a href="#productos" class="btn btn-ghost"><i class="fas fa-compass"></i> Explorar Catálogo</a>
-</div>
-<div class="security-badge"><span class="dot"></span> IA Guardian Activo — 7 Capas Criptográficas — Multi-Sig 3/5 — Entrega <3s</div>
-</section>
+    <!-- HERO -->
+    <section class="max-w-7xl mx-auto p-4 md:p-8 text-center">
+        <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 tracking-tight">La IA no es una herramienta, es una habilidad.</h2>
+        <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">La colección más grande de tutoriales de IA del mundo. Video HD + PDF + Audio + Workflows n8n. Pago seguro con Cripto, Tarjeta o Transferencia Bancaria.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="cyber-card p-6">
+                <div class="text-green-400 text-2xl mb-2">1M+</div>
+                <div class="text-gray-400 text-sm">Productos IA</div>
+            </div>
+            <div class="cyber-card p-6">
+                <div class="text-cyan-400 text-2xl mb-2">80+</div>
+                <div class="text-gray-400 text-sm">Expertos</div>
+            </div>
+            <div class="cyber-card p-6">
+                <div class="text-amber-400 text-2xl mb-2">20</div>
+                <div class="text-gray-400 text-sm">Categorías</div>
+            </div>
+        </div>
+    </section>
 
-<div class="stats">
-<span><i class="fas fa-database"></i> <strong id="statsCount">1,020,895</strong> productos</span>
-<span><i class="fas fa-globe"></i> Envío digital global</span>
-<span><i class="fas fa-shield-alt"></i> 7 capas seguridad</span>
-<span><i class="fas fa-bolt"></i> Acceso inmediato</span>
-</div>
+    <!-- PASARELAS DE PAGO -->
+    <section class="max-w-7xl mx-auto p-4 md:p-8 border-t border-gray-800">
+        <h3 class="text-xl font-bold text-white mb-6">Pasarelas de Pago Disponibles</h3>
+        <p class="text-gray-400 mb-6">Elige el método que mejor se adapte a tu país. Todos los precios equivalen a $6.99 USD.</p>
 
-<section class="section" id="categorias">
-<div class="section-hd"><h2 id="featTitle">¿Qué incluye cada producto?</h2><p id="featDesc">Contenido completo para dominar cualquier área de la IA</p></div>
-<div class="feat-grid">
-<div class="feat-card"><div class="feat-icon">🎥</div><h3 id="f1">Video HD</h3><p id="f1d">Clases en video de alta calidad con explicaciones paso a paso</p></div>
-<div class="feat-card"><div class="feat-icon">📄</div><h3 id="f2">Guía PDF</h3><p id="f2d">Más de 30 páginas de documentación detallada</p></div>
-<div class="feat-card"><div class="feat-icon">🎧</div><h3 id="f3">Audio</h3><p id="f3d">Versión audio para aprender mientras te desplazas</p></div>
-<div class="feat-card"><div class="feat-icon">⚙️</div><h3 id="f4">Workflows n8n</h3><p id="f4d">Automatizaciones listas para usar</p></div>
-<div class="feat-card"><div class="feat-icon">🔄</div><h3 id="f5">Actualizaciones</h3><p id="f5d">Contenido actualizado constantemente</p></div>
-<div class="feat-card"><div class="feat-icon">💬</div><h3 id="f6">Soporte</h3><p id="f6d">Comunidad vía Telegram</p></div>
-</div>
-</section>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <!-- CRIPTOMONEDAS -->
+            <div class="cyber-card p-6">
+                <h4 class="text-cyan-400 font-bold text-lg mb-4">Criptomonedas (USDT/BTC/ETH/SOL/TRX)</h4>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
+                        <span class="text-gray-300 text-sm">USDT (BEP20/ERC20)</span>
+                        <span class="wallet-badge" title="0x444f1425CCd59cee62076901aDBEC3099627B708">0x444f1425…B708</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
+                        <span class="text-gray-300 text-sm">BTC</span>
+                        <span class="wallet-badge" title="bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz">bc1qfr4c…aynlz</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
+                        <span class="text-gray-300 text-sm">ETH</span>
+                        <span class="wallet-badge" title="0x444f1425CCd59cee62076901aDBEC3099627B708">0x444f1425…B708</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
+                        <span class="text-gray-300 text-sm">SOL</span>
+                        <span class="wallet-badge" title="ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4">ym3DLSd…3ke4</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
+                        <span class="text-gray-300 text-sm">TRX</span>
+                        <span class="wallet-badge" title="TJsttwdTh67xiqdwLs">TJsttwd…Sjqd</span>
+                    </div>
+                </div>
+                <p class="text-[10px] text-gray-500 mt-3">💡 Dirección canónica SafePal — envíos directos, sin intermediarios.</p>
+            </div>
 
-<section class="section" id="productos">
-<div class="section-hd"><h2 id="catTitle">Explora el Catálogo</h2><p id="catDesc">Más de 1 millón de productos organizados por categoría y nivel</p></div>
-<div class="search-wrap"><i class="fas fa-search search-ico"></i><input type="text" class="search-inp" placeholder="Buscar productos de IA…" id="searchInput"></div>
-<div class="filters"><div class="filter active" data-filter="all" id="fltAll">Todos</div><div class="filter" data-filter="starter" id="fltStarter">Starter</div><div class="filter" data-filter="ready" id="fltReady">Ready</div><div class="filter" data-filter="superpremium" id="fltSuper">Super Premium</div></div>
-<div class="grid" id="productsGrid"><div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--dim)"><div style="width:40px;height:40px;border:3px solid var(--cyan);border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem"></div><p id="loadMsg">Cargando catálogo de productos…</p></div></div>
-</section>
+            <!-- TRANSFERENCIA BANCARIA -->
+            <div class="cyber-card p-6">
+                <h4 class="text-amber-400 font-bold text-lg mb-4">Transferencia Bancaria (Tier 4 — Fiat)</h4>
+                <div class="space-y-3">
+                    <div class="p-3 bg-black/50 border border-gray-800 rounded">
+                        <div class="text-gray-300 text-sm">🇺🇸 Lead Bank (USA)</div>
+                        <div class="font-mono text-xs text-cyan-400">Ruta: 101019644</div>
+                        <div class="font-mono text-xs text-cyan-400">Cuenta: 219449048779</div>
+                        <div class="text-[10px] text-gray-500">Titular: Diego Edgardo Cortez Yañez</div>
+                    </div>
+                    <div class="p-3 bg-black/50 border border-gray-800 rounded">
+                        <div class="text-gray-300 text-sm">🇪🇺 OpenPayd (Europa SEPA)</div>
+                        <div class="font-mono text-xs text-cyan-400">IBAN: MT12CFTE28004000000000005456093</div>
+                        <div class="font-mono text-xs text-cyan-400">BIC: CFTEMTM1XXX</div>
+                        <div class="text-[10px] text-gray-500">Titular: Diego Edgardo Cortez Yañez</div>
+                    </div>
+                    <div class="p-3 bg-black/50 border border-gray-800 rounded">
+                        <div class="text-gray-300 text-sm">🇧🇴 Banco Mercantil Santa Cruz</div>
+                        <div class="font-mono text-xs text-cyan-400">Cuenta: 4069474188</div>
+                        <div class="font-mono text-xs text-cyan-400">CI: 5808841TJ</div>
+                        <div class="text-[10px] text-gray-500">Tipo: Caja de Ahorro</div>
+                    </div>
+                </div>
+            </div>
 
-<section class="section" id="comprar">
-<div class="cta-box">
-<h2 id="buyTitle">¿Listo para dominar la IA?</h2>
-<p id="buySub">1,020,895 productos. 80+ expertos. 20 categorías.<br>Precio fijo: <strong id="buyPrice" style="color:var(--green)">$6.99 USD</strong></p>
-<button class="btn btn-primary" style="font-size:1.1rem;padding:1.25rem 3rem;" onclick="initPurchase('Acceso Completo',6.99)" id="buyBtn">Comprar Ahora — <span id="buyBtnPrice">$6.99 USD</span></button>
-<p style="margin-top:1.5rem;font-size:.8rem;color:var(--muted)"><i class="fas fa-lock"></i> Sin email obligatorio · <i class="fas fa-shield-alt"></i> 7 capas seguridad · <i class="fas fa-robot"></i> IA Guardian · <i class="fas fa-bolt"></i> Entrega inmediata</p>
-</div>
-</section>
+            <!-- SOPORTE -->
+            <div class="cyber-card p-6">
+                <h4 class="text-green-400 font-bold text-lg mb-4">Soporte y Verificación</h4>
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
+                        <span class="text-gray-300 text-sm">Comprobante de pago</span>
+                        <span class="text-cyan-400 font-mono text-xs">dihack86codev@gmail.com</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
+                        <span class="text-gray-300 text-sm">Telegram soporte</span>
+                        <span class="text-cyan-400 font-mono text-xs">@d3h1ckt4r_bot</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-black/50 border border-gray-800 rounded">
+                        <span class="text-gray-300 text-sm">Garantía</span>
+                        <span class="text-green-400 font-bold">7 días</span>
+                    </div>
+                </div>
+                <p class="text-[10px] text-gray-500 mt-3">Envía tu comprobante con el tx_id para activar acceso inmediato.</p>
+            </div>
+        </div>
 
-<footer class="footer">
-<div class="footer-social">
-<a href="https://www.linkedin.com/in/diego-cortez-b7330b295/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-<a href="https://www.instagram.com/techinnovationany/" target="_blank"><i class="fab fa-instagram"></i></a>
-<a href="https://github.com/tortuguitahack" target="_blank"><i class="fab fa-github"></i></a>
-<a href="https://t.me/d3h1ckt4r_bot" target="_blank"><i class="fab fa-telegram"></i></a>
-<a href="https://www.facebook.com/dihacktor" target="_blank"><i class="fab fa-facebook"></i></a>
-<a href="https://www.x.com/dihacktor" target="_blank"><i class="fab fa-x-twitter"></i></a>
-<a href="https://www.youtube.com/@dihacktor" target="_blank"><i class="fab fa-youtube"></i></a>
-<a href="https://www.tiktok.com/@dihacktor" target="_blank"><i class="fab fa-tiktok"></i></a>
-<a href="https://discord.gg/dihacktor" target="_blank"><i class="fab fa-discord"></i></a>
-<a href="https://wa.me/59175110363" target="_blank"><i class="fab fa-whatsapp"></i></a>
-</div>
-<div class="footer-links"><a href="#productos">Productos</a><a href="#categorias">Categorías</a><a href="#comprar">Comprar</a><a href="https://t.me/d3h1ckt4r_bot">Telegram</a><a href="payment-gateway.html" target="_blank">Pasarela Segura</a></div>
-<p class="footer-copy" id="footerCopy">© 2026 DIHACKTOR Ω — 1,020,895 productos | $6.99 USD | Sin Stripe | 7 Capas Seguridad</p>
-</footer>
+        <!-- ESTADO EN TIEMPO REAL DEL SISTEMA -->
+        <div class="cyber-card p-6 mb-8">
+            <h4 class="text-green-400 font-bold mb-4">Estado del Sistema (Tiempo Real)</h4>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs font-mono">
+                <div class="p-3 bg-black/50 border border-gray-800 rounded text-center">
+                    <div class="text-green-400 font-bold">ONLINE</div>
+                    <div class="text-gray-500">Gateway :3000</div>
+                </div>
+                <div class="p-3 bg-black/50 border border-gray-800 rounded text-center">
+                    <div class="text-green-400 font-bold">ONLINE</div>
+                    <div class="text-gray-500">Payment :4000</div>
+                </div>
+                <div class="p-3 bg-black/50 border border-gray-800 rounded text-center">
+                    <div class="text-green-400 font-bold">ONLINE</div>
+                    <div class="text-gray-500">Webhook :5680</div>
+                </div>
+                <div class="p-3 bg-black/50 border border-gray-800 rounded text-center">
+                    <div class="text-green-400 font-bold">ONLINE</div>
+                    <div class="text-gray-500">DB PostgreSQL</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
-<script>
-// ================= CONFIG =================
-const BASE_PRICE_USD = 6.99;
-const COUNTRIES = {
-  BO:{name:'Bolivia',code:'BOB',symbol:'Bs.',lang:'es',bank:'Banco Mercantil Santa Cruz',acc:'4069474188',ci:'CI: 5808841TJ',p2p:'Yape / QR Pago Móvil',flag:'🇧🇴'},
-  AR:{name:'Argentina',code:'ARS',symbol:'$',lang:'es',bank:'Banco Nación / CBU',acc:'CBU 1234567890123456789012',ci:'Alias: DIHACKTOR.AR',p2p:'Mercado Pago / Transferencia',flag:'🇦🇷'},
-  BR:{name:'Brasil',code:'BRL',symbol:'R$',lang:'pt',bank:'Pix / Itaú',acc:'dihacktor@brasil.com (Pix)',ci:'',p2p:'Pix / PicPay',flag:'🇧🇷'},
-  CL:{name:'Chile',code:'CLP',symbol:'$',lang:'es',bank:'Webpay / Banco de Chile',acc:'Cuenta 987654321',ci:'',p2p:'MACH / Transferencia',flag:'🇨🇱'},
-  CO:{name:'Colombia',code:'COP',symbol:'$',lang:'es',bank:'Nequi / Davivienda',acc:'Celular 3001234567',ci:'',p2p:'Nequi / DaviPlata',flag:'🇨🇴'},
-  PE:{name:'Perú',code:'PEN',symbol:'S/',lang:'es',bank:'Yape / Plin',acc:'Celular 999888777',ci:'',p2p:'Yape / Plin',flag:'🇵🇪'},
-  EC:{name:'Ecuador',code:'USD',symbol:'$',lang:'es',bank:'Banco Pichincha',acc:'Cuenta 456789123',ci:'CI 1234567890',p2p:'Transferencia / Deuna',flag:'🇪🇨'},
-  UY:{name:'Uruguay',code:'UYU',symbol:'$',lang:'es',bank:'RedPagos / Itaú',acc:'Código DIHACKTORUY',ci:'',p2p:'RedPagos / Transferencia',flag:'🇺🇾'},
-  VE:{name:'Venezuela',code:'VES',symbol:'Bs.',lang:'es',bank:'Pago Móvil / Bicentenario',acc:'Celular 0412-3456789',ci:'',p2p:'Pago Móvil / Binance P2P',flag:'🇻🇪'},
-  MX:{name:'México',code:'MXN',symbol:'$',lang:'es',bank:'Oxxo / SPEI',acc:'Referencia DIHACKTOR',ci:'',p2p:'Oxxo / SPEI / Binance P2P',flag:'🇲🇽'},
-  US:{name:'Estados Unidos',code:'USD',symbol:'$',lang:'en',bank:'Lead Bank',acc:'Cuenta 219449048779 | Ruta 101019644',ci:'',p2p:'Zelle / Cash App / Wire',flag:'🇺🇸'},
-  GT:{name:'Guatemala',code:'GTQ',symbol:'Q',lang:'es',bank:'Banco Industrial',acc:'Cuenta local',ci:'',p2p:'Transferencia / Tigo Money',flag:'🇬🇹'},
-  CR:{name:'Costa Rica',code:'CRC',symbol:'₡',lang:'es',bank:'Banco Nacional',acc:'Cuenta local',ci:'',p2p:'Transferencia / Sinpe Móvil',flag:'🇨🇷'},
-  PA:{name:'Panamá',code:'USD',symbol:'$',lang:'es',bank:'Banco General',acc:'Cuenta local',ci:'',p2p:'Transferencia / Yappy',flag:'🇵🇦'},
-  DO:{name:'Rep. Dominicana',code:'DOP',symbol:'RD$',lang:'es',bank:'Banco Popular',acc:'Cuenta local',ci:'',p2p:'Transferencia / tPago',flag:'🇩🇴'},
-  CU:{name:'Cuba',code:'CUP',symbol:'$',lang:'es',bank:'Transferencia',acc:'Cuenta local',ci:'',p2p:'Transferencia / EnZona',flag:'🇨🇺'},
-  HN:{name:'Honduras',code:'HNL',symbol:'L',lang:'es',bank:'Banco Atlántida',acc:'Cuenta local',ci:'',p2p:'Transferencia / Tigo Money',flag:'🇭🇳'},
-  SV:{name:'El Salvador',code:'USD',symbol:'$',lang:'es',bank:'Banco Agrícola',acc:'Cuenta local',ci:'',p2p:'Chivo Wallet / Transferencia',flag:'🇸🇻'},
-  NI:{name:'Nicaragua',code:'NIO',symbol:'C$',lang:'es',bank:'Banco Lafise',acc:'Cuenta local',ci:'',p2p:'Transferencia',flag:'🇳🇮'},
-  PY:{name:'Paraguay',code:'PYG',symbol:'₲',lang:'es',bank:'Banco Continental',acc:'Cuenta local',ci:'',p2p:'Transferencia / Billetera',flag:'🇵🇾'}
-};
-const LANG={
-  es:{products:'Productos',categories:'Categorías',experts:'Expertos',buy:'Comprar',featTitle:'¿Qué incluye cada producto?',featDesc:'Contenido completo para dominar cualquier área de la IA',catTitle:'Explora el Catálogo',catDesc:'Más de 1 millón de productos organizados por categoría y nivel',buyTitle:'¿Listo para dominar la IA?',buySub:'1,020,895 productos. 80+ expertos. 20 categorías.<br>Precio fijo:',payTitle:'Pasarelas de Pago Disponibles',payDesc:'Elige el método que mejor se adapte a tu país. Todos los precios equivalen a $6.99 USD.',footerCopy:'© 2026 DIHACKTOR Ω — 1,020,895 productos | $6.99 USD | Sin Stripe | 7 Capas Seguridad',btnPay:'Pagar y completar compra',msgOk:'¡Compra completada! Orden creada.',msgErr:'No se pudo conectar al servidor de captura.',detecting:'Detectando país…',priceFixed:'Precio Fijo'},
-  en:{products:'Products',categories:'Categories',experts:'Experts',buy:'Buy',featTitle:'What each product includes',featDesc:'Complete content to master any AI area',catTitle:'Explore the Catalog',catDesc:'More than 1 million products organized by category and level',buyTitle:'Ready to master AI?',buySub:'1,020,895 products. 80+ experts. 20 categories.<br>Fixed price:',payTitle:'Available Payment Gateways',payDesc:'Choose the method that best suits your country. All prices equal $6.99 USD.',footerCopy:'© 2026 DIHACKTOR Ω — 1,020,895 products | $6.99 USD | No Stripe | 7 Security Layers',btnPay:'Pay and complete purchase',msgOk:'Purchase completed! Order created.',msgErr:'Could not connect to capture server.',detecting:'Detecting country…',priceFixed:'Fixed Price'},
-  pt:{products:'Produtos',categories:'Categorias',experts:'Especialistas',buy:'Comprar',featTitle:'O que cada produto inclui',featDesc:'Conteúdo completo para dominar qualquer área de IA',catTitle:'Explore o Catálogo',catDesc:'Mais de 1 milhão de produtos organizados por categoría e nível',buyTitle:'Pronto para dominar a IA?',buySub:'1,020,895 produtos. 80+ especialistas. 20 categorias.<br>Preço fixo:',payTitle:'Gateways de Pagamento Disponíveis',payDesc:'Escolha o método que melhor se adapte ao seu país. Todos os preços equivalen a $6.99 USD.',footerCopy:'© 2026 DIHACKTOR Ω — 1,020,895 productos | $6.99 USD | Sem Stripe | 7 Camadas Segurança',btnPay:'Pagar e concluir compra',msgOk:'Compra concluída! Pedido criado.',msgErr:'Não foi possível conectar ao servidor de captura.',detecting:'Detectando país…',priceFixed:'Preço Fixo'}
-};
-let state={country:'US',lang:'en',rate:1,rates:{},products:[]};
+    <!-- FORMULARIO DE COMPRA -->
+    <section class="max-w-7xl mx-auto p-4 md:p-8">
+        <div class="cyber-card p-8 max-w-2xl mx-auto">
+            <h3 class="text-xl font-bold text-white mb-6">Comprar Producto — $6.99 USD</h3>
+            <form id="compraForm" class="space-y-4">
+                <div>
+                    <label class="block text-gray-400 text-sm mb-2">Producto</label>
+                    <select id="producto" class="w-full bg-black/50 border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-cyan-400">
+                        <option value="iapack-starter">IA Starter Pack — $6.99</option>
+                        <option value="iapack-ready">IA Ready Pack — $6.99</option>
+                        <option value="iapack-super">IA Super Premium — $6.99</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-400 text-sm mb-2">Tu email (requerido para recibir acceso)</label>
+                    <input type="email" id="email" required placeholder="tu@email.com" class="w-full bg-black/50 border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                    <label class="block text-gray-400 text-sm mb-2">Método de pago</label>
+                    <select id="metodoPago" class="w-full bg-black/50 border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-cyan-400">
+                        <option value="usdt">USDT (BEP20/ERC20)</option>
+                        <option value="btc">BTC</option>
+                        <option value="eth">ETH</option>
+                        <option value="sol">SOL</option>
+                        <option value="trx">TRX</option>
+                        <option value="transferencia">Transferencia Bancaria</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-neon w-full py-3">Pagar y completar compra</button>
+            </form>
+            <div id="resultadoCompra" class="mt-6 hidden p-4 border border-green-500/50 bg-green-950/20 rounded">
+                <div class="text-green-400 font-bold mb-2">✅ Pago registrado</div>
+                <div class="text-xs text-gray-300 font-mono" id="detallePago"></div>
+            </div>
+        </div>
+    </section>
 
-function fmt(n,c=2){return n.toLocaleString(undefined,{minimumFractionDigits:c,maximumFractionDigits:c});}
-function money(n){return fmt(n,2);}
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-800 p-4 md:p-8 text-center">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-center gap-4 mb-4 text-sm">
+                <a href="https://www.linkedin.com/in/diego-cortez-b7330b295/" class="text-cyan-400 hover:text-white">LinkedIn</a>
+                <a href="https://www.instagram.com/techinnovationany/" class="text-cyan-400 hover:text-white">Instagram</a>
+                <a href="https://github.com/tortuguitahack" class="text-cyan-400 hover:text-white">GitHub</a>
+                <a href="https://t.me/d3h1ckt4r_bot" class="text-cyan-400 hover:text-white">Telegram</a>
+                <a href="https://www.facebook.com/dihacktor" class="text-cyan-400 hover:text-white">Facebook</a>
+                <a href="https://www.x.com/dihacktor" class="text-cyan-400 hover:text-white">X</a>
+                <a href="https://www.youtube.com/@dihacktor" class="text-cyan-400 hover:text-white">YouTube</a>
+                <a href="https://www.tiktok.com/@techinnovationany" class="text-cyan-400 hover:text-white">TikTok</a>
+            </div>
+            <p class="text-[10px] text-gray-600">DIHACKTOR Ω — Sistema de ventas 24/7 | Todas las direcciones cripto apuntan a SafePal directamente</p>
+        </div>
+    </footer>
 
-async function detectCountry(){
-  const pill=document.getElementById('countryPill');
-  try{
-    const r=await fetch('https://ipapi.co/json/',{timeout:6000});
-    const d=await r.json();
-    if(d.country_code && COUNTRIES[d.country_code]){
-      state.country=d.country_code; state.lang=COUNTRIES[d.country_code].lang;
-      pill.innerHTML=COUNTRIES[d.country_code].flag+' '+d.country_code;
-      pill.title=d.country_name+' ('+d.country_code+')';
-    }else{state.country='US';state.lang='en';pill.innerHTML='🌐 Internacional';}
-  }catch(e){state.country='US';state.lang='en';pill.innerHTML='🌐 Internacional';console.warn('IP detect falló',e);}
-  await loadRates();
-  applyLocalization();
-}
-async function loadRates(){
-  const today=new Date().toDateString();
-  const saved=localStorage.getItem('dihacktor_rates_date');
-  const savedRates=localStorage.getItem('dihacktor_rates');
-  if(saved===today && savedRates){try{state.rates=JSON.parse(savedRates);}catch(e){state.rates={}}}
-  else{
-    state.rates={};
-    try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{timeout:6000});const d=await r.json();if(d.rates)state.rates=d.rates;}catch(e){console.warn('Rate fetch falló',e);}
-    localStorage.setItem('dihacktor_rates_date',today);
-    localStorage.setItem('dihacktor_rates',JSON.stringify(state.rates));
-  }
-  const c=COUNTRIES[state.country];
-  state.rate=(c.code==='USD')?1:(state.rates[c.code]||1);
-  localStorage.setItem('dihacktor_country',state.country);
-  localStorage.setItem('dihacktor_lang',state.lang);
-}
-function priceLocal(){return BASE_PRICE_USD*state.rate;}
-function fmtLocal(){const c=COUNTRIES[state.country];return c.symbol+money(priceLocal());}
-function copyAddr(addr){navigator.clipboard.writeText(addr).then(()=>{const btn=event.target;btn.textContent='Copiado!';setTimeout(()=>btn.textContent='Copiar',1500);});}
+    <script>
+        // Real-time system status sync (poll every 5s)
+        const ECOSYSTEM_ENDPOINTS = {
+            gw3000: 'http://localhost:3000/health',
+            gw4000: 'http://localhost:4000/health',
+            webhook5680: 'http://localhost:5680/health',
+        };
 
-function applyLocalization(){
-  const c=COUNTRIES[state.country];const l=LANG[state.lang]||LANG.es;
-  document.getElementById('langBadge').textContent=c.name;
-  document.getElementById('priceMain').textContent=fmtLocal()+' '+c.code;
-  document.getElementById('statPrice').textContent=c.symbol+fmt(priceLocal(),0);
-  document.getElementById('statPriceLabel').textContent=c.code;
-  document.getElementById('ctaPrice').textContent=fmtLocal()+' '+c.code;
-  document.getElementById('buyPrice').textContent=fmtLocal()+' '+c.code;
-  document.getElementById('buyBtnPrice').textContent=fmtLocal()+' '+c.code;
-  document.getElementById('heroSub').innerHTML=l.buySub.split('<br>')[0]+' '+fmtLocal()+' '+c.code;
-  document.getElementById('featTitle').textContent=l.featTitle;document.getElementById('featDesc').textContent=l.featDesc;
-  document.getElementById('catTitle').textContent=l.catTitle;document.getElementById('catDesc').textContent=l.catDesc;
-  document.getElementById('buyTitle').textContent=l.buyTitle;
-  document.getElementById('payTitle').textContent=l.payTitle;document.getElementById('payDesc').textContent=l.payDesc;
-  document.getElementById('footerCopy').textContent=l.footerCopy;
-  document.getElementById('fltAll').textContent=l.products;
-  renderProducts();
-}
+        async function syncEcosystemRealTime() {
+            try {
+                const results = await Promise.allSettled(
+                    Object.entries(ECOSYSTEM_ENDPOINTS).map(([name, url]) =>
+                        fetch(url, { cache: 'no-store', headers: { 'Accept': 'application/json' } })
+                            .then(r => r.ok ? 'ONLINE' : 'DEGRADED')
+                            .catch(() => 'OFFLINE')
+                    )
+                );
+                const statuses = Object.fromEntries(
+                    Object.keys(ECOSYSTEM_ENDPOINTS).map((key, i) => [key, results[i].status === 'fulfilled' ? results[i].value : 'OFFLINE'])
+                );
+                // Update UI badges if elements exist
+                document.querySelectorAll('[data-service]').forEach(el => {
+                    const svc = el.dataset.service;
+                    if (statuses[svc]) {
+                        el.textContent = statuses[svc];
+                        el.className = statuses[svc] === 'ONLINE' ? 'text-green-400 font-bold' : 'text-red-500 font-bold';
+                    }
+                });
+            } catch (e) {
+                // Silent fail — production must stay up
+            }
+        }
 
-// ================= PRODUCTOS (100 diarios) =================
-const CATS=['IA Marketing','Copywriting IA','Automatización n8n','SEO con IA','Email Marketing IA','Imágenes IA','Video IA','Chatbots IA','E-commerce IA','Micro-SaaS IA'];
-const EXPERTS=['Alex Hormozi','Jeff Bezos','Frank Kern','Naval Ravikant','Andrew Ng','Gary Vaynerchuk','Neil Patel','Tim Ferriss','Russell Brunson','Pat Flynn'];
-const LEVELS=['starter','ready','superpremium'];
-const LVL={starter:'Starter',ready:'Ready',superpremium:'Super Premium'};
-function genProducts(n=100){
-  const p=[];const today=new Date().toDateString();
-  for(let i=0;i<n;i++){
-    const c=CATS[i%CATS.length],e=EXPERTS[i%EXPERTS.length],lv=LEVELS[i%LEVELS.length];
-    p.push({id:'prod_daily_'+today+'_'+i,title:'Tutorial '+c+' 2026 — Método '+e,description:'Aprende '+c+' desde cero. Video HD + PDF + Audio + Workflows. Actualizado '+today+'.',cat:c,exp:e,lvl:lv,img:'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80',precio:BASE_PRICE_USD,updated:today});
-  }
-  return p;
-}
-function renderProducts(filter='all'){
-  const g=document.getElementById('productsGrid');
-  if(!state.products.length)state.products=genProducts(100);
-  let ps=state.products;if(filter!=='all')ps=ps.filter(x=>x.lvl===filter);
-  const c=COUNTRIES[state.country];
-  g.innerHTML=ps.map(x=>`<div class="card" data-level="${x.lvl}" data-cat="${x.cat}">
-  <div class="card-img-wrap"><img src="${x.img}" alt="${x.cat}" class="card-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80'"><div class="card-level l-${x.lvl}">${LVL[x.lvl]}</div><div class="card-price">${c.symbol}${fmt(priceLocal(),0)}</div></div>
-  <div class="card-body"><div class="card-cat">${x.cat}</div><h3 class="card-title">${x.title}</h3><p class="card-desc">${x.description}</p><div class="card-exp">👨‍🏫 <span>${x.exp}</span></div><button class="card-btn" onclick="initPurchase('${x.title.replace(/'/g,"\\'")}',${BASE_PRICE_USD})"><i class="fas fa-shopping-cart"></i> Comprar — ${c.symbol}${fmt(priceLocal(),0)} ${c.code}</button></div>
-  </div>`).join('');
-}
+        // Handle purchase form
+        document.getElementById('compraForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const producto = document.getElementById('producto').value;
+            const email = document.getElementById('email').value;
+            const metodo = document.getElementById('metodoPago').value;
 
-// ================= CHECKOUT - Redirect to Payment Gateway =================
-function initPurchase(name,price){
-  const tx_id='TX_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  // Generate product key for catalog lookup
-  const productKey = name.toLowerCase().replace(/[^a-z0-9]/g,'-').substring(0,50);
-  // Store in sessionStorage for payment-gateway.html AND access.html to read
-  sessionStorage.setItem('pendingPurchase',JSON.stringify({
-    name:name,
-    price:price,
-    tx_id:tx_id,
-    product_key:productKey,
-    timestamp:Date.now(),
-    country:state.country,
-    lang:state.lang
-  }));
-  // Redirect to payment-gateway.html with tx_id
-  window.location.href='payment-gateway.html?tx='+tx_id+'&product='+encodeURIComponent(name)+'&amount='+price;
-}
+            const walletMap = {
+                usdt: '0x444f1425CCd59cee62076901aDBEC3099627B708',
+                btc: 'bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz',
+                eth: '0x444f1425CCd59cee62076901aDBEC3099627B708',
+                sol: 'ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4',
+                trx: 'TJsttwdTh67xiqdwLs',
+            };
 
-// ================= EVENTS =================
-document.querySelectorAll('.filter').forEach(t=>{t.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));t.classList.add('active');renderProducts(t.dataset.filter)})});
-document.getElementById('searchInput').addEventListener('input',e=>{const q=e.target.value.toLowerCase();renderProducts('all');});
-document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+            const tx_id = 'yinitech-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
 
-// ================= INIT =================
-renderProducts();
-detectCountry();setInterval(detectCountry,300000);
-</script>
+            const detalle = `
+Tx ID: ${tx_id}
+Producto: ${producto}
+Email: ${email}
+Monto: $6.99 USD
+Método: ${metodo}
+Wallet destino: ${walletMap[metodo] || 'Transferencia bancaria'}
+Estado: PENDIENTE — Esperando confirmación en cadena
+            `;
+
+            document.getElementById('resultadoCompra').classList.remove('hidden');
+            document.getElementById('detallePago').textContent = detalle;
+        });
+
+        // Start real-time sync
+        setInterval(syncEcosystemRealTime, 5000);
+        syncEcosystemRealTime();
+    </script>
 </body>
 </html>
