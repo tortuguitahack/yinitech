@@ -308,6 +308,13 @@ h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;font-family:'Space Grotesk
 <h4>1. Usuario Inicia Compra</h4>
 <p>Selecciona producto → Click "Comprar Ahora" → Genera TX_ID único (SHA-3-256 + timestamp + nonce)</p>
 <div class="detail">TX_ID: <span id="txDisplay">TX_20261129_...</span> | Sin email requerido | Device fingerprint capturado</div>
+<div class="product-info" style="background:rgba(0,242,255,.1);border:1px solid rgba(0,242,255,.3);border-radius:8px;padding:1rem;margin:.5rem 0;">
+  <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+    <div><strong>SKU:</strong> <span id="skuDisplay" style="font-family:monospace;color:#00f2ff;">—</span></div>
+    <div><strong>Producto:</strong> <span id="titleDisplay" style="color:#f1f5f9;">—</span></div>
+    <div><strong>Precio:</strong> <span id="priceDisplay" style="color:#10b981;font-weight:bold;">— USD</span></div>
+  </div>
+</div>
 </div>
 </div>
 <div class="flow-step" data-step="2">
@@ -546,12 +553,24 @@ function showLegal(type){
 function closeLegal(){document.getElementById('legalModal').style.display='none'}
 
 // ================= INIT =================
-// TX ID from URL or generate
+// Leer parámetros de la URL (sku, title, price, tx)
 const q=new URLSearchParams(location.search);
+const sku=q.get('sku')||'DIH-PRODUCTO';
+const title=q.get('title')||'Producto Digital IA';
+const price=q.get('price')||'6.99';
 const tx=q.get('tx')||('TX_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8));
+
+// Mostrar producto y precio en la pasarela
+const skuEl=document.getElementById('skuDisplay');
+const titleEl=document.getElementById('titleDisplay');
+const priceEl=document.getElementById('priceDisplay');
+if(skuEl)skuEl.textContent=sku;
+if(titleEl)titleEl.textContent=title;
+if(priceEl)priceEl.textContent=price;
+
 document.getElementById('tx').textContent=tx;
 document.getElementById('txDisplay').textContent=tx;
-if(tx)document.title='Pago '+tx+' | DIHACKTOR Ω';
+if(tx)document.title='Pago '+sku+' | DIHACKTOR Ω';
 
 // Animate flow steps
 const steps=document.querySelectorAll('.flow-step');
