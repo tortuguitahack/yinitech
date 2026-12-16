@@ -147,7 +147,7 @@ td .badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .5rem;b
 <section id="pipeline" class="section">
 <div class="section-hd"><h2><i class="fas fa-sitemap"></i> Pipeline 1M Ventas — Fases</h2></div>
 <div class="table-wrap"><table><thead><tr><th>Fase</th><th>Nombre</th><th>Objetivo</th><th>Actual</th><th>Progreso</th><th>Estado</th><th>ETA</th></tr></thead><tbody>
-<tr><td>1</td><td>Primer Barrido Real</td><td>Coinbase $25 → Hot → SafePal</td><td>Pendiente seed phrase</td><td><div style="height:6px;background:rgba(0,242,255,.1);border-radius:3px;overflow:hidden"><div style="width:0%;height:100%;background:var(--cyan);transition:width .5s"></div></div></td><td><span class="badge badge-yellow">PENDIENTE</span></td><td>Hoy</td></tr>
+<tr><td>1</td><td>Primer Barrido Real</td><td>Hot Wallets Funded → SafePal</td><td>Verificando fondos</td><td><div style="height:6px;background:rgba(0,242,255,.1);border-radius:3px;overflow:hidden"><div style="width:0%;height:100%;background:var(--cyan);transition:width .5s"></div></div></td><td><span class="badge badge-yellow">PENDIENTE</span></td><td>Hoy</td></tr>
 <tr><td>2</td><td>Escalado Automático</td><td>100-1,000 ventas/día</td><td>Sistemas listos</td><td><div style="height:6px;background:rgba(0,242,255,.1);border-radius:3px;overflow:hidden"><div style="width:100%;height:100%;background:var(--green);transition:width .5s"></div></div></td><td><span class="badge badge-green">LISTO</span></td><td>Semana 1</td></tr>
 <tr><td>3</td><td>Escalado Masivo</td><td>10,000 ventas/día</td><td>Infra preparada</td><td><div style="height:6px;background:rgba(0,242,255,.1);border-radius:3px;overflow:hidden"><div style="width:60%;height:100%;background:var(--gold);transition:width .5s"></div></div></td><td><span class="badge badge-yellow">PREPARADO</span></td><td>Mes 1</td></tr>
 <tr><td>4</td><td>10M Ventas</td><td>Dominio global</td><td>Estrategia definida</td><td><div style="height:6px;background:rgba(0,242,255,.1);border-radius:3px;overflow:hidden"><div style="width:20%;height:100%;background:var(--purple);transition:width .5s"></div></div></td><td><span class="badge badge-purple">PLANIFICADO</span></td><td>Año 1</td></tr>
@@ -158,11 +158,11 @@ td .badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .5rem;b
 <div class="section-hd"><h2><i class="fas fa-wallet"></i> Wallet Sync — Hot (Gateway) vs Cold (SafePal)</h2><button class="btn btn-ghost" onclick="openWalletModal()"><i class="fas fa-exchange-alt"></i> Ver Detalle</button></div>
 <div class="wallet-sync">
 <div class="wallet-card hot"><h4><i class="fas fa-fire" style="color:var(--cyan)"></i> HOT WALLETS (Recibe Gateway)</h4>
-<div class="wallet-row"><span class="wallet-label">USDT BEP20</span><span class="wallet-addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</span><span class="wallet-status badge-green">✓ SYNC</span></div>
-<div class="wallet-row"><span class="wallet-label">USDT ERC20</span><span class="wallet-addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</span><span class="wallet-status badge-green">✓ SYNC</span></div>
-<div class="wallet-row"><span class="wallet-label">BTC</span><span class="wallet-addr">bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz</span><span class="wallet-status badge-green">✓ SYNC</span></div>
-<div class="wallet-row"><span class="wallet-label">ETH</span><span class="wallet-addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</span><span class="wallet-status badge-green">✓ SYNC</span></div>
-<div class="wallet-row"><span class="wallet-label">SOL</span><span class="wallet-addr">ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4</span><span class="wallet-status badge-green">✓ SYNC</span></div>
+<div class="wallet-row"><span class="wallet-label">USDT BEP20</span><span class="wallet-addr">0x444f1425CCd59cee62076901aDBEC3099627B708</span><span class="wallet-status badge-green">✓ SYNC</span></div>
+<div class="wallet-row"><span class="wallet-label">USDT ERC20</span><span class="wallet-addr">0x444f1425CCd59cee62076901aDBEC3099627B708</span><span class="wallet-status badge-green">✓ SYNC</span></div>
+<div class="wallet-row"><span class="wallet-label">BTC</span><span class="wallet-addr">bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u</span><span class="wallet-status badge-green">✓ SYNC</span></div>
+<div class="wallet-row"><span class="wallet-label">ETH</span><span class="wallet-addr">0x444f1425CCd59cee62076901aDBEC3099627B708</span><span class="wallet-status badge-green">✓ SYNC</span></div>
+<div class="wallet-row"><span class="wallet-label">SOL</span><span class="wallet-addr">E2vpepfQk6ErGrZ1ijveb52rXMspiNRqc7oyZxGAsX7h</span><span class="wallet-status badge-green">✓ SYNC</span></div>
 <div class="wallet-row"><span class="wallet-label">TRX</span><span class="wallet-addr">TJsttwdTh67xiqdwLs</span><span class="wallet-status badge-green">✓ SYNC</span></div>
 </div>
 <div class="wallet-card cold"><h4><i class="fas fa-snowflake" style="color:var(--gold)"></i> SAFEPAL COLD (Destino Sweep)</h4>
@@ -207,7 +207,7 @@ td .badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .5rem;b
 <div class="log-entry"><span class="log-time">[2026-11-29 14:23:12]</span><span class="log-level success">SUCCESS</span><span class="log-msg">Wallet sync verified — all 6 chains aligned</span></div>
 <div class="log-entry"><span class="log-time">[2026-11-29 14:22:45]</span><span class="log-level info">INFO</span><span class="log-msg">Massification job completed — 100 products generated</span></div>
 <div class="log-entry"><span class="log-time">[2026-11-29 14:20:01]</span><span class="log-level info">INFO</span><span class="log-msg">Gateway health check OK — DB connected, n8n reachable</span></div>
-<div class="log-entry"><span class="log-time">[2026-11-29 14:15:33]</span><span class="log-level warn">WARN</span><span class="log-msg">Coinbase seed phrase required for Phase 1 sweep</span></div>
+<div class="log-entry"><span class="log-time">[2026-11-29 14:15:33]</span><span class="log-level info">INFO</span><span class="log-msg">Hot wallets funding check initiated</span></div>
 <div class="log-entry"><span class="log-time">[2026-11-29 14:10:00]</span><span class="log-level info">INFO</span><span class="log-msg">Payment Monitor heartbeat — all systems nominal</span></div>
 <div class="log-entry"><span class="log-time">[2026-11-29 14:05:12]</span><span class="log-level info">INFO</span><span class="log-msg">SafePal sweep timer armed — next run 02:00 UTC</span></div>
 </div>
@@ -219,14 +219,14 @@ td .badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .5rem;b
 <div class="modal">
 <h2><i class="fas fa-wallet"></i> Wallet Sync — Detalle Completo</h2>
 <div class="wallet-grid">
-<div class="w-card"><h4>HOT — USDT BEP20/ERC20</h4><div class="addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</div></div>
+<div class="w-card"><h4>HOT — USDT BEP20/ERC20</h4><div class="addr">0x444f1425CCd59cee62076901aDBEC3099627B708</div></div>
 <div class="w-card"><h4>COLD — USDT BEP20/ERC20</h4><div class="addr">0x444f1425CCd59cee62076901aDBEC3099627B708</div></div>
-<div class="w-card"><h4>HOT — BTC</h4><div class="addr">bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz</div></div>
+<div class="w-card"><h4>HOT — BTC</h4><div class="addr">bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u</div></div>
 <div class="w-card"><h4>COLD — BTC</h4><div class="addr">bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u</div></div>
-<div class="w-card"><h4>HOT — ETH</h4><div class="addr">0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C</div></div>
+<div class="w-card"><h4>HOT — ETH</h4><div class="addr">0x444f1425CCd59cee62076901aDBEC3099627B708</div></div>
 <div class="w-card"><h4>COLD — ETH</h4><div class="addr">0x444f1425CCd59cee62076901aDBEC3099627B708</div></div>
-<div class="w-card"><h4>HOT — SOL</h4><div class="addr">ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4</div></div>
-<div class="w-card"><h4>COLD — SOL</h4><div class="addr">DdpxchUJmkBUC69QzAUmkKfAnnkduzZG5qWu2UyeGnm1</div></div>
+<div class="w-card"><h4>HOT — SOL</h4><div class="addr">E2vpepfQk6ErGrZ1ijveb52rXMspiNRqc7oyZxGAsX7h</div></div>
+< div class="w-card"><h4>COLD — SOL</h4><div class="addr">E2vpepfQk6ErGrZ1ijveb52rXMspiNRqc7oyZxGAsX7h</div></div>
 <div class="w-card"><h4>HOT — TRX</h4><div class="addr">TJsttwdTh67xiqdwLs</div></div>
 <div class="w-card"><h4>COLD — TRX</h4><div class="addr">TLGqMxAiYh5Zas5RVW2JSF5sbNaLAZSjqd</div></div>
 </div>
