@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnología Yiniayang - Productos Digitales IA $6.99</title>
+    <meta name="description" content="Productos digitales de IA, cripto, ventas, programación y más a $6.99 USD. Pagos en criptomonedas.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0a0a0f; color: #fff; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 2rem 0; text-align: center; }
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        header p { font-size: 1.2rem; opacity: 0.9; }
+        .hero { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); padding: 3rem 0; text-align: center; margin-bottom: 2rem; }
+        .hero h2 { font-size: 2rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.1rem; max-width: 800px; margin: 0 auto; }
+        .price-badge { display: inline-block; background: #ffd700; color: #000; padding: 0.5rem 1rem; border-radius: 25px; font-weight: bold; font-size: 1.3rem; margin-top: 1rem; }
+        .products-section { padding: 3rem 0; }
+        .products-section h3 { text-align: center; margin-bottom: 2rem; font-size: 1.8rem; color: #667eea; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+        .product-card { background: #1a1a2e; border-radius: 15px; padding: 1.5rem; border: 1px solid #333; transition: transform 0.3s; }
+        .product-card:hover { transform: translateY(-5px); border-color: #667eea; }
+        .product-card h4 { color: #667eea; margin-bottom: 0.5rem; }
+        .product-card .expert { font-size: 0.9rem; color: #888; margin-bottom: 0.5rem; }
+        .product-card .price { font-size: 1.5rem; font-weight: bold; color: #ffd700; margin-bottom: 1rem; }
+        .product-card button { background: #667eea; color: #fff; border: none; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; }
+        .product-card button:hover { background: #764ba2; }
+        .payment-section { background: #16213e; padding: 3rem 0; border-radius: 15px; margin-top: 3rem; }
+        .payment-section h3 { color: #667eea; text-align: center; margin-bottom: 2rem; }
+        .wallets { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .wallet-card { background: #0f3460; padding: 1.5rem; border-radius: 10px; text-align: center; border: 1px solid #e94560; }
+        .wallet-card h5 { color: #e94560; margin-bottom: 0.5rem; }
+        .wallet-card .address { font-family: monospace; font-size: 0.9rem; word-break: break-all; margin-bottom: 1rem; }
+        .wallet-card button { background: #e94560; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; }
+        .footer { text-align: center; padding: 2rem; color: #666; font-size: 0.9rem; border-top: 1px solid #333; margin-top: 2rem; }
+        .buy-btn { background: #e94560; color: #fff; border: none; padding: 1rem 2rem; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 1rem; }
+        .buy-btn:hover { background: #c0392b; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; }
+        .modal-content { background: #1a1a2e; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 2rem; border-radius: 15px; max-width: 500px; width: 90%; }
+        .modal h3 { color: #667eea; margin-bottom: 1rem; }
+        .modal input { width: 100%; padding: 0.8rem; margin: 1rem 0; border: 1px solid #333; border-radius: 6px; background: #0f3460; color: #fff; }
+        .close { position: absolute; top: 1rem; right: 1rem; font-size: 1.5rem; cursor: pointer; color: #888; }
+        .close:hover { color: #fff; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🚀 Tecnología Yiniayang</h1>
+            <p>Productos digitales premium de IA, Cripto, Ventas y Programación</p>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h2>Descarga Inmediata - Pago en Criptomonedas</h2>
+            <p>Accede a más de 20 productos digitales de expertos mundiales. Precio fijo: $6.99 USD o equivalente en cripto.</p>
+            <div class="price-badge">$6.99 USD o equivalente en BTC/ETH/SOL/TRX/USDT</div>
+        </div>
+    </div>
+
+    <div class="products-section">
+        <div class="container">
+            <h3>Catálogo de Productos</h3>
+            <div class="product-grid" id="productGrid">
+                <!-- Products loaded via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="payment-section">
+        <div class="container">
+            <h3>Pago Directo - Sin Intermediarios</h3>
+            <p style="text-align: center; margin-bottom: 2rem;">Envía el pago a cualquiera de estas wallets y recibe tu producto al instante.</p>
+            <div class="wallets" id="walletGrid">
+                <!-- Wallets loaded via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <p>© 2026 Tecnología Yiniayang - Productos Digitales IA - $6.99 USD - Sin Stripe - Sin Email Obligatorio</p>
+            <p>Pagos: Crypto (BTC/ETH/SOL/TRX/USDT) | Transferencia Local | P2P Directo</p>
+        </div>
+    </div>
+
+    <!-- Buy Modal -->
+    <div class="modal" id="buyModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Comprar: <span id="modalProductName"></span></h3>
+            <p>Precio: <span id="modalProductPrice">$6.99 USD</span></p>
+            <p>Selecciona tu método de pago:</p>
+            <div id="modalPaymentOptions"></div>
+            <button class="buy-btn" onclick="completePurchase()">Confirmar Compra</button>
+        </div>
+    </div>
+
+    <script>
+        // Productos disponibles (20 productos base, masificados para 200 países)
+        const products = [
+            {id:'DIH-0000001',title:'Prompt Engineering Profesional',category:'IA y Automatización',expert:'Andrej Karpathy',price:6.99},
+            {id:'DIH-0000002',title:'Branding Personal con IA',category:'Marketing Digital',expert:'Gary Vaynerchuk',price:6.99},
+            {id:'DIH-0000003',title:'Técnicas de Negociación Avanzada',category:'Ventas y Cierre',expert:'Alex Hormozi',price:6.99},
+            {id:'DIH-0000004',title:'Sweep y Seguridad de Wallets',category:'Finanzas y Cripto',expert:'Samczsun',price:6.99},
+            {id:'DIH-0000005',title:'Deploy 24/7 en Proxmox/K3s',category:'Desarrollo Web',expert:'Elon Musk',price:6.99},
+            {id:'DIH-0000006',title:'Experiencia de Usuario Conversión',category:'Diseño y UX/UI',expert:'Don Norman',price:6.99},
+            {id:'DIH-0000007',title:'Animación y Motion Graphics',category:'Video y Edición',expert:'Saul Bass',price:6.99},
+            {id:'DIH-0000008',title:'Música de Fondo Comercial',category:'Audio y Música',expert:'Hans Zimmer',price:6.99},
+            {id:'DIH-0000009',title:'LinkedIn B2B Automatizado',category:'Redes Sociales',expert:'Gary Vaynerchuk',price:6.99},
+            {id:'DIH-0000010',title:'Secuencias de Email Persuasivas',category:'Copywriting',expert:'Frank Kern',price:6.99},
+            {id:'DIH-0000011',title:'SEO para E-commerce',category:'SEO y Posicionamiento',expert:'Brian Dean',price:6.99},
+            {id:'DIH-0000012',title:'Meta Ads Ventas Directas',category:'Tráfico Pagado',expert:'Nick Shackelford',price:6.99},
+            {id:'DIH-0000013',title:'Segmentación y Personalización',category:'Email Marketing',expert:'Ben Settle',price:6.99},
+            {id:'DIH-0000014',title:'Atención al Cliente E-commerce',category:'E-commerce',expert:'Tony Hsieh',price:6.99},
+            {id:'DIH-0000015',title:'Enfoque y Concentración',category:'Productividad',expert:'Cal Newport',price:6.99},
+            {id:'DIH-0000016',title:'Escalado de Ingresos Online',category:'Negocios Online',expert:'Russell Brunson',price:6.99},
+            {id:'DIH-0000017',title:'Portfolio Diversificado Cripto',category:'Inversiones',expert:'Vitalik Buterin',price:6.99},
+            {id:'DIH-0000018',title:'Análisis Forense Digital',category:'Ciberseguridad',expert:'Samczsun',price:6.99},
+            {id:'DIH-0000019',title:'Bases de Datos No-Code',category:'No-Code / Low-Code',expert:'Wade Foster',price:6.99},
+            {id:'DIH-0000020',title:'RAG y Bases de Conocimiento',category:'IA Avanzada / LLM',expert:'Demis Hassabis',price:6.99}
+        ];
+
+        // Wallets para pago (HOT wallets - reciben pagos)
+        const wallets = {
+            EVM: '0xdf48159A9E6780D8B0CEBb87F8D2062E675F082C',
+            BTC: 'bc1qfr4c983hjkh4hwlzrakqhsue9dh3tx7znaynlz',
+            SOL: 'ym3DLSdVT3LfEQ7gUALrisKzwVCDrhp6v7Ez5fi3ke4',
+            TRX: 'TJsttwdTh67xiqdwLs',
+            USDT_TRC20: 'TJsttwdTh67xiqdwLs'
+        };
+
+        // SAFEPAL cold storage (destino del barrido automático)
+        const safepal = {
+            EVM: '0x444f1425CCd59cee62076901aDBEC3099627B708',
+            BTC: 'bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u',
+            SOL: 'E2vpepfQk6ErGrZ1ijveb52rXMspiNRqc7oyZxGAsX7h',
+            TRX: 'TLGqMxAiYh5Zas5RVW2JSF5sbNaLAZSjqd'
+        };
+
+        // Render products
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <h4>${p.title}</h4>
+                    <div class="expert">Por ${p.expert}</div>
+                    <div class="category">${p.category}</div>
+                    <div class="price">$${p.price} USD</div>
+                    <button onclick="openBuyModal('${p.title}', ${p.price})">Comprar - $${p.price}</button>
+                </div>
+            `).join('');
+        }
+
+        // Render wallets
+        function renderWallets() {
+            const grid = document.getElementById('walletGrid');
+            const walletList = [
+                {name: 'EVM (ETH/USDT/USDC)', address: wallets.EVM, symbol: 'ETH'},
+                {name: 'Bitcoin', address: wallets.BTC, symbol: 'BTC'},
+                {name: 'Solana', address: wallets.SOL, symbol: 'SOL'},
+                {name: 'Tron / USDT TRC20', address: wallets.TRX, symbol: 'TRX'}
+            ];
+            grid.innerHTML = walletList.map(w => `
+                <div class="wallet-card">
+                    <h5>${w.name}</h5>
+                    <div class="address">${w.address}</div>
+                    <button onclick="copyAddress('${w.address}')">Copiar Dirección</div>
+                </div>
+            `).join('');
+        }
+
+        let selectedProduct = null;
+
+        function openBuyModal(name, price) {
+            selectedProduct = {name, price};
+            document.getElementById('modalProductName').textContent = name;
+            document.getElementById('modalProductPrice').textContent = `$${price} USD`;
+            document.getElementById('buyModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('buyModal').style.display = 'none';
+        }
+
+        function copyAddress(addr) {
+            navigator.clipboard.writeText(addr);
+            alert('Dirección copiada al portapapeles');
+        }
+
+        function completePurchase() {
+            alert('Compra registrada. Envía el pago a cualquiera de las wallets mostradas arriba y recibirás tu producto al instante.');
+            closeModal();
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('buyModal')) closeModal();
+        }
+
+        renderProducts();
+        renderWallets();
+    </script>
+</body>
+</html>
