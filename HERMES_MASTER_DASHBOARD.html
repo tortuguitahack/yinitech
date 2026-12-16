@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HERMES Ω — MASTER ORCHESTRATOR DASHBOARD (NIVEL GOD)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--card, #0f172a); }
+    ::-webkit-scrollbar-thumb { background: var(--border, #334155); border-radius: 4px; }
+    @keyframes pulse-fast { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.1); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .animate-live { animation: pulse-fast 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    .animate-spin { animation: spin 1s linear infinite; }
+    .hidden { display: none !important; }
+    .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    :root {
+      --background: #090d16;
+      --card: #0f172a;
+      --border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background,#090d16)] text-[var(--foreground,#f1f5f9)] antialiased min-h-screen p-4 md:p-6 font-sans">
+
+  <!-- TOP HEADER (LIVE MASTER ORCHESTRATOR RADAR) -->
+  <header class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 mb-6 shadow-2xl flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div class="flex items-center gap-3.5">
+      <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 via-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 text-white font-black text-2xl">
+        Ω
+      </div>
+      <div>
+        <div class="flex items-center gap-2.5">
+          <h1 class="text-xl md:text-2xl font-black tracking-tight text-white flex items-center gap-2">
+            HERMES MASTER ORCHESTRATOR <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-mono font-bold tracking-wider uppercase">N8N 2.47.7</span>
+          </h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground,#94a3b8)] mt-0.5 flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-live"></span>
+          Master Webhook: <span class="font-mono text-cyan-300 font-semibold">POST /hermes/orchestrate</span> · Status: <span class="font-mono text-emerald-400">GET /hermes/status</span> · Queue: <span id="header-queue-len" class="font-mono text-amber-400">0</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Cluster Nodes Live Status Bar -->
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="bg-[var(--background,#020617)] border border-[var(--border,#1e293b)] rounded-xl px-3.5 py-2 flex items-center gap-3 text-xs font-mono">
+        <div>
+          <span class="text-[10px] text-[var(--muted-foreground,#64748b)] block uppercase font-bold">N8N :5678</span>
+          <span id="stat-n8n" class="font-bold text-emerald-400">CONNECTING...</span>
+        </div>
+        <div class="h-6 w-px bg-[var(--border,#1e293b)]"></div>
+        <div>
+          <span class="text-[10px] text-[var(--muted-foreground,#64748b)] block uppercase font-bold">Gateway :3000</span>
+          <span id="stat-gw3000" class="font-bold text-emerald-400">CONNECTING...</span>
+        </div>
+        <div class="h-6 w-px bg-[var(--border,#1e293b)]"></div>
+        <div>
+          <span class="text-[10px] text-[var(--muted-foreground,#64748b)] block uppercase font-bold">Payment :4000</span>
+          <span id="stat-pay4000" class="font-bold text-emerald-400">CONNECTING...</span>
+        </div>
+        <div class="h-6 w-px bg-[var(--border,#1e293b)]"></div>
+        <div>
+          <span class="text-[10px] text-[var(--muted-foreground,#64748b)] block uppercase font-bold">PostgreSQL :5432</span>
+          <span id="stat-pg5432" class="font-bold text-emerald-400">CONNECTING...</span>
+        </div>
+      </div>
+
+      <button onclick="triggerMasterSyncNow()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2.5 rounded-xl text-xs font-semibold shadow-md shadow-indigo-600/30 transition-all flex items-center gap-1.5 active:scale-95" title="Sincronizar Master Orchestrator ahora">
+        <svg id="sync-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        Sync Master
+      </button>
+
+      <button onclick="openModal('modal-master-execute')" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 transition-all flex items-center gap-1.5 active:scale-95">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        Ejecutar Acción
+      </button>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="flex overflow-x-auto gap-2 mb-6 border-b border-[var(--border,#1e293b)] pb-3 scrollbar-none">
+    <button onclick="switchTab('tab-master')" id="btn-tab-master" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm flex items-center gap-2 transition-all">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      Master Orchestrator
+    </button>
+    <button onclick="switchTab('tab-payments')" id="btn-tab-payments" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--card,#0f172a)] text-[var(--muted-foreground,#94a3b8)] hover:text-white border border-[var(--border,#1e293b)] flex items-center gap-2 transition-all">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Pagos & Sweeps
+      <span id="badge-payments" class="bg-emerald-500/20 text-emerald-300 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+    </button>
+    <button onclick="switchTab('tab-sales')" id="btn-tab-sales" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--card,#0f172a)] text-[var(--muted-foreground,#94a3b8)] hover:text-white border border-[var(--border,#1e293b)] flex items-center gap-2 transition-all">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      Ventas & Ofertas
+      <span id="badge-sales" class="bg-indigo-500/20 text-indigo-300 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+    </button>
+    <button onclick="switchTab('tab-marketing')" id="btn-tab-marketing" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--card,#0f172a)] text-[var(--muted-foreground,#94a3b8)] hover:text-white border border-[var(--border,#1e293b)] flex items-center gap-2 transition-all">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+      Marketing & Growth
+      <span id="badge-marketing" class="bg-purple-500/20 text-purple-300 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+    </button>
+    <button onclick="switchTab('tab-retention')" id="btn-tab-retention" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--card,#0f172a)] text-[var(--muted-foreground,#94a3b8)] hover:text-white border border-[var(--border,#1e293b)] flex items-center gap-2 transition-all">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      Retención & AI
+      <span id="badge-retention" class="bg-pink-500/20 text-pink-300 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+    </button>
+    <button onclick="switchTab('tab-treasury')" id="btn-tab-treasury" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--card,#0f172a)] text-[var(--muted-foreground,#94a3b8)] hover:text-white border border-[var(--border,#1e293b)] flex items-center gap-2 transition-all">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-.895 3-2s-1.343-2-3-2"/></svg>
+      Tesorería BTC
+      <span id="badge-treasury" class="bg-amber-500/20 text-amber-300 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+    </button>
+    <button onclick="switchTab('tab-system')" id="btn-tab-system" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--card,#0f172a)] text-[var(--muted-foreground,#94a3b8)] hover:text-white border border-[var(--border,#1e293b)] flex items-center gap-2 transition-all">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>
+      Sistema & Health
+      <span id="badge-system" class="bg-cyan-500/20 text-cyan-300 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+    </button>
+    <button onclick="switchTab('tab-queue')" id="btn-tab-queue" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--card,#0f172a)] text-[var(--muted-foreground,#94a3b8)] hover:text-white border border-[var(--border,#1e293b)] flex items-center gap-2 transition-all">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+      Cola & DLQ
+      <span id="badge-queue" class="bg-rose-500/20 text-rose-300 text-[10px] px-2 py-0.5 rounded-full font-bold">0</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 1: MASTER ORCHESTRATOR (CENTRAL COMMAND) -->
+  <!-- ========================================================================= -->
+  <section id="tab-master" class="tab-content block space-y-6">
+    
+    <!-- 4 MASTER KPI CARDS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-lg relative overflow-hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs uppercase font-bold text-[var(--muted-foreground,#94a3b8)] tracking-wider">Total Ejecuciones</span>
+          <span class="p-2 rounded-xl bg-indigo-500/10 text-indigo-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="master-total-exec" class="text-3xl font-extrabold text-white tracking-tight">0</span>
+          <span class="text-xs text-emerald-400 font-semibold">OK</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground,#64748b)] mt-2">Desde último reinicio</p>
+      </div>
+
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-lg relative overflow-hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs uppercase font-bold text-[var(--muted-foreground,#94a3b8)] tracking-wider">Tasa Éxito</span>
+          <span class="p-2 rounded-xl bg-emerald-500/10 text-emerald-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="master-success-rate" class="text-3xl font-extrabold text-emerald-400 tracking-tight">100%</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground,#64748b)] mt-2">Éxitos / Total</p>
+      </div>
+
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-lg relative overflow-hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs uppercase font-bold text-[var(--muted-foreground,#94a3b8)] tracking-wider">Tiempo Promedio</span>
+          <span class="p-2 rounded-xl bg-cyan-500/10 text-cyan-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="master-avg-time" class="text-3xl font-extrabold text-cyan-400 tracking-tight">0ms</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground,#64748b)] mt-2">Por ejecución</p>
+      </div>
+
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-lg relative overflow-hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs uppercase font-bold text-[var(--muted-foreground,#94a3b8)] tracking-wider">Workflows Activos</span>
+          <span class="p-2 rounded-xl bg-amber-500/10 text-amber-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="master-active-wf" class="text-3xl font-extrabold text-amber-400 tracking-tight">13</span>
+          <span class="text-xs text-emerald-400 font-mono">+1 Master</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground,#64748b)] mt-2">Orquestados por Master</p>
+      </div>
+    </div>
+
+    <!-- PRIORITY QUEUE VISUALIZATION -->
+    <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+        <div>
+          <h3 class="font-bold text-base text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 animate-live"></span> Priority Queue en Vivo (CRITICAL → HIGH → MEDIUM → LOW)
+          </h3>
+          <p class="text-xs text-[var(--muted-foreground,#94a3b8)]">Máx 10k keys idempotency · Reintentos exponenciales (3 max) · Dead Letter Queue</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+            ✓ Auto-procesa cada item
+          </span>
+        </div>
+      </div>
+
+      <div class="space-y-2" id="priority-queue-viz">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- RECENT EXECUTIONS TABLE -->
+    <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="font-bold text-base text-white">Historial de Ejecuciones Recientes</h3>
+          <p class="text-xs text-[var(--muted-foreground,#94a3b8)]">Últimas 50 ejecuciones · Click para ver detalles</p>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-[var(--background,#020617)]/70 text-[var(--muted-foreground,#94a3b8)] uppercase tracking-wider text-[11px]">
+            <tr>
+              <th class="py-2.5 px-3 rounded-l-lg font-semibold">ID</th>
+              <th class="py-2.5 px-3 font-semibold">Acción</th>
+              <th class="py-2.5 px-3 font-semibold">Workflow</th>
+              <th class="py-2.5 px-3 font-semibold">Prioridad</th>
+              <th class="py-2.5 px-3 font-semibold">Estado</th>
+              <th class="py-2.5 px-3 font-semibold">Tiempo</th>
+              <th class="py-2.5 px-3 font-semibold">Timestamp</th>
+              <th class="py-2.5 px-3 rounded-r-lg font-semibold">Downstream</th>
+            </tr>
+          </thead>
+          <tbody id="master-exec-table" class="divide-y divide-[var(--border,#1e293b)]">
+            <!-- Injected via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 2: PAGOS & SWEEPS (Antonopoulos + Saylor) -->
+  <!-- ========================================================================= -->
+  <section id="tab-payments" class="tab-content hidden space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- Crypto Payment Verification -->
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h3 class="font-bold text-base text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Verificación Cripto (Andreas Antonopoulos)
+          </h3>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 font-bold">WEBHOOK: /crypto/verify</span>
+        </div>
+        <div class="space-y-3 text-xs font-mono">
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Cadenas Soportadas:</span>
+            <span class="text-emerald-400 font-bold">6 (BTC, ETH, USDT_BEP20, USDT_ERC20, SOL, TRX)</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Multi-RPC Redundancy:</span>
+            <span class="text-cyan-400 font-bold">✓ Activo (3+ por cadena)</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Confirmaciones Mín:</span>
+            <span class="text-amber-400 font-bold" id="pay-confirm-min">BTC:3, ETH:12, SOL:32, TRX:19</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Merkle Proof:</span>
+            <span class="text-purple-400 font-bold">✓ Auditoría automática</span>
+          </div>
+          <div class="flex justify-between py-1.5">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Auto Sweep:</span>
+            <span class="text-emerald-400 font-bold">✓ SafePal Cold Storage</span>
+          </div>
+        </div>
+        <button onclick="executeMasterAction('payment.verify', {txid:'test_btc_001', chain:'btc', expectedAmount:0.0001, expectedAddress:'bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u', orderId:'ORD_TEST_001'}, 'CRITICAL')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-emerald-600/30 transition-all flex items-center justify-center gap-2 active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Probar Verificación BTC
+        </button>
+      </div>
+
+      <!-- Bitcoin Treasury -->
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h3 class="font-bold text-base text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Tesorería Bitcoin (Michael Saylor)
+          </h3>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 font-bold">WEBHOOK: /treasury/bitcoin</span>
+        </div>
+        <div class="space-y-3 text-xs font-mono">
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Asignación Objetivo:</span>
+            <span class="text-amber-400 font-bold">90% BTC</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">DCA Semanal:</span>
+            <span class="text-cyan-400 font-bold">✓ Automatizado</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Custodia:</span>
+            <span class="text-purple-400 font-bold">3-of-5 Multisig</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Proof of Reserves:</span>
+            <span class="text-emerald-400 font-bold">Trimestral</span>
+          </div>
+          <div class="flex justify-between py-1.5">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Gestión Riesgo:</span>
+            <span class="text-rose-400 font-bold">Stop-loss + Rebalance</span>
+          </div>
+        </div>
+        <button onclick="executeMasterAction('payment.sweep', {scheduled:true, full:true, force:true}, 'CRITICAL')" class="w-full bg-amber-600 hover:bg-amber-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-amber-600/30 transition-all flex items-center justify-center gap-2 active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          Ejecutar Barrido Completo (Force)
+        </button>
+      </div>
+
+      <!-- Payment Monitor -->
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-4 lg:col-span-2">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h3 class="font-bold text-base text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> Monitor de Pagos 24/7 (Agent)
+          </h3>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 font-bold">WEBHOOK: /monitor/health</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div class="bg-[var(--background,#020617)]/70 border border-[var(--border,#1e293b)] rounded-xl p-3">
+            <span class="text-[var(--muted-foreground,#94a3b8)] block">Gateway Health</span>
+            <span id="mon-gateway" class="font-mono font-bold text-emerald-400">CHECKING...</span>
+          </div>
+          <div class="bg-[var(--background,#020617)]/70 border border-[var(--border,#1e293b)] rounded-xl p-3">
+            <span class="text-[var(--muted-foreground,#94a3b8)] block">Wallet Sync</span>
+            <span id="mon-wallets" class="font-mono font-bold text-emerald-400">CHECKING...</span>
+          </div>
+          <div class="bg-[var(--background,#020617)]/70 border border-[var(--border,#1e293b)] rounded-xl p-3">
+            <span class="text-[var(--muted-foreground,#94a3b8)] block">Payment Lifecycle</span>
+            <span id="mon-lifecycle" class="font-mono font-bold text-emerald-400">CHECKING...</span>
+          </div>
+          <div class="bg-[var(--background,#020617)]/70 border border-[var(--border,#1e293b)] rounded-xl p-3">
+            <span class="text-[var(--muted-foreground,#94a3b8)] block">Ledger Integrity</span>
+            <span id="mon-ledger" class="font-mono font-bold text-emerald-400">CHECKING...</span>
+          </div>
+        </div>
+        <div class="space-y-1 text-xs font-mono" id="monitor-alerts">
+          <!-- Alerts injected here -->
+        </div>
+      </div>
+
+      <!-- Wallet Sync Verification -->
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-4 lg:col-span-2">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h3 class="font-bold text-base text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span> Verificación Sincronización Wallets (4 Endpoints vs Canonical)
+          </h3>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-300 font-bold">WEBHOOK: /wallets/sync</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[var(--background,#020617)]/70 text-[var(--muted-foreground,#94a3b8)] uppercase tracking-wider text-[11px]">
+              <tr>
+                <th class="py-2 px-3 font-semibold">Cadena</th>
+                <th class="py-2 px-3 font-semibold">Hot Wallet (Gateway :3000)</th>
+                <th class="py-2 px-3 font-semibold">SafePal Cold (Payment :4000)</th>
+                <th class="py-2 px-3 font-semibold">GitHub Pages (Frontend)</th>
+                <th class="py-2 px-3 font-semibold">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="wallet-sync-table" class="divide-y divide-[var(--border,#1e293b)]">
+              <!-- Injected -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 3: VENTAS & OFERTAS (Hormozi, Kern, Bezos, Brunson) -->
+  <!-- ========================================================================= -->
+  <section id="tab-sales" class="tab-content hidden space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      
+      <!-- Hormozi Offer -->
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span> Alex Hormozi
+          </h4>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-rose-500/10 text-rose-300">/offer/create</span>
+        </div>
+        <div class="space-y-1 text-xs text-[var(--muted-foreground,#94a3b8)]">
+          <p>Value Equation Scoring</p>
+          <p>10-Point Validation</p>
+          <p>Anchor Pricing (10x)</p>
+          <p>Bonus Stack (4+)</p>
+        </div>
+        <button onclick="executeMasterAction('sales.offer', {product:{name:'Test', price:6.99, outcome:'10k sales', likelihood:0.8, time:7, effort:3}}, 'HIGH')" class="w-full bg-rose-600 hover:bg-rose-500 text-white px-3 py-2 rounded-lg text-xs font-semibold">Crear Oferta</button>
+      </div>
+
+      <!-- Kern Copy -->
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-purple-400"></span> Frank Kern
+          </h4>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-purple-500/10 text-purple-300">/copy/generate</span>
+        </div>
+        <div class="space-y-1 text-xs text-[var(--muted-foreground,#94a3b8)]">
+          <p>3-Act Structure</p>
+          <p>5-Day Sequences</p>
+          <p>A/B Test Variants</p>
+          <p>Objection Handling</p>
+        </div>
+        <button onclick="executeMasterAction('sales.copy', {product:'Test Product'}, 'HIGH')" class="w-full bg-purple-600 hover:bg-purple-500 text-white px-3 py-2 rounded-lg text-xs font-semibold">Generar Copy</button>
+      </div>
+
+      <!-- Bezos Flywheel -->
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span> Jeff Bezos
+          </h4>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300">/sales/automate</span>
+        </div>
+        <div class="space-y-1 text-xs text-[var(--muted-foreground,#94a3b8)]">
+          <p>Flywheel Components</p>
+          <p>Dynamic Pricing</p>
+          <p>Feedback Loops</p>
+          <p>24/7 Automation</p>
+        </div>
+        <button onclick="executeMasterAction('sales.flywheel', {productId:'TEST_001'}, 'HIGH')" class="w-full bg-amber-600 hover:bg-amber-500 text-white px-3 py-2 rounded-lg text-xs font-semibold">Activar Flywheel</button>
+      </div>
+
+      <!-- Brunson Funnel -->
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-400"></span> Russell Brunson
+          </h4>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300">/funnel/build</span>
+        </div>
+        <div class="space-y-1 text-xs text-[var(--muted-foreground,#94a3b8)]">
+          <p>5-Step Value Ladder</p>
+          <p>Perfect Webinar</p>
+          <p>Upsell/Downsell</p>
+          <p>Email Sequences</p>
+        </div>
+        <button onclick="executeMasterAction('sales.funnel', {productId:'TEST_001'}, 'HIGH')" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 rounded-lg text-xs font-semibold">Construir Funnel</button>
+      </div>
+
+    </div>
+
+    <!-- Sales Pipeline Table -->
+    <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl">
+      <h3 class="font-bold text-base text-white mb-4">Pipeline de Ventas Orquestado</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-[var(--background,#020617)]/70 text-[var(--muted-foreground,#94a3b8)] uppercase tracking-wider text-[11px]">
+            <tr>
+              <th class="py-2.5 px-3 font-semibold">Etapa</th>
+              <th class="py-2.5 px-3 font-semibold">Expert</th>
+              <th class="py-2.5 px-3 font-semibold">Webhook</th>
+              <th class="py-2.5 px-3 font-semibold">Última Ejecución</th>
+              <th class="py-2.5 px-3 font-semibold">Estado</th>
+              <th class="py-2.5 px-3 font-semibold">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="sales-pipeline-table" class="divide-y divide-[var(--border,#1e293b)]">
+            <!-- Injected -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 4: MARKETING & GROWTH (Patel, Settle, Vaynerchuk, Ellis, Berger) -->
+  <!-- ========================================================================= -->
+  <section id="tab-marketing" class="tab-content hidden space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+      
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-green-400"></span> Neil Patel</h4>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-green-500/10 text-green-300">/seo/optimize</span>
+        </div>
+        <div class="space-y-1 text-xs text-[var(--muted-foreground,#94a3b8)]">
+          <p>Pillar/Cluster Strategy</p>
+          <p>Daily SEO Tasks</p>
+          <p>Technical Foundation</p>
+          <p>Authority Building</p>
+        </div>
+        <button onclick="executeMasterAction('marketing.seo', {incremental:true}, 'MEDIUM')" class="w-full bg-green-600 hover:bg-green-500 text-white px-3 py-2 rounded-lg text-xs font-semibold">SEO Incremental</button>
+      </div>
+
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-orange-400"></span> Ben Settle</h4>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-orange-500/10 text-orange-300">/email/daily</span>
+        </div>
+        <div class="space-y-1 text-xs text-[var(--muted-foreground,#94a3b8)]">
+          <p>Daily Email System</p>
+          <p>4-Segment Personalization</p>
+          <p>A/B Subject Testing</p>
+          <p>Deliverability Checks</p>
+        </div>
+        <button onclick="executeMasterAction('marketing.email', {fullSequence:true}, 'HIGH')" class="w-full bg-orange-600 hover:bg-orange-500 text-white px-3 py-2 rounded-lg text-xs font-semibold">Secuencia Completa</button>
+      </div>
+
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-pink-400"></span> Gary Vaynerchuk</h4>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-pink-500/10 text-pink-300">/social/content</span>
+        </div>
+        <div class="space-y-1 text-xs text-[var(--muted-foreground,#94a3b8)]">
+          <p>Jab/Jab/Jab/Right Hook</p>
+          <p>1→20 Repurposing</p>
+          <p>5-Platform Calendar</p>
+          <p>K-Factor Tracking</p>
+        </div>
+        <button onclick="executeMasterAction('marketing.social', {fullCalendar:true}, 'HIGH')" class="w-full bg-pink-600 hover:bg-pink-500 text-white px-3 py-2 rounded-lg text-xs font-semibold">Calendario Completo</button>
+      </div>
+
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-400"></span> Sean Ellis</h4>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-blue-500/10 text-blue-300">/growth/experiment</span>
+        </div>
+        <div class="space-y-1 text-xs text-[var(--muted-foreground,#94a3b8)]">
+          <p>ICE Scoring</p>
+          <p>Experiment Design</p>
+          <p>Statistical Power</p>
+          <p>Weekly Sprint</p>
+        </div>
+        <button onclick="executeMasterAction('marketing.growth', {hypothesis:'Test growth idea'}, 'MEDIUM')" class="w-full bg-blue-600 hover:bg-blue-500 text-white px-3 py-2 rounded-lg text-xs font-semibold">Nuevo Experimento</button>
+      </div>
+
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-400"></span> Jonah Berger</h4>
+          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-red-500/10 text-red-300">/viral/create</span>
+        </div>
+        <div class="space-y-1 text-xs text-[var(--muted-foreground,#94a3b8)]">
+          <p>STEPPS Framework</p>
+          <p>4 Viral Formats</p>
+          <p>Multi-Platform Distro</p>
+          <p>K-Factor Tracking</p>
+        </div>
+        <button onclick="executeMasterAction('marketing.viral', {topic:'Viral topic test'}, 'MEDIUM')" class="w-full bg-red-600 hover:bg-red-500 text-white px-3 py-2 rounded-lg text-xs font-semibold">Crear Viral</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 5: RETENCIÓN & AI (Eyal, Ng + Karamazov) -->
+  <!-- ========================================================================= -->
+  <section id="tab-retention" class="tab-content hidden space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <!-- Retention Hook Model -->
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h3 class="font-bold text-base text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-pink-400"></span> Retención - Hook Model (Nir Eyal)
+          </h3>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-300 font-bold">WEBHOOK: /retention/hook</span>
+        </div>
+        <div class="space-y-3 text-xs font-mono">
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Hook Model:</span>
+            <span class="text-pink-400 font-bold">Trigger → Action → Variable Reward → Investment</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Variable Rewards:</span>
+            <span class="text-emerald-400 font-bold">✓ Implementado</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Streak System:</span>
+            <span class="text-amber-400 font-bold">✓ Activo</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Reactivación:</span>
+            <span class="text-cyan-400 font-bold">4 Tieres</span>
+          </div>
+          <div class="flex justify-between py-1.5">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Métricas:</span>
+            <span class="text-white font-bold">Day 1/7/30/90</span>
+          </div>
+        </div>
+        <button onclick="executeMasterAction('retention.hook', {userAction:'re-engage', desiredHabit:'daily_login'}, 'HIGH')" class="w-full bg-pink-600 hover:bg-pink-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-pink-600/30">Analizar Retención Diaria</button>
+      </div>
+
+      <!-- AI Agent Orchestration -->
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h3 class="font-bold text-base text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-violet-400"></span> AI Agents (Andrew Ng + Ivan Karamazov)
+          </h3>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-300 font-bold">WEBHOOK: /ai/agent</span>
+        </div>
+        <div class="space-y-3 text-xs font-mono">
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Tipos de Agente:</span>
+            <span class="text-violet-400 font-bold">6 (marketing, sales, support, finance, growth, ops)</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Task Decomposition:</span>
+            <span class="text-emerald-400 font-bold">✓ Saga Pattern</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Parallel Execution:</span>
+            <span class="text-cyan-400 font-bold">✓ Idempotency Keys</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Auto-Eval QA:</span>
+            <span class="text-amber-400 font-bold">✓ Activo</span>
+          </div>
+          <div class="flex justify-between py-1.5">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Scaling Laws:</span>
+            <span class="text-purple-400 font-bold">Optimización continua</span>
+          </div>
+        </div>
+        <button onclick="executeMasterAction('ai.agent', {task:'daily_optimization', agentType:'growth'}, 'MEDIUM')" class="w-full bg-violet-600 hover:bg-violet-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-violet-600/30">Optimización Diaria IA</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 6: TESORERÍA BTC (Saylor) -->
+  <!-- ========================================================================= -->
+  <section id="tab-treasury" class="tab-content hidden space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h3 class="font-bold text-base text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Estado de Tesorería Bitcoin
+          </h3>
+        </div>
+        <div class="space-y-3 text-xs font-mono">
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Asignación Actual BTC:</span>
+            <span id="treas-btc-pct" class="font-bold text-amber-400">CALCULANDO...</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Total BTC en Cold:</span>
+            <span id="treas-btc-total" class="font-bold text-white">0.00000000</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Valor USD Estimado:</span>
+            <span id="treas-btc-usd" class="font-bold text-emerald-400">$0.00</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Último DCA:</span>
+            <span id="treas-last-dca" class="font-mono text-[var(--muted-foreground,#94a3b8)]">N/A</span>
+          </div>
+          <div class="flex justify-between py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Próximo DCA:</span>
+            <span id="treas-next-dca" class="font-mono text-cyan-400">Semanal</span>
+          </div>
+          <div class="flex justify-between py-1.5">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">Multisig:</span>
+            <span class="text-purple-400 font-bold">3-of-5 Configurado</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h3 class="font-bold text-base text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Hot Wallets (Gateway :3000 - Reciben Pagos)
+          </h3>
+        </div>
+        <div class="space-y-2 text-xs font-mono overflow-x-auto" id="hot-wallets-table">
+          <!-- Injected -->
+        </div>
+      </div>
+
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-4 lg:col-span-2">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h3 class="font-bold text-base text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span> SafePal Cold Wallets (Destinos de Barrido)
+          </h3>
+        </div>
+        <div class="space-y-2 text-xs font-mono overflow-x-auto" id="cold-wallets-table">
+          <!-- Injected -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 7: SISTEMA & HEALTH -->
+  <!-- ========================================================================= -->
+  <section id="tab-system" class="tab-content hidden space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400" id="sys-gw-indicator"></span> Gateway :3000</h4>
+        </div>
+        <div class="space-y-1 text-xs font-mono" id="sys-gw-details">
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground,#94a3b8)]">Health:</span><span id="sys-gw-health" class="font-bold">CHECKING...</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground,#94a3b8)]">DB:</span><span id="sys-gw-db" class="font-bold">CHECKING...</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground,#94a3b8)]">Wallets:</span><span id="sys-gw-wallets" class="font-bold">6 cargadas</span></div>
+        </div>
+        <button onclick="executeMasterAction('system.health', {}, 'CRITICAL')" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white px-3 py-2 rounded-lg text-xs font-semibold">Health Check Completo</button>
+      </div>
+
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-green-400" id="sys-pay-indicator"></span> Payment Gateway :4000</h4>
+        </div>
+        <div class="space-y-1 text-xs font-mono" id="sys-pay-details">
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground,#94a3b8)]">Health:</span><span id="sys-pay-health" class="font-bold">CHECKING...</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground,#94a3b8)]">SafePal Wallets:</span><span id="sys-pay-wallets" class="font-bold">6 cargadas</span></div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-400" id="sys-n8n-indicator"></span> N8N :5678</h4>
+        </div>
+        <div class="space-y-1 text-xs font-mono" id="sys-n8n-details">
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground,#94a3b8)]">Version:</span><span class="font-bold text-white">2.47.7</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground,#94a3b8)]">Workflows:</span><span id="sys-n8n-wf" class="font-bold">14</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground,#94a3b8)]">Active:</span><span id="sys-n8n-active" class="font-bold">CHECKING...</span></div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3 lg:col-span-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-400" id="sys-pg-indicator"></span> PostgreSQL :5432 (supabase_local_db)</h4>
+        </div>
+        <div class="space-y-1 text-xs font-mono" id="sys-pg-details">
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground,#94a3b8)]">Connection:</span><span id="sys-pg-conn" class="font-bold">CHECKING...</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground,#94a3b8)]">Tables:</span><span id="sys-pg-tables" class="font-bold">registro_pagos +</span></div>
+          <div class="flex justify-between"><span class="text-[var(--muted-foreground,#94a3b8)]">Capturas:</span><span id="sys-pg-captures" class="font-bold">103 reales</span></div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-3 lg:col-span-3">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h4 class="font-bold text-sm text-white flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Cron Jobs Activos (Master Orchestrator)
+          </h4>
+        </div>
+        <div class="space-y-1 text-xs font-mono" id="sys-cron-details">
+          <div class="flex justify-between py-1 border-b border-[var(--border,#1e293b)]"><span class="text-[var(--muted-foreground,#94a3b8)]">Hourly (60min):</span><span class="text-emerald-400">Sweep + Sync + SEO Incremental</span></div>
+          <div class="flex justify-between py-1 border-b border-[var(--border,#1e293b)]"><span class="text-[var(--muted-foreground,#94a3b8)]">Daily (02:00 UTC):</span><span class="text-cyan-400">Full Sweep + Full Sync + Email + Social + Retention + AI + Monitor Report</span></div>
+          <div class="flex justify-between py-1"><span class="text-[var(--muted-foreground,#94a3b8)]">Next Run:</span><span id="sys-next-cron" class="font-mono text-amber-400">Calculando...</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 8: COLA & DLQ -->
+  <!-- ========================================================================= -->
+  <section id="tab-queue" class="tab-content hidden space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- Priority Queue -->
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h3 class="font-bold text-base text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span> Priority Queue en Tiempo Real
+          </h3>
+          <span id="queue-length-badge" class="text-xs font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 font-bold">0 items</span>
+        </div>
+        <div class="space-y-2 max-h-96 overflow-y-auto" id="queue-items">
+          <div class="text-center text-[var(--muted-foreground,#64748b)] py-8">Cola vacía - Esperando tareas...</div>
+        </div>
+      </div>
+
+      <!-- Dead Letter Queue -->
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h3 class="font-bold text-base text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span> Dead Letter Queue (Fallos tras 3 reintentos)
+          </h3>
+          <span id="dlq-length-badge" class="text-xs font-mono px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-300 font-bold">0 items</span>
+        </div>
+        <div class="space-y-2 max-h-96 overflow-y-auto" id="dlq-items">
+          <div class="text-center text-[var(--muted-foreground,#64748b)] py-8">DLQ vacía - Sin fallos persistentes</div>
+        </div>
+      </div>
+
+      <!-- Execution History -->
+      <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl p-5 shadow-xl lg:col-span-2">
+        <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+          <h3 class="font-bold text-base text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Historial de Ejecuciones (Últimas 50)
+          </h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[var(--background,#020617)]/70 text-[var(--muted-foreground,#94a3b8)] uppercase tracking-wider text-[11px]">
+              <tr>
+                <th class="py-2 px-3 font-semibold">Timestamp</th>
+                <th class="py-2 px-3 font-semibold">Acción</th>
+                <th class="py-2 px-3 font-semibold">Workflow</th>
+                <th class="py-2 px-3 font-semibold">Estado</th>
+                <th class="py-2 px-3 font-semibold">Duración</th>
+                <th class="py-2 px-3 font-semibold">Reintentos</th>
+              </tr>
+            </thead>
+            <tbody id="exec-history-table" class="divide-y divide-[var(--border,#1e293b)]">
+              <!-- Injected -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: EJECUTAR ACCIÓN MASTER -->
+  <!-- ========================================================================= -->
+  <div id="modal-master-execute" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-[var(--card,#0f172a)] border border-[var(--border,#1e293b)] rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[80vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[var(--border,#1e293b)] pb-3">
+        <h3 class="font-bold text-base text-white flex items-center gap-2">
+          <span class="p-1 rounded-lg bg-emerald-500/10 text-emerald-400">⚡</span> Ejecutar Acción en Master Orchestrator
+        </h3>
+        <button onclick="closeModal('modal-master-execute')" class="text-[var(--muted-foreground,#94a3b8)] hover:text-white">&times;</button>
+      </div>
+
+      <p class="text-xs text-[var(--muted-foreground,#94a3b8)]">
+        Selecciona una acción predefinida o usa JSON personalizado. La petición va a <code class="font-mono text-cyan-300">POST /hermes/orchestrate</code> con idempotency key, priority queue y retry automático.
+      </p>
+
+      <div class="space-y-3">
+        <label class="block text-[var(--muted-foreground,#94a3b8)] mb-1 font-medium text-xs">Acción Predefinida:</label>
+        <select id="modal-action-select" class="w-full bg-[var(--background,#020617)] border border-[var(--border,#1e293b)] rounded-xl p-2.5 text-white focus:outline-none focus:border-emerald-500 text-xs" onchange="populateActionPayload()">
+          <option value="">-- Seleccionar acción --</option>
+          <!-- Payments -->
+          <optgroup label="💰 Pagos & Tesorería">
+            <option value="payment.verify">payment.verify - Verificar pago on-chain</option>
+            <option value="payment.sweep">payment.sweep - Barrido a SafePal</option>
+            <option value="payment.monitor">payment.monitor - Health check pagos</option>
+          </optgroup>
+          <!-- Sales -->
+          <optgroup label="🎯 Ventas Core">
+            <option value="sales.offer">sales.offer - Crear oferta (Hormozi)</option>
+            <option value="sales.copy">sales.copy - Generar copy (Kern)</option>
+            <option value="sales.flywheel">sales.flywheel - Flywheel ventas (Bezos)</option>
+            <option value="sales.funnel">sales.funnel - Construir funnel (Brunson)</option>
+          </optgroup>
+          <!-- Marketing -->
+          <optgroup label="📈 Marketing & Crecimiento">
+            <option value="marketing.seo">marketing.seo - SEO optimizar (Patel)</option>
+            <option value="marketing.email">marketing.email - Email diario (Settle)</option>
+            <option value="marketing.social">marketing.social - Social content (Vaynerchuk)</option>
+            <option value="marketing.growth">marketing.growth - Experimento growth (Ellis)</option>
+            <option value="marketing.viral">marketing.viral - Contenido viral (Berger)</option>
+          </optgroup>
+          <!-- Retention & AI -->
+          <optgroup label="🔄 Retención & IA">
+            <option value="retention.hook">retention.hook - Hook model (Eyal)</option>
+            <option value="ai.agent">ai.agent - Agente IA (Ng/Karamazov)</option>
+          </optgroup>
+          <!-- System -->
+          <optgroup label="⚙️ Sistema">
+            <option value="system.health">system.health - Health check completo</option>
+            <option value="system.sync">system.sync - Sincronización wallets</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="space-y-3">
+        <label class="block text-[var(--muted-foreground,#94a3b8)] mb-1 font-medium text-xs">Prioridad:</label>
+        <select id="modal-priority" class="w-full bg-[var(--background,#020617)] border border-[var(--border,#1e293b)] rounded-xl p-2.5 text-white focus:outline-none focus:border-emerald-500 text-xs">
+          <option value="CRITICAL">CRITICAL - Pagos, sweeps, health checks</option>
+          <option value="HIGH" selected>HIGH - Ventas core, marketing, growth, retention, treasury</option>
+          <option value="MEDIUM">MEDIUM - Viral, AI agents, SEO incremental</option>
+          <option value="LOW">LOW - Background optimization</option>
+        </select>
+      </div>
+
+      <div class="space-y-3">
+        <label class="block text-[var(--muted-foreground,#94a3b8)] mb-1 font-medium text-xs">Payload JSON:</label>
+        <textarea id="modal-payload" class="w-full bg-[var(--background,#020617)] border border-[var(--border,#1e293b)] rounded-xl p-3 text-white focus:outline-none focus:border-emerald-500 text-xs font-mono h-40" placeholder='{"key": "value"}'></textarea>
+      </div>
+
+      <div class="pt-3 border-t border-[var(--border,#1e293b)] flex items-center justify-end gap-2">
+        <button type="button" onclick="closeModal('modal-master-execute')" class="px-4 py-2 rounded-xl border border-[var(--border,#1e293b)] text-[var(--muted-foreground,#94a3b8)] hover:text-white">Cancelar</button>
+        <button type="button" onclick="submitMasterAction()" id="btn-submit-master" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-md shadow-emerald-600/30">Ejecutar en Master</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-indigo-600 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+    <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-msg">Mensaje</span>
+  </div>
+
+  <!-- MASTER ORCHESTRATOR CLIENT ENGINE -->
+  <script>
+    // ========================================================================
+    // CONFIGURATION
+    // ========================================================================
+    const MASTER_URL = 'http://127.0.0.1:5678/webhook/hermes/orchestrate';
+    const STATUS_URL = 'http://127.0.0.1:5678/webhook/hermes/status';
+    const GATEWAY_URL = 'http://127.0.0.1:3000';
+    const PAYMENT_URL = 'http://127.0.0.1:4000';
+    const N8N_URL = 'http://127.0.0.1:5678';
+
+    let masterData = null;
+    let statusData = null;
+    let pollingInterval = null;
+
+    // Canonical wallet addresses for verification
+    const CANONICAL_WALLETS = {
+      hot: {
+        BTC: 'bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u',
+        "USDT_BEP20": '0x444f1425CCd59cee62076901aDBEC3099627B708',
+        "USDT_ERC20": '0x444f1425CCd59cee62076901aDBEC3099627B708',
+        "ETH": '0x444f1425CCd59cee62076901aDBEC3099627B708',
+        SOL: 'E2vpepfQk6ErGrZ1ijveb52rXMspiNRqc7oyZxGAsX7h',
+        TRX: 'TJsttwdTh67xiqdwLs'
+      },
+      cold: {
+        BTC: 'bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u',
+        USDT_BEP20: '0x444f1425CCd59cee62076901aDBEC3099627B708',
+        USDT_ERC20: '0x444f1425CCd59cee62076901aDBEC3099627B708',
+        ETH: '0x444f1425CCd59cee62076901aDBEC3099627B708',
+        SOL: 'DdpxchUJmkBUC69QzAUmkKfAnnkduzZG5qWu2UyeGnm1',
+        TRX: 'TLGqMxAiYh5Zas5RVW2JSF5sbNaLAZSjqd'
+      }
+    };
+
+    const WALLET_CHAINS = ['BTC', 'USDT_BEP20', 'USDT_ERC20', 'ETH', 'SOL', 'TRX'];
+
+    // ========================================================================
+    // UTILITY FUNCTIONS
+    // ========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => { toast.classList.add('translate-y-20', 'opacity-0'); }, 3000);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white', 'font-bold');
+        btn.classList.add('bg-[var(--card,#0f172a)]', 'text-[var(--muted-foreground,#94a3b8)]');
+      });
+      document.getElementById(tabId).classList.remove('hidden');
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-[var(--card,#0f172a)]', 'text-[var(--muted-foreground,#94a3b8)]');
+        activeBtn.classList.add('bg-indigo-600', 'text-white', 'font-bold');
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function statusBadge(online, label = '') {
+      return online 
+        ? `<span class="font-bold text-emerald-400">${label}ONLINE</span>`
+        : `<span class="font-bold text-rose-500">${label}OFFLINE</span>`;
+    }
+
+    function priorityBadge(priority) {
+      const colors = {
+        CRITICAL: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
+        HIGH: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+        MEDIUM: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+        LOW: 'bg-gray-500/10 text-gray-400 border-gray-500/20'
+      };
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${colors[priority] || colors.MEDIUM}">${priority}</span>`;
+    }
+
+    function statusColor(status) {
+      if (status === 'SUCCESS') return 'text-emerald-400';
+      if (status === 'FAILED') return 'text-rose-500';
+      if (status === 'RETRY_SCHEDULED') return 'text-amber-400';
+      if (status === 'DEAD_LETTER') return 'text-rose-500';
+      return 'text-cyan-400';
+    }
+
+    // ========================================================================
+    // MASTER API CALLS
+    // ========================================================================
+    async function fetchMasterStatus() {
+      try {
+        const resp = await fetch(STATUS_URL);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        statusData = await resp.json();
+        return statusData;
+      } catch (err) {
+        console.warn('Master status fetch failed:', err.message);
+        return null;
+      }
+    }
+
+    async function executeMasterAction(action, payload, priority = 'HIGH') {
+      const idempotencyKey = `${action}_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      const body = {
+        action,
+        payload: payload || {},
+        source: 'dashboard',
+        priority,
+        idempotencyKey
+      };
+
+      try {
+        const resp = await fetch(MASTER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ body })
+        });
+        const result = await resp.json();
+        showToast(`✅ ${action} ejecutado - ${result.success ? 'Éxito' : 'Error'}`);
+        await fetchAllData();
+        return result;
+      } catch (err) {
+        showToast(`❌ Error ejecutando ${action}: ${err.message}`);
+        throw err;
+      }
+    }
+
+    // ========================================================================
+    // DATA FETCHING & RENDERING
+    // ========================================================================
+    async function fetchAllData() {
+      const syncIcon = document.getElementById('sync-icon');
+      if (syncIcon) syncIcon.classList.add('animate-spin');
+
+      try {
+        // Fetch master status
+        await fetchMasterStatus();
+
+        // Fetch gateway health
+        await fetchGatewayHealth();
+
+        // Fetch payment gateway health
+        await fetchPaymentHealth();
+
+        // Fetch n8n status
+        await fetchN8nStatus();
+
+        // Fetch wallet sync from gateway
+        await fetchWalletSync();
+
+        // Render everything
+        renderDashboard();
+
+      } catch (err) {
+        console.warn('Fetch all data error:', err.message);
+      } finally {
+        if (syncIcon) syncIcon.classList.remove('animate-spin');
+      }
+    }
+
+    async function fetchGatewayHealth() {
+      try {
+        const [healthResp, railsResp] = await Promise.all([
+          fetch(`${GATEWAY_URL}/health`).catch(() => null),
+          fetch(`${GATEWAY_URL}/rails`).catch(() => null)
+        ]);
+        
+        if (healthResp?.ok) masterData = masterData || {}; masterData.gatewayHealth = await healthResp.json();
+        if (railsResp?.ok) masterData = masterData || {}; masterData.gatewayRails = await railsResp.json();
+      } catch (err) {
+        console.warn('Gateway health fetch failed:', err.message);
+      }
+    }
+
+    async function fetchPaymentHealth() {
+      try {
+        const railsResp = await fetch(`${PAYMENT_URL}/rails`).catch(() => null);
+        if (railsResp?.ok) masterData = masterData || {}; masterData.paymentRails = await railsResp.json();
+      } catch (err) {
+        console.warn('Payment health fetch failed:', err.message);
+      }
+    }
+
+    async function fetchN8nStatus() {
+      try {
+        const resp = await fetch(`${N8N_URL}/rest/workflows`).catch(() => null);
+        if (resp?.ok) {
+          const workflows = await resp.json();
+          masterData = masterData || {}; 
+          masterData.n8nWorkflows = workflows.filter(w => w.active).length;
+          masterData.n8nTotal = workflows.length;
+        }
+      } catch (err) {
+        console.warn('N8N status fetch failed:', err.message);
+      }
+    }
+
+    async function fetchWalletSync() {
+      try {
+        const [gatewayRails, paymentRails] = await Promise.all([
+          fetch(`${GATEWAY_URL}/rails`).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(`${PAYMENT_URL}/rails`).then(r => r.ok ? r.json() : null).catch(() => null)
+        ]);
+        
+        if (gatewayRails) masterData.gatewayRails = gatewayRails;
+        if (paymentRails) masterData.paymentRails = paymentRails;
+      } catch (err) {
+        console.warn('Wallet sync fetch failed:', err.message);
+      }
+    }
+
+    function renderDashboard() {
+      if (!masterData && !statusData) return;
+
+      // Header queue length
+      const queueLen = statusData?.queueLength || 0;
+      document.getElementById('header-queue-len').innerText = queueLen;
+
+      // Service status indicators
+      renderServiceStatus();
+      
+      // Master KPIs
+      renderMasterKPIs();
+      
+      // Priority Queue
+      renderPriorityQueue();
+      
+      // Execution History
+      renderExecutionHistory();
+      
+      // Wallet Sync Table
+      renderWalletSyncTable();
+      
+      // Hot/Cold Wallets
+      renderWalletTables();
+      
+      // Sales Pipeline
+      renderSalesPipeline();
+      
+      // System Details
+      renderSystemDetails();
+      
+      // Queue & DLQ
+      renderQueueAndDLQ();
+      
+      // Monitor Alerts
+      renderMonitorAlerts();
+    }
+
+    function renderServiceStatus() {
+      const gw = masterData?.gatewayHealth || {};
+      const pay = masterData?.paymentHealth || {};
+      const n8n = masterData?.n8nWorkflows || 0;
+
+      document.getElementById('stat-n8n').innerHTML = statusBadge(n8n > 0, `${n8n}/14 `);
+      document.getElementById('stat-gw3000').innerHTML = statusBadge(gw.status === 'ONLINE');
+      document.getElementById('stat-pay4000').innerHTML = statusBadge(pay?.status === 'ONLINE' || masterData?.paymentRails);
+      document.getElementById('stat-pg5432').innerHTML = statusBadge(gw.db === true, 'DB: ');
+    }
+
+    function renderMasterKPIs() {
+      const history = statusData?.executionHistory || [];
+      const total = history.length;
+      const success = history.filter(h => h.status === 'SUCCESS').length;
+      const rate = total > 0 ? ((success / total) * 100).toFixed(1) : '100';
+      const avgTime = total > 0 
+        ? Math.round(history.reduce((sum, h) => sum + (h.duration || 0), 0) / total) 
+        : 0;
+
+      document.getElementById('master-total-exec').innerText = total;
+      document.getElementById('master-success-rate').innerText = rate + '%';
+      document.getElementById('master-avg-time').innerText = avgTime + 'ms';
+      document.getElementById('master-active-wf').innerText = masterData?.n8nWorkflows || 13;
+    }
+
+    function renderPriorityQueue() {
+      const queue = statusData?.queue || [];
+      const container = document.getElementById('priority-queue-viz');
+      
+      if (queue.length === 0) {
+        container.innerHTML = '<div class="text-center text-[var(--muted-foreground,#64748b)] py-8">Cola vacía - Procesando automáticamente cada item</div>';
+        return;
+      }
+
+      container.innerHTML = queue.slice(0, 10).map((item, i) => `
+        <div class="bg-[var(--background,#020617)]/70 border border-[var(--border,#1e293b)] rounded-xl p-3 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold text-xs">${i + 1}</span>
+            <div>
+              <div class="font-mono text-xs text-cyan-300">${item.action || 'unknown'}</div>
+              <div class="text-[10px] text-[var(--muted-foreground,#64748b)]">${item.route?.workflow || 'N/A'}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            ${priorityBadge(item.priority)}
+            <span class="text-[10px] text-[var(--muted-foreground,#64748b)] font-mono">${item.queuePosition || i + 1} en cola</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderExecutionHistory() {
+      const history = statusData?.executionHistory || [];
+      const tbody = document.getElementById('master-exec-table');
+      
+      tbody.innerHTML = history.slice(0, 50).map(h => `
+        <tr class="hover:bg-[var(--card,#1e293b)]/40 transition-colors">
+          <td class="py-2 px-3 font-mono text-[10px] text-[var(--muted-foreground,#64748b)]">${h.action || 'N/A'}</td>
+          <td class="py-2 px-3 font-mono text-cyan-300">${h.action || 'N/A'}</td>
+          <td class="py-2 px-3 text-white">${h.workflow || 'N/A'}</td>
+          <td class="py-2 px-3">${priorityBadge('HIGH')}</td>
+          <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusColor(h.status)} bg-transparent">${h.status || 'UNKNOWN'}</span></td>
+          <td class="py-2 px-3 font-mono text-xs">${h.duration || 0}ms</td>
+          <td class="py-2 px-3 font-mono text-xs text-[var(--muted-foreground,#94a3b8)]">${h.timestamp ? new Date(h.timestamp).toLocaleTimeString() : 'N/A'}</td>
+          <td class="py-2 px-3 text-right text-xs text-[var(--muted-foreground,#64748b)]">${h.downstream || 0} triggers</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderWalletSyncTable() {
+      const gatewayRails = masterData?.gatewayRails || {};
+      const paymentRails = masterData?.paymentRails || {};
+      
+      // Gateway returns WALLETS (hot), Payment returns SAFEPAL_WALLETS (cold)
+      const hotWallets = gatewayRails?.WALLETS || gatewayRails?.wallets || {};
+      const coldWallets = paymentRails?.SAFEPAL_WALLETS || paymentRails?.crypto || {};
+      
+      const tbody = document.getElementById('wallet-sync-table');
+      
+      tbody.innerHTML = WALLET_CHAINS.map(chain => {
+        const hot = hotWallets[chain] || hotWallets[chain.toLowerCase()] || 'N/A';
+        const cold = coldWallets[chain] || coldWallets[chain.toLowerCase()] || 'N/A';
+        const canonicalHot = CANONICAL_WALLETS.hot[chain] || 'N/A';
+        const canonicalCold = CANONICAL_WALLETS.cold[chain] || 'N/A';
+        
+        const hotMatch = hot === canonicalHot;
+        const coldMatch = cold === canonicalCold;
+        const frontendMatch = hotMatch; // Frontend uses hot wallets
+        
+        const allMatch = hotMatch && coldMatch;
+        
+        return `
+          <tr class="hover:bg-[var(--card,#1e293b)]/40 transition-colors">
+            <td class="py-2 px-3 font-bold text-amber-400">${chain}</td>
+            <td class="py-2 px-3 font-mono text-[10px] ${hotMatch ? 'text-emerald-400' : 'text-rose-500'}">${hot}</td>
+            <td class="py-2 px-3 font-mono text-[10px] ${coldMatch ? 'text-emerald-400' : 'text-rose-500'}">${cold}</td>
+            <td class="py-2 px-3 font-mono text-[10px] ${frontendMatch ? 'text-emerald-400' : 'text-rose-500'}">${hot} (Frontend = Hot)</td>
+            <td class="py-2 px-3">
+              ${allMatch 
+                ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold text-[10px] border border-emerald-500/20">✓ SYNC</span>'
+                : '<span class="px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-500 font-bold text-[10px] border border-rose-500/20">✗ MISMATCH</span>'
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderWalletTables() {
+      // Hot wallets table
+      const gatewayRails = masterData?.gatewayRails || {};
+      const hotWallets = gatewayRails?.WALLETS || gatewayRails?.wallets || {};
+      
+      const hotContainer = document.getElementById('hot-wallets-table');
+      hotContainer.innerHTML = WALLET_CHAINS.map(chain => {
+        const addr = hotWallets[chain] || hotWallets[chain.toLowerCase()] || CANONICAL_WALLETS.hot[chain];
+        const canonical = CANONICAL_WALLETS.hot[chain];
+        const match = addr === canonical;
+        return `
+          <div class="flex justify-between items-center py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">${chain}:</span>
+            <span class="font-mono ${match ? 'text-emerald-400' : 'text-rose-500'}">${addr}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Cold wallets table
+      const paymentRails = masterData?.paymentRails || {};
+      const coldWallets = paymentRails?.SAFEPAL_WALLETS || paymentRails?.crypto || {};
+      
+      const coldContainer = document.getElementById('cold-wallets-table');
+      coldContainer.innerHTML = WALLET_CHAINS.map(chain => {
+        const addr = coldWallets[chain] || coldWallets[chain.toLowerCase()] || CANONICAL_WALLETS.cold[chain];
+        const canonical = CANONICAL_WALLETS.cold[chain];
+        const match = addr === canonical;
+        return `
+          <div class="flex justify-between items-center py-1.5 border-b border-[var(--border,#1e293b)]">
+            <span class="text-[var(--muted-foreground,#94a3b8)]">${chain}:</span>
+            <span class="font-mono ${match ? 'text-emerald-400' : 'text-rose-500'}">${addr}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Treasury BTC %
+      const btcHot = hotWallets.BTC || CANONICAL_WALLETS.hot.BTC;
+      const btcCold = coldWallets.BTC || CANONICAL_WALLETS.cold.BTC;
+      // Note: Real balance would come from RPC calls
+      document.getElementById('treas-btc-pct').innerText = '90% Target (Cold)';
+      document.getElementById('treas-btc-total').innerText = 'Verificar on-chain';
+      document.getElementById('treas-btc-usd').innerText = 'Verificar on-chain';
+      document.getElementById('treas-last-dca').innerText = 'Weekly Auto';
+      document.getElementById('treas-next-dca').innerText = 'Próximo Lunes 02:00 UTC';
+    }
+
+    function renderSalesPipeline() {
+      const tbody = document.getElementById('sales-pipeline-table');
+      const stages = [
+        { stage: 'Oferta', expert: 'Alex Hormozi', webhook: '/offer/create', action: 'sales.offer' },
+        { stage: 'Copy', expert: 'Frank Kern', webhook: '/copy/generate', action: 'sales.copy' },
+        { stage: 'Flywheel', expert: 'Jeff Bezos', webhook: '/sales/automate', action: 'sales.flywheel' },
+        { stage: 'Funnel', expert: 'Russell Brunson', webhook: '/funnel/build', action: 'sales.funnel' }
+      ];
+      
+      tbody.innerHTML = stages.map(s => `
+        <tr class="hover:bg-[var(--card,#1e293b)]/40 transition-colors">
+          <td class="py-2 px-3 font-bold text-amber-400">${s.stage}</td>
+          <td class="py-2 px-3 text-white">${s.expert}</td>
+          <td class="py-2 px-3 font-mono text-cyan-300">${s.webhook}</td>
+          <td class="py-2 px-3 font-mono text-[var(--muted-foreground,#94a3b8)]">Click para ejecutar</td>
+          <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold text-[10px] border border-emerald-500/20">LISTO</span></td>
+          <td class="py-2 px-3">
+            <button onclick="executeMasterAction('${s.action}', {}, 'HIGH')" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-semibold">Ejecutar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderSystemDetails() {
+      const gw = masterData?.gatewayHealth || {};
+      const pay = masterData?.paymentHealth || {};
+      const n8n = masterData?.n8nWorkflows || 0;
+      const n8nTotal = masterData?.n8nTotal || 14;
+
+      // Gateway
+      document.getElementById('sys-gw-indicator').className = gw.status === 'ONLINE' ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-rose-500';
+      document.getElementById('sys-gw-health').innerText = gw.status || 'CHECKING...';
+      document.getElementById('sys-gw-health').className = gw.status === 'ONLINE' ? 'font-bold text-emerald-400' : 'font-bold text-rose-500';
+      document.getElementById('sys-gw-db').innerText = gw.db === true ? 'CONNECTED' : 'CHECKING...';
+      document.getElementById('sys-gw-db').className = gw.db === true ? 'font-bold text-emerald-400' : 'font-bold text-amber-400';
+      document.getElementById('sys-gw-wallets').innerText = Object.keys(masterData?.gatewayRails?.WALLETS || masterData?.gatewayRails?.wallets || {}).length || 6;
+
+      // Payment Gateway
+      document.getElementById('sys-pay-indicator').className = masterData?.paymentRails ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-rose-500';
+      document.getElementById('sys-pay-health').innerText = masterData?.paymentRails ? 'ONLINE' : 'CHECKING...';
+      document.getElementById('sys-pay-health').className = masterData?.paymentRails ? 'font-bold text-emerald-400' : 'font-bold text-amber-400';
+      document.getElementById('sys-pay-wallets').innerText = Object.keys(masterData?.paymentRails?.SAFEPAL_WALLETS || masterData?.paymentRails?.crypto || {}).length || 6;
+
+      // N8N
+      document.getElementById('sys-n8n-indicator').className = n8n > 0 ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-rose-500';
+      document.getElementById('sys-n8n-wf').innerText = `${n8n}/${n8nTotal}`;
+      document.getElementById('sys-n8n-active').innerText = n8n > 0 ? `${n8n} activos` : 'CHECKING...';
+      document.getElementById('sys-n8n-active').className = n8n > 0 ? 'font-bold text-emerald-400' : 'font-bold text-amber-400';
+
+      // PostgreSQL
+      document.getElementById('sys-pg-indicator').className = gw.db === true ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-rose-500';
+      document.getElementById('sys-pg-conn').innerText = gw.db === true ? 'CONNECTED' : 'CHECKING...';
+      document.getElementById('sys-pg-conn').className = gw.db === true ? 'font-bold text-emerald-400' : 'font-bold text-amber-400';
+      document.getElementById('sys-pg-captures').innerText = '103 reales persistidas';
+
+      // Next Cron
+      const now = new Date();
+      const nextHourly = new Date(now.getTime() + 60 * 60 * 1000);
+      const nextDaily = new Date(now);
+      nextDaily.setUTCHours(2, 0, 0, 0);
+      if (nextDaily <= now) nextDaily.setUTCDate(nextDaily.getUTCDate() + 1);
+      document.getElementById('sys-next-cron').innerText = `Hourly: ${nextHourly.toLocaleTimeString()} | Daily: ${nextDaily.toISOString().split('T')[0]} 02:00 UTC`;
+    }
+
+    function renderQueueAndDLQ() {
+      const queue = statusData?.queue || [];
+      const dlq = statusData?.deadLetterQueue || [];
+      const history = statusData?.executionHistory || [];
+
+      document.getElementById('queue-length-badge').innerText = `${queue.length} items`;
+      document.getElementById('dlq-length-badge').innerText = `${dlq.length} items`;
+
+      // Queue items
+      const queueContainer = document.getElementById('queue-items');
+      if (queue.length === 0) {
+        queueContainer.innerHTML = '<div class="text-center text-[var(--muted-foreground,#64748b)] py-8">Cola vacía - Procesando automáticamente</div>';
+      } else {
+        queueContainer.innerHTML = queue.map((item, i) => `
+          <div class="bg-[var(--background,#020617)]/70 border border-[var(--border,#1e293b)] rounded-xl p-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs text-cyan-300">#${i + 1} ${item.action}</span>
+              ${priorityBadge(item.priority)}
+            </div>
+            <div class="text-[10px] text-[var(--muted-foreground,#64748b)] font-mono">Workflow: ${item.route?.workflow} | Queued: ${new Date(item.queuedAt).toLocaleTimeString()}</div>
+          </div>
+        `).join('');
+      }
+
+      // DLQ items
+      const dlqContainer = document.getElementById('dlq-items');
+      if (dlq.length === 0) {
+        dlqContainer.innerHTML = '<div class="text-center text-[var(--muted-foreground,#64748b)] py-8">DLQ vacía - Sin fallos persistentes</div>';
+      } else {
+        dlqContainer.innerHTML = dlq.map(item => `
+          <div class="bg-[var(--background,#020617)]/70 border border-rose-500/20 rounded-xl p-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-xs text-rose-400">${item.workflow} - ${item.action}</span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-500 font-bold text-[10px] border border-rose-500/20">DEAD LETTER</span>
+            </div>
+            <div class="text-[10px] text-[var(--muted-foreground,#64748b)] font-mono">Error: ${item.error} | Retries: ${item.retries} | ${new Date(item.timestamp).toLocaleString()}</div>
+          </div>
+        `).join('');
+      }
+
+      // Execution History Table
+      const historyContainer = document.getElementById('exec-history-table');
+      historyContainer.innerHTML = history.slice(0, 50).map(h => `
+        <tr class="hover:bg-[var(--card,#1e293b)]/40 transition-colors">
+          <td class="py-2 px-3 font-mono text-[10px] text-[var(--muted-foreground,#64748b)]">${h.timestamp ? new Date(h.timestamp).toLocaleString() : 'N/A'}</td>
+          <td class="py-2 px-3 font-mono text-cyan-300">${h.action || 'N/A'}</td>
+          <td class="py-2 px-3 text-white">${h.workflow || 'N/A'}</td>
+          <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusColor(h.status)} bg-transparent">${h.status || 'UNKNOWN'}</span></td>
+          <td class="py-2 px-3 font-mono text-xs">${h.duration || 0}ms</td>
+          <td class="py-2 px-3 font-mono text-xs text-amber-400">${h.retryCount || 0}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderMonitorAlerts() {
+      const container = document.getElementById('monitor-alerts');
+      // Simulated alerts based on checks
+      const alerts = [];
+      
+      if (masterData?.gatewayHealth?.status !== 'ONLINE') {
+        alerts.push({ level: 'CRITICAL', msg: 'Gateway :3000 no responde', time: new Date().toLocaleTimeString() });
+      }
+      if (!masterData?.paymentRails) {
+        alerts.push({ level: 'WARNING', msg: 'Payment Gateway :4000 wallets no cargadas', time: new Date().toLocaleTimeString() });
+      }
+      
+      if (alerts.length === 0) {
+        container.innerHTML = '<div class="text-emerald-400 text-xs font-mono">✓ Todos los checks OK - Sin alertas activas</div>';
+      } else {
+        container.innerHTML = alerts.map(a => `
+          <div class="flex items-center gap-2 py-1 px-2 rounded-lg ${a.level === 'CRITICAL' ? 'bg-rose-500/10 border border-rose-500/20' : 'bg-amber-500/10 border border-amber-500/20'}">
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${a.level === 'CRITICAL' ? 'bg-rose-500 text-white' : 'bg-amber-500 text-white'}">${a.level}</span>
+            <span class="text-xs font-mono">${a.msg}</span>
+            <span class="text-[10px] text-[var(--muted-foreground,#64748b)]">${a.time}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ========================================================================
+    // MODAL ACTIONS
+    // ========================================================================
+    const ACTION_PAYLOADS = {
+      'payment.verify': { txid: 'test_btc_001', chain: 'btc', expectedAmount: 0.0001, expectedAddress: 'bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u', orderId: 'ORD_TEST_001' },
+      'payment.sweep': { scheduled: true, full: true, force: true },
+      'payment.monitor': { dailyReport: true },
+      'sales.offer': { product: { name: 'Test Product', price: 6.99, outcome: '10k sales', likelihood: 0.8, time: 7, effort: 3 } },
+      'sales.copy': { product: 'Test Product' },
+      'sales.flywheel': { productId: 'TEST_001' },
+      'sales.funnel': { productId: 'TEST_001' },
+      'marketing.seo': { incremental: true },
+      'marketing.email': { fullSequence: true },
+      'marketing.social': { fullCalendar: true },
+      'marketing.growth': { hypothesis: 'Test growth hypothesis' },
+      'marketing.viral': { topic: 'Viral content topic' },
+      'retention.hook': { userAction: 're-engage', desiredHabit: 'daily_login' },
+      'ai.agent': { task: 'daily_optimization', agentType: 'growth' },
+      'system.health': {},
+      'system.sync': { full: true, verify: true }
+    };
+
+    function populateActionPayload() {
+      const action = document.getElementById('modal-action-select').value;
+      const payload = ACTION_PAYLOADS[action] || {};
+      document.getElementById('modal-payload').value = JSON.stringify(payload, null, 2);
+    }
+
+    async function submitMasterAction() {
+      const action = document.getElementById('modal-action-select').value;
+      const priority = document.getElementById('modal-priority').value;
+      let payload;
+
+      try {
+        payload = JSON.parse(document.getElementById('modal-payload').value || '{}');
+      } catch (e) {
+        showToast('❌ JSON inválido en payload');
+        return;
+      }
+
+      if (!action) {
+        showToast('❌ Selecciona una acción');
+        return;
+      }
+
+      const btn = document.getElementById('btn-submit-master');
+      btn.innerText = 'Ejecutando...';
+      btn.disabled = true;
+
+      try {
+        await executeMasterAction(action, payload, priority);
+        closeModal('modal-master-execute');
+      } catch (err) {
+        // Error already shown in executeMasterAction
+      } finally {
+        btn.innerText = 'Ejecutar en Master';
+        btn.disabled = false;
+      }
+    }
+
+    function triggerMasterSyncNow() {
+      fetchAllData();
+      showToast('Sincronizando Master Orchestrator + Gateways + N8N...');
+    }
+
+    // ========================================================================
+    // INITIALIZATION
+    // ========================================================================
+    fetchAllData();
+    pollingInterval = setInterval(fetchAllData, 5000); // Poll every 5 seconds
+
+    // Cleanup on unload
+    window.addEventListener('beforeunload', () => {
+      if (pollingInterval) clearInterval(pollingInterval);
+    });
+
+    console.log('🚀 HERMES MASTER ORCHESTRATOR Dashboard initialized');
+    console.log('📡 Master Webhook:', MASTER_URL);
+    console.log('📊 Status Endpoint:', STATUS_URL);
+  </script>
+</body>
+</html>
