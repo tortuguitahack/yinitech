@@ -1,0 +1,348 @@
+{
+  "items": [
+    {
+      "id": "prod_00109",
+      "title": "Embudo de Ventas Premium Vol. 11",
+      "category": "ventas",
+      "expert": "Alex Hormozi",
+      "price": 29.99,
+      "rating": "4.3",
+      "reviews": 457,
+      "description": "Aprende embudo de ventas premium vol. 11 con Alex Hormozi, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Hormozi",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Intermedio",
+      "duration": "5 horas",
+      "students": 41343
+    },
+    {
+      "id": "prod_00110",
+      "title": "Follow-up que Convierte Vol. 11",
+      "category": "ventas",
+      "expert": "Jordan Belfort",
+      "price": 29.99,
+      "rating": "4.3",
+      "reviews": 4562,
+      "description": "Aprende follow-up que convierte vol. 11 con Jordan Belfort, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Belfort",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Intermedio",
+      "duration": "10 horas",
+      "students": 46089
+    },
+    {
+      "id": "prod_00111",
+      "title": "Masterclass de Cierre de Ventas Vol. 12",
+      "category": "ventas",
+      "expert": "Grant Cardone",
+      "price": 199.99,
+      "rating": "4.1",
+      "reviews": 4719,
+      "description": "Aprende masterclass de cierre de ventas vol. 12 con Grant Cardone, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Cardone",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Principiante",
+      "duration": "3 horas",
+      "students": 16648
+    },
+    {
+      "id": "prod_00112",
+      "title": "Estrategias High Ticket Vol. 12",
+      "category": "ventas",
+      "expert": "Dan Lok",
+      "price": 9.99,
+      "rating": "4.5",
+      "reviews": 4900,
+      "description": "Aprende estrategias high ticket vol. 12 con Dan Lok, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Lok",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Avanzado",
+      "duration": "19 horas",
+      "students": 30374
+    },
+    {
+      "id": "prod_00113",
+      "title": "Psicología del Comprador Vol. 12",
+      "category": "ventas",
+      "expert": "Sabri Suby",
+      "price": 49.99,
+      "rating": "4.3",
+      "reviews": 2250,
+      "description": "Aprende psicología del comprador vol. 12 con Sabri Suby, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Suby",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Principiante",
+      "duration": "9 horas",
+      "students": 28883
+    },
+    {
+      "id": "prod_00114",
+      "title": "Llamadas de Ventas Perfectas Vol. 12",
+      "category": "ventas",
+      "expert": "Russell Brunson",
+      "price": 49.99,
+      "rating": "4.3",
+      "reviews": 881,
+      "description": "Aprende llamadas de ventas perfectas vol. 12 con Russell Brunson, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Brunson",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Intermedio",
+      "duration": "13 horas",
+      "students": 13014
+    },
+    {
+      "id": "prod_00115",
+      "title": "Scripts de Ventas Millonarios Vol. 12",
+      "category": "ventas",
+      "expert": "Frank Kern",
+      "price": 199.99,
+      "rating": "4.8",
+      "reviews": 1567,
+      "description": "Aprende scripts de ventas millonarios vol. 12 con Frank Kern, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Kern",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Intermedio",
+      "duration": "5 horas",
+      "students": 45814
+    },
+    {
+      "id": "prod_00116",
+      "title": "Manejo de Objeciones Vol. 12",
+      "category": "ventas",
+      "expert": "Dan Kennedy",
+      "price": 99.99,
+      "rating": "4.4",
+      "reviews": 4690,
+      "description": "Aprende manejo de objeciones vol. 12 con Dan Kennedy, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Kennedy",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Intermedio",
+      "duration": "17 horas",
+      "students": 21484
+    },
+    {
+      "id": "prod_00117",
+      "title": "Prospección Avanzada Vol. 12",
+      "category": "ventas",
+      "expert": "Zig Ziglar",
+      "price": 29.99,
+      "rating": "4.5",
+      "reviews": 1441,
+      "description": "Aprende prospección avanzada vol. 12 con Zig Ziglar, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Ziglar",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Avanzado",
+      "duration": "6 horas",
+      "students": 14974
+    },
+    {
+      "id": "prod_00118",
+      "title": "Negociación de Alto Nivel Vol. 12",
+      "category": "ventas",
+      "expert": "Brian Tracy",
+      "price": 29.99,
+      "rating": "4.4",
+      "reviews": 1397,
+      "description": "Aprende negociación de alto nivel vol. 12 con Brian Tracy, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Tracy",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Principiante",
+      "duration": "19 horas",
+      "students": 3694
+    },
+    {
+      "id": "prod_00119",
+      "title": "Embudo de Ventas Premium Vol. 12",
+      "category": "ventas",
+      "expert": "Tom Hopkins",
+      "price": 199.99,
+      "rating": "4.5",
+      "reviews": 3907,
+      "description": "Aprende embudo de ventas premium vol. 12 con Tom Hopkins, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Hopkins",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Avanzado",
+      "duration": "2 horas",
+      "students": 15638
+    },
+    {
+      "id": "prod_00120",
+      "title": "Follow-up que Convierte Vol. 12",
+      "category": "ventas",
+      "expert": "Jeffrey Gitomer",
+      "price": 49.99,
+      "rating": "4.0",
+      "reviews": 1212,
+      "description": "Aprende follow-up que convierte vol. 12 con Jeffrey Gitomer, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Gitomer",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Principiante",
+      "duration": "9 horas",
+      "students": 31790
+    },
+    {
+      "id": "prod_00121",
+      "title": "Masterclass de Cierre de Ventas Vol. 13",
+      "category": "ventas",
+      "expert": "Alex Hormozi",
+      "price": 499.99,
+      "rating": "4.8",
+      "reviews": 3303,
+      "description": "Aprende masterclass de cierre de ventas vol. 13 con Alex Hormozi, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Hormozi",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Intermedio",
+      "duration": "20 horas",
+      "students": 46625
+    },
+    {
+      "id": "prod_00122",
+      "title": "Estrategias High Ticket Vol. 13",
+      "category": "ventas",
+      "expert": "Jordan Belfort",
+      "price": 19.99,
+      "rating": "4.6",
+      "reviews": 786,
+      "description": "Aprende estrategias high ticket vol. 13 con Jordan Belfort, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Belfort",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Intermedio",
+      "duration": "17 horas",
+      "students": 11084
+    },
+    {
+      "id": "prod_00123",
+      "title": "Psicología del Comprador Vol. 13",
+      "category": "ventas",
+      "expert": "Grant Cardone",
+      "price": 29.99,
+      "rating": "4.8",
+      "reviews": 4540,
+      "description": "Aprende psicología del comprador vol. 13 con Grant Cardone, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Cardone",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Avanzado",
+      "duration": "15 horas",
+      "students": 19276
+    },
+    {
+      "id": "prod_00124",
+      "title": "Llamadas de Ventas Perfectas Vol. 13",
+      "category": "ventas",
+      "expert": "Dan Lok",
+      "price": 9.99,
+      "rating": "4.1",
+      "reviews": 4824,
+      "description": "Aprende llamadas de ventas perfectas vol. 13 con Dan Lok, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Lok",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Avanzado",
+      "duration": "1 horas",
+      "students": 6310
+    },
+    {
+      "id": "prod_00125",
+      "title": "Scripts de Ventas Millonarios Vol. 13",
+      "category": "ventas",
+      "expert": "Sabri Suby",
+      "price": 499.99,
+      "rating": "4.5",
+      "reviews": 3408,
+      "description": "Aprende scripts de ventas millonarios vol. 13 con Sabri Suby, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Suby",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Avanzado",
+      "duration": "10 horas",
+      "students": 14531
+    },
+    {
+      "id": "prod_00126",
+      "title": "Manejo de Objeciones Vol. 13",
+      "category": "ventas",
+      "expert": "Russell Brunson",
+      "price": 19.99,
+      "rating": "4.9",
+      "reviews": 2350,
+      "description": "Aprende manejo de objeciones vol. 13 con Russell Brunson, uno de los mayores expertos mundiales. Este curso te dará las herramientas exactas para dominar esta habilidad crítica.",
+      "tags": [
+        "ventas",
+        "Brunson",
+        "premium",
+        "2026"
+      ],
+      "difficulty": "Avanzado",
+      "duration": "10 horas",
+      "students": 34997
+    }
+  ],
+  "page": 7,
+  "total": 18
+}
