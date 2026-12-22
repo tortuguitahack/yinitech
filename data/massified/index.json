@@ -1,0 +1,951 @@
+{
+  "countries": [
+    {
+      "code": "US",
+      "name": "Estados Unidos",
+      "lang": "en",
+      "currency": "USD",
+      "symbol": "$"
+    },
+    {
+      "code": "CA",
+      "name": "Canadá",
+      "lang": "en",
+      "currency": "CAD",
+      "symbol": "C$"
+    },
+    {
+      "code": "MX",
+      "name": "México",
+      "lang": "es",
+      "currency": "MXN",
+      "symbol": "$"
+    },
+    {
+      "code": "GT",
+      "name": "Guatemala",
+      "lang": "es",
+      "currency": "GTQ",
+      "symbol": "Q"
+    },
+    {
+      "code": "CR",
+      "name": "Costa Rica",
+      "lang": "es",
+      "currency": "CRC",
+      "symbol": "₡"
+    },
+    {
+      "code": "PA",
+      "name": "Panamá",
+      "lang": "es",
+      "currency": "PAB",
+      "symbol": "B/."
+    },
+    {
+      "code": "SV",
+      "name": "El Salvador",
+      "lang": "es",
+      "currency": "USD",
+      "symbol": "$"
+    },
+    {
+      "code": "HN",
+      "name": "Honduras",
+      "lang": "es",
+      "currency": "HNL",
+      "symbol": "L"
+    },
+    {
+      "code": "NI",
+      "name": "Nicaragua",
+      "lang": "es",
+      "currency": "NIO",
+      "symbol": "C$"
+    },
+    {
+      "code": "BZ",
+      "name": "Belice",
+      "lang": "en",
+      "currency": "BZD",
+      "symbol": "$"
+    },
+    {
+      "code": "CU",
+      "name": "Cuba",
+      "lang": "es",
+      "currency": "CUP",
+      "symbol": "$"
+    },
+    {
+      "code": "DO",
+      "name": "República Dominicana",
+      "lang": "es",
+      "currency": "DOP",
+      "symbol": "RD$"
+    },
+    {
+      "code": "HT",
+      "name": "Haití",
+      "lang": "fr",
+      "currency": "HTG",
+      "symbol": "G"
+    },
+    {
+      "code": "BR",
+      "name": "Brasil",
+      "lang": "pt",
+      "currency": "BRL",
+      "symbol": "R$"
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "lang": "es",
+      "currency": "ARS",
+      "symbol": "$"
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "lang": "es",
+      "currency": "CLP",
+      "symbol": "$"
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "lang": "es",
+      "currency": "COP",
+      "symbol": "$"
+    },
+    {
+      "code": "PE",
+      "name": "Perú",
+      "lang": "es",
+      "currency": "PEN",
+      "symbol": "S/"
+    },
+    {
+      "code": "VE",
+      "name": "Venezuela",
+      "lang": "es",
+      "currency": "VES",
+      "symbol": "Bs."
+    },
+    {
+      "code": "EC",
+      "name": "Ecuador",
+      "lang": "es",
+      "currency": "USD",
+      "symbol": "$"
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
+      "lang": "es",
+      "currency": "BOB",
+      "symbol": "Bs."
+    },
+    {
+      "code": "PY",
+      "name": "Paraguay",
+      "lang": "es",
+      "currency": "PYG",
+      "symbol": "₲"
+    },
+    {
+      "code": "UY",
+      "name": "Uruguay",
+      "lang": "es",
+      "currency": "UYU",
+      "symbol": "$"
+    },
+    {
+      "code": "GY",
+      "name": "Guyana",
+      "lang": "en",
+      "currency": "GYD",
+      "symbol": "$"
+    },
+    {
+      "code": "SR",
+      "name": "Surinam",
+      "lang": "nl",
+      "currency": "SRD",
+      "symbol": "$"
+    },
+    {
+      "code": "ES",
+      "name": "España",
+      "lang": "es",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "FR",
+      "name": "Francia",
+      "lang": "fr",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "DE",
+      "name": "Alemania",
+      "lang": "de",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "IT",
+      "name": "Italia",
+      "lang": "it",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "NL",
+      "name": "Países Bajos",
+      "lang": "nl",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "BE",
+      "name": "Bélgica",
+      "lang": "nl",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "CH",
+      "name": "Suiza",
+      "lang": "de",
+      "currency": "CHF",
+      "symbol": "CHF"
+    },
+    {
+      "code": "AT",
+      "name": "Austria",
+      "lang": "de",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "PT",
+      "name": "Portugal",
+      "lang": "pt",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "IE",
+      "name": "Irlanda",
+      "lang": "en",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "PL",
+      "name": "Polonia",
+      "lang": "pl",
+      "currency": "PLN",
+      "symbol": "zł"
+    },
+    {
+      "code": "CZ",
+      "name": "República Checa",
+      "lang": "cs",
+      "currency": "CZK",
+      "symbol": "Kč"
+    },
+    {
+      "code": "HU",
+      "name": "Hungría",
+      "lang": "hu",
+      "currency": "HUF",
+      "symbol": "Ft"
+    },
+    {
+      "code": "RO",
+      "name": "Rumania",
+      "lang": "ro",
+      "currency": "RON",
+      "symbol": "lei"
+    },
+    {
+      "code": "BG",
+      "name": "Bulgaria",
+      "lang": "bg",
+      "currency": "BGN",
+      "symbol": "лв"
+    },
+    {
+      "code": "HR",
+      "name": "Croacia",
+      "lang": "hr",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "RS",
+      "name": "Serbia",
+      "lang": "sr",
+      "currency": "RSD",
+      "symbol": "din"
+    },
+    {
+      "code": "SK",
+      "name": "Eslovaquia",
+      "lang": "sk",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "SI",
+      "name": "Eslovenia",
+      "lang": "sl",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "EE",
+      "name": "Estonia",
+      "lang": "et",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "GB",
+      "name": "Reino Unido",
+      "lang": "en",
+      "currency": "GBP",
+      "symbol": "£"
+    },
+    {
+      "code": "SE",
+      "name": "Suecia",
+      "lang": "sv",
+      "currency": "SEK",
+      "symbol": "kr"
+    },
+    {
+      "code": "NO",
+      "name": "Noruega",
+      "lang": "no",
+      "currency": "NOK",
+      "symbol": "kr"
+    },
+    {
+      "code": "DK",
+      "name": "Dinamarca",
+      "lang": "da",
+      "currency": "DKK",
+      "symbol": "kr"
+    },
+    {
+      "code": "FI",
+      "name": "Finlandia",
+      "lang": "fi",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "IS",
+      "name": "Islandia",
+      "lang": "is",
+      "currency": "ISK",
+      "symbol": "kr"
+    },
+    {
+      "code": "LT",
+      "name": "Lituania",
+      "lang": "lt",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "LV",
+      "name": "Letonia",
+      "lang": "lv",
+      "currency": "EUR",
+      "symbol": "€"
+    },
+    {
+      "code": "JP",
+      "name": "Japón",
+      "lang": "ja",
+      "currency": "JPY",
+      "symbol": "¥"
+    },
+    {
+      "code": "KR",
+      "name": "Corea del Sur",
+      "lang": "ko",
+      "currency": "KRW",
+      "symbol": "₩"
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "lang": "zh",
+      "currency": "CNY",
+      "symbol": "¥"
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "lang": "en",
+      "currency": "INR",
+      "symbol": "₹"
+    },
+    {
+      "code": "TH",
+      "name": "Tailandia",
+      "lang": "th",
+      "currency": "THB",
+      "symbol": "฿"
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "lang": "vi",
+      "currency": "VND",
+      "symbol": "₫"
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "lang": "id",
+      "currency": "IDR",
+      "symbol": "Rp"
+    },
+    {
+      "code": "PH",
+      "name": "Filipinas",
+      "lang": "en",
+      "currency": "PHP",
+      "symbol": "₱"
+    },
+    {
+      "code": "MY",
+      "name": "Malasia",
+      "lang": "ms",
+      "currency": "MYR",
+      "symbol": "RM"
+    },
+    {
+      "code": "SG",
+      "name": "Singapur",
+      "lang": "en",
+      "currency": "SGD",
+      "symbol": "S$"
+    },
+    {
+      "code": "HK",
+      "name": "Hong Kong",
+      "lang": "en",
+      "currency": "HKD",
+      "symbol": "HK$"
+    },
+    {
+      "code": "TW",
+      "name": "Taiwán",
+      "lang": "zh",
+      "currency": "TWD",
+      "symbol": "NT$"
+    },
+    {
+      "code": "AE",
+      "name": "Emiratos Árabes",
+      "lang": "ar",
+      "currency": "AED",
+      "symbol": "د.إ"
+    },
+    {
+      "code": "SA",
+      "name": "Arabia Saudita",
+      "lang": "ar",
+      "currency": "SAR",
+      "symbol": "﷼"
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "lang": "he",
+      "currency": "ILS",
+      "symbol": "₪"
+    },
+    {
+      "code": "ZA",
+      "name": "Sudáfrica",
+      "lang": "en",
+      "currency": "ZAR",
+      "symbol": "R"
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "lang": "en",
+      "currency": "NGN",
+      "symbol": "₦"
+    },
+    {
+      "code": "KE",
+      "name": "Kenia",
+      "lang": "en",
+      "currency": "KES",
+      "symbol": "KSh"
+    },
+    {
+      "code": "EG",
+      "name": "Egipto",
+      "lang": "ar",
+      "currency": "EGP",
+      "symbol": "E£"
+    },
+    {
+      "code": "MA",
+      "name": "Marruecos",
+      "lang": "ar",
+      "currency": "MAD",
+      "symbol": "د.م."
+    },
+    {
+      "code": "GH",
+      "name": "Ghana",
+      "lang": "en",
+      "currency": "GHS",
+      "symbol": "₵"
+    },
+    {
+      "code": "ET",
+      "name": "Etiopía",
+      "lang": "am",
+      "currency": "ETB",
+      "symbol": "Br"
+    },
+    {
+      "code": "TZ",
+      "name": "Tanzania",
+      "lang": "en",
+      "currency": "TZS",
+      "symbol": "TSh"
+    },
+    {
+      "code": "UG",
+      "name": "Uganda",
+      "lang": "en",
+      "currency": "UGX",
+      "symbol": "USh"
+    },
+    {
+      "code": "DZ",
+      "name": "Argelia",
+      "lang": "ar",
+      "currency": "DZD",
+      "symbol": "د.ج"
+    },
+    {
+      "code": "TN",
+      "name": "Túnez",
+      "lang": "ar",
+      "currency": "TND",
+      "symbol": "د.ت"
+    },
+    {
+      "code": "CM",
+      "name": "Camerún",
+      "lang": "fr",
+      "currency": "XAF",
+      "symbol": "FCFA"
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "lang": "en",
+      "currency": "AUD",
+      "symbol": "A$"
+    },
+    {
+      "code": "NZ",
+      "name": "Nueva Zelanda",
+      "lang": "en",
+      "currency": "NZD",
+      "symbol": "NZ$"
+    },
+    {
+      "code": "FJ",
+      "name": "Fiyi",
+      "lang": "en",
+      "currency": "FJD",
+      "symbol": "FJ$"
+    },
+    {
+      "code": "PG",
+      "name": "Papúa Nueva Guinea",
+      "lang": "en",
+      "currency": "PGK",
+      "symbol": "K"
+    },
+    {
+      "code": "BN",
+      "name": "Brunéi",
+      "lang": "en",
+      "currency": "BND",
+      "symbol": "B$"
+    },
+    {
+      "code": "KH",
+      "name": "Camboya",
+      "lang": "km",
+      "currency": "KHR",
+      "symbol": "៛"
+    },
+    {
+      "code": "LA",
+      "name": "Laos",
+      "lang": "lo",
+      "currency": "LAK",
+      "symbol": "₭"
+    },
+    {
+      "code": "MM",
+      "name": "Myanmar",
+      "lang": "my",
+      "currency": "MMK",
+      "symbol": "Ks"
+    },
+    {
+      "code": "MN",
+      "name": "Mongolia",
+      "lang": "mn",
+      "currency": "MNT",
+      "symbol": "₮"
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "lang": "ne",
+      "currency": "NPR",
+      "symbol": "रु"
+    },
+    {
+      "code": "PK",
+      "name": "Pakistán",
+      "lang": "ur",
+      "currency": "PKR",
+      "symbol": "₨"
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "lang": "si",
+      "currency": "LKR",
+      "symbol": "₨"
+    },
+    {
+      "code": "BD",
+      "name": "Bangladés",
+      "lang": "bn",
+      "currency": "BDT",
+      "symbol": "৳"
+    },
+    {
+      "code": "BT",
+      "name": "Bután",
+      "lang": "dz",
+      "currency": "BTN",
+      "symbol": "Nu."
+    },
+    {
+      "code": "MV",
+      "name": "Maldivas",
+      "lang": "dv",
+      "currency": "MVR",
+      "symbol": "Rf"
+    },
+    {
+      "code": "TL",
+      "name": "Timor Oriental",
+      "lang": "pt",
+      "currency": "USD",
+      "symbol": "$"
+    },
+    {
+      "code": "BH",
+      "name": "Baréin",
+      "lang": "ar",
+      "currency": "BHD",
+      "symbol": "ب.د"
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "lang": "ar",
+      "currency": "KWD",
+      "symbol": "د.ك"
+    },
+    {
+      "code": "OM",
+      "name": "Omán",
+      "lang": "ar",
+      "currency": "OMR",
+      "symbol": "ر.ع."
+    },
+    {
+      "code": "QA",
+      "name": "Catar",
+      "lang": "ar",
+      "currency": "QAR",
+      "symbol": "ر.ق"
+    },
+    {
+      "code": "JO",
+      "name": "Jordania",
+      "lang": "ar",
+      "currency": "JOD",
+      "symbol": "ا.د"
+    },
+    {
+      "code": "LB",
+      "name": "Líbano",
+      "lang": "ar",
+      "currency": "LBP",
+      "symbol": "ل.ل"
+    },
+    {
+      "code": "IQ",
+      "name": "Irak",
+      "lang": "ar",
+      "currency": "IQD",
+      "symbol": "د.ع"
+    },
+    {
+      "code": "IR",
+      "name": "Irán",
+      "lang": "fa",
+      "currency": "IRR",
+      "symbol": "﷼"
+    },
+    {
+      "code": "TR",
+      "name": "Turquía",
+      "lang": "tr",
+      "currency": "TRY",
+      "symbol": "₺"
+    },
+    {
+      "code": "UA",
+      "name": "Ucrania",
+      "lang": "uk",
+      "currency": "UAH",
+      "symbol": "₴"
+    },
+    {
+      "code": "BY",
+      "name": "Bielorrusia",
+      "lang": "be",
+      "currency": "BYN",
+      "symbol": "Br"
+    },
+    {
+      "code": "KZ",
+      "name": "Kazajistán",
+      "lang": "kk",
+      "currency": "KZT",
+      "symbol": "₸"
+    },
+    {
+      "code": "GE",
+      "name": "Georgia",
+      "lang": "ka",
+      "currency": "GEL",
+      "symbol": "₾"
+    },
+    {
+      "code": "AM",
+      "name": "Armenia",
+      "lang": "hy",
+      "currency": "AMD",
+      "symbol": "֏"
+    },
+    {
+      "code": "AZ",
+      "name": "Azerbaiyán",
+      "lang": "az",
+      "currency": "AZN",
+      "symbol": "₼"
+    },
+    {
+      "code": "MD",
+      "name": "Moldavia",
+      "lang": "ro",
+      "currency": "MDL",
+      "symbol": "L"
+    },
+    {
+      "code": "BW",
+      "name": "Botsuana",
+      "lang": "en",
+      "currency": "BWP",
+      "symbol": "P"
+    },
+    {
+      "code": "CM",
+      "name": "Camerún (dup)",
+      "lang": "fr",
+      "currency": "XAF",
+      "symbol": "FCFA"
+    },
+    {
+      "code": "CI",
+      "name": "Costa de Marfil",
+      "lang": "fr",
+      "currency": "XOF",
+      "symbol": "CFA"
+    },
+    {
+      "code": "MW",
+      "name": "Malaui",
+      "lang": "en",
+      "currency": "MWK",
+      "symbol": "MK"
+    },
+    {
+      "code": "MZ",
+      "name": "Mozambique",
+      "lang": "pt",
+      "currency": "MZN",
+      "symbol": "MT"
+    },
+    {
+      "code": "SN",
+      "name": "Senegal",
+      "lang": "fr",
+      "currency": "XOF",
+      "symbol": "CFA"
+    },
+    {
+      "code": "ZM",
+      "name": "Zambia",
+      "lang": "en",
+      "currency": "ZMW",
+      "symbol": "ZK"
+    },
+    {
+      "code": "ZW",
+      "name": "Zimbabue",
+      "lang": "en",
+      "currency": "ZWL",
+      "symbol": "Z$"
+    }
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "native": "English"
+    },
+    {
+      "code": "es",
+      "name": "Español",
+      "native": "Español"
+    },
+    {
+      "code": "pt",
+      "name": "Português",
+      "native": "Português"
+    },
+    {
+      "code": "fr",
+      "name": "Français",
+      "native": "Français"
+    },
+    {
+      "code": "de",
+      "name": "Deutsch",
+      "native": "Deutsch"
+    },
+    {
+      "code": "it",
+      "name": "Italiano",
+      "native": "Italiano"
+    },
+    {
+      "code": "nl",
+      "name": "Nederlands",
+      "native": "Nederlands"
+    },
+    {
+      "code": "pl",
+      "name": "Polski",
+      "native": "Polski"
+    },
+    {
+      "code": "ru",
+      "name": "Русский",
+      "native": "Русский"
+    },
+    {
+      "code": "zh",
+      "name": "中文",
+      "native": "中文"
+    },
+    {
+      "code": "ja",
+      "name": "日本語",
+      "native": "日本語"
+    },
+    {
+      "code": "ko",
+      "name": "한국어",
+      "native": "한국어"
+    },
+    {
+      "code": "ar",
+      "name": "العربية",
+      "native": "العربية"
+    },
+    {
+      "code": "hi",
+      "name": "हिन्दी",
+      "native": "हिन्दी"
+    },
+    {
+      "code": "th",
+      "name": "ไทย",
+      "native": "ไทย"
+    },
+    {
+      "code": "vi",
+      "name": "Tiếng Việt",
+      "native": "Tiếng Việt"
+    },
+    {
+      "code": "id",
+      "name": "Bahasa Indonesia",
+      "native": "Bahasa Indonesia"
+    },
+    {
+      "code": "tr",
+      "name": "Türkçe",
+      "native": "Türkçe"
+    },
+    {
+      "code": "sv",
+      "name": "Svenska",
+      "native": "Svenska"
+    },
+    {
+      "code": "no",
+      "name": "Norsk",
+      "native": "Norsk"
+    }
+  ],
+  "total_countries": 120,
+  "total_languages": 20,
+  "total_variants": 2400,
+  "products_per_variant": 18,
+  "generated_at": "2026-12-21T23:37:51.059454+00:00"
+}
