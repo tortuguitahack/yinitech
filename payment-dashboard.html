@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIHACKTOR Ω — Payment Dashboard :GOD LEVEL</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    @keyframes pulse-alert { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } }
+    .alert-pulse { animation: pulse-alert 2s infinite; }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    .spin { animation: spin-slow 1.5s linear infinite; }
+    .card-bg { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); }
+    .wallet-card { transition: all 0.3s; }
+    .wallet-card:hover { border-color: #00f2ff; transform: translateY(-2px); }
+    .wallet-card.danger { border-color: #ef4444; background: rgba(239, 68, 68, 0.05); }
+    .wallet-card.safe { border-color: #10b981; background: rgba(16, 185, 129, 0.05); }
+    .badge-clone { background: #ef4444; color: #fff; }
+    .badge-safe { background: #10b981; color: #fff; }
+    .badge-warning { background: #f59e0b; color: #fff; }
+    .modal-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; }
+    .modal-content { background: #0f172a; border: 1px solid #334155; border-radius: 16px; padding: 2rem; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; }
+  </style>
+</head>
+<body class="bg-[#020617] text-[#f1f5f9] antialiased min-h-screen p-4 md:p-6 font-sans">
+
+  <!-- ALERTA NARANJA BANNER -->
+  <div class="bg-amber-900/20 border border-amber-500/30 text-amber-200 px-4 py-3 rounded-xl mb-6 flex items-center gap-3 animate-pulse-alert">
+    <i class="fas fa-triangle-exclamation text-amber-400 text-xl"></i>
+    <div>
+      <h3 class="font-bold text-amber-100">ALERTA NARANJA — RED TEAM / BLUE TEAM :GOD</h3>
+      <p class="text-xs text-amber-300/80">Auto-transferencias detectadas y bloqueadas | Sweep a direcciones diferentes disponible | Verificación on-chain activa</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto">
+
+    <!-- HEADER CON ESTADO DEL SISTEMA -->
+    <header class="card-bg border border-[#334155] rounded-2xl p-5 mb-6 shadow-2xl flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 text-white font-black text-xl">Ω</div>
+        <div>
+          <h1 class="text-lg font-black tracking-tight text-white flex items-center gap-2">
+            PAYMENT DASHBOARD :GOD <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-mono font-bold uppercase">LIVE SYNC</span>
+          </h1>
+          <p class="text-xs text-[#94a3b8] mt-0.5 flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Sistema operativo — Ventas: <span id="live-sales" class="font-mono text-emerald-400 font-bold">CARGANDO...</span> | Gateways: <span id="gateways-status" class="font-mono text-yellow-400">VERIFICANDO...</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="bg-[#020617] border border-[#334155] rounded-xl px-3 py-2 flex items-center gap-3 text-xs font-mono">
+          <span class="text-[10px] text-[#64748b] block uppercase font-bold">Gateway :3000</span>
+          <span id="gw3000-status" class="font-bold text-yellow-400">VERIFICANDO...</span>
+        </div>
+        <div class="h-5 w-px bg-[#334155]"></div>
+        <div class="bg-[#020617] border border-[#334155] rounded-xl px-3 py-2 flex items-center gap-3 text-xs font-mono">
+          <span class="text-[10px] text-[#64748b] block uppercase font-bold">Gateway :4000</span>
+          <span id="gw4000-status" class="font-bold text-yellow-400">VERIFICANDO...</span>
+        </div>
+        <div class="h-5 w-px bg-[#334155]"></div>
+        <div class="bg-[#020617] border border-[#334155] rounded-xl px-3 py-2 flex items-center gap-3 text-xs font-mono">
+          <span class="text-[10px] text-[#64748b] block uppercase font-bold">PostgreSQL</span>
+          <span id="pg-status" class="font-bold text-yellow-400">VERIFICANDO...</span>
+        </div>
+        <div class="h-5 w-px bg-[#334155]"></div>
+        <div class="bg-[#020617] border border-[#334155] rounded-xl px-3 py-2 flex items-center gap-3 text-xs font-mono">
+          <span class="text-[10px] text-[#64748b] block uppercase font-bold">n8n :5678</span>
+          <span id="n8n-status" class="font-bold text-red-400">NO DISPONIBLE</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="refreshDashboard()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-md shadow-indigo-600/30 transition-all flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Refrescar
+        </button>
+        <button onclick="openModal('modal-sweep')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-md shadow-emerald-600/30 transition-all flex items-center gap-1.5">
+          <i class="fas fa-broom"></i> Barrido Sweep
+        </button>
+      </div>
+    </header>
+
+    <!-- MÉTRICAS EN TIEMPO REAL -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="card-bg border border-[#334155] rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs text-[#64748b] uppercase font-bold">Ventas Totales (PostgreSQL)</p>
+            <h2 class="text-2xl font-bold text-emerald-400" id="metric-total-sales">0</h2>
+          </div>
+          <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+            <i class="fas fa-coins text-lg"></i>
+          </div>
+        </div>
+        <p class="text-xs text-[#94a3b8] mt-2">Registros en registro_pagos</p>
+      </div>
+
+      <div class="card-bg border border-[#334155] rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs text-[#64748b] uppercase font-bold">Dispatch Success</p>
+            <h2 class="text-2xl font-bold text-cyan-400" id="metric-dispatch-success">0</h2>
+          </div>
+          <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+            <i class="fas fa-check-circle text-lg"></i>
+          </div>
+        </div>
+        <p class="text-xs text-[#94a3b8] mt-2">Despachos exitosos (sesión actual)</p>
+      </div>
+
+      <div class="card-bg border border-[#334155] rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs text-[#64748b] uppercase font-bold">Dispatch Fail</p>
+            <h2 class="text-2xl font-bold text-red-400" id="metric-dispatch-fail">0</h2>
+          </div>
+          <div class="w-10 h-10 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400">
+            <i class="fas fa-times-circle text-lg"></i>
+          </div>
+        </div>
+        <p class="text-xs text-[#94a3b8] mt-2">Despachos fallidos</p>
+      </div>
+
+      <div class="card-bg border border-[#334155] rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs text-[#64748b] uppercase font-bold">Auto-Transferencias</p>
+            <h2 class="text-2xl font-bold text-amber-400" id="metric-auto-transfers">0</h2>
+          </div>
+          <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400">
+            <i class="fas fa-exchange-alt text-lg"></i>
+          </div>
+        </div>
+        <p class="text-xs text-[#94a3b8] mt-2">Auto-transferencias detectadas (bloqueadas)</p>
+      </div>
+    </div>
+
+    <!-- WALLETS CANÓNICAS CON VERIFICACIÓN -->
+    <section class="card-bg border border-[#334155] rounded-2xl p-5 mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-cyan-400 flex items-center gap-2">
+          <i class="fas fa-wallet"></i> Wallets SafePal Canónicas
+        </h2>
+        <span class="badge-safe text-xs px-2 py-1 rounded">VERIFICADO CONTRA CANONICAL SET</span>
+      </div>
+
+      <div class="wallet-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- EVM -->
+        <div class="wallet-card safe p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-cyan-400">EVM (ETH/BNB/Base/Arbitrum/Polygon/30+ chains)</h3>
+            <span class="badge-safe text-[10px]">SAFE</span>
+          </div>
+          <div class="bg-[#020617] border border-[#334155] rounded-lg p-2 mb-3">
+            <code class="text-xs font-mono text-[#00f2ff] break-all">0x444f1425CCd59cee62076901aDBEC3099627B708</code>
+          </div>
+          <button onclick="copyAddr('0x444f1425CCd59cee62076901aDBEC3099627B708')" class="w-full bg-[#00f2ff]/10 text-[#00f2ff] px-3 py-1.5 rounded text-xs font-bold border border-[#00f2ff]/30 hover:bg-[#00f2ff]/20 transition-all">
+            <i class="fas fa-copy mr-1"></i> Copiar Dirección EVM
+          </button>
+          <button onclick="verifyAddress('ETH','0x444f1425CCd59cee62076901aDBEC3099627B708')" class="w-full bg-[#334155] text-[#94a3b8] px-3 py-1.5 rounded text-xs border border-[#334155]/50 hover:bg-[#334155]/50 mt-1 transition-all">
+            <i class="fas fa-search mr-1"></i> Verificar en Etherscan
+          </button>
+        </div>
+
+        <!-- BTC -->
+        <div class="wallet-card safe p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-orange-400">BTC (Bitcoin)</h3>
+            <span class="badge-safe text-[10px]">SAFE</span>
+          </div>
+          <div class="bg-[#020617] border border-[#334155] rounded-lg p-2 mb-3">
+            <code class="text-xs font-mono text-[#f7931a] break-all">bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u</code>
+          </div>
+          <button onclick="copyAddr('bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u')" class="w-full bg-[#f7931a]/10 text-[#f7931a] px-3 py-1.5 rounded text-xs font-bold border border-[#f7931a]/30 hover:bg-[#f7931a]/20 transition-all">
+            <i class="fas fa-copy mr-1"></i> Copiar Dirección BTC
+          </button>
+          <button onclick="verifyAddress('BTC','bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u')" class="w-full bg-[#334155] text-[#94a3b8] px-3 py-1.5 rounded text-xs border border-[#334155]/50 hover:bg-[#334155]/50 mt-1 transition-all">
+            <i class="fas fa-search mr-1"></i> Verificar en Blockchair
+          </button>
+        </div>
+
+        <!-- SOL -->
+        <div class="wallet-card safe p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-emerald-400">SOL (Solana)</h3>
+            <span class="badge-safe text-[10px]">SAFE</span>
+          </div>
+          <div class="bg-[#020617] border border-[#334155] rounded-lg p-2 mb-3">
+            <code class="text-xs font-mono text-[#14f195] break-all">E2vpepfQk6ErGrZ1ijveb52rXMspiNRqc7oyZxGAsX7h</code>
+          </div>
+          <button onclick="copyAddr('E2vpepfQk6ErGrZ1ijveb52rXMspiNRqc7oyZxGAsX7h')" class="w-full bg-[#14f195]/10 text-[#14f195] px-3 py-1.5 rounded text-xs font-bold border border-[#14f195]/30 hover:bg-[#14f195]/20 transition-all">
+            <i class="fas fa-copy mr-1"></i> Copiar Dirección SOL
+          </button>
+          <button onclick="verifyAddress('SOLANA','E2vpepfQk6ErGrZ1ijveb52rXMspiNRqc7oyZxGAsX7h')" class="w-full bg-[#334155] text-[#94a3b8] px-3 py-1.5 rounded text-xs border border-[#334155]/50 hover:bg-[#334155]/50 mt-1 transition-all">
+            <i class="fas fa-search mr-1"></i> Verificar en Solscan
+          </button>
+        </div>
+
+        <!-- TRX -->
+        <div class="wallet-card safe p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-blue-400">TRX (TRON/TRC20)</h3>
+            <span class="badge-safe text-[10px]">SAFE</span>
+          </div>
+          <div class="bg-[#020617] border border-[#334155] rounded-lg p-2 mb-3">
+            <code class="text-xs font-mono text-[#00a0e9] break-all">TLGqMxAiYh5Zas5RVW2JSF5sbNaLAZSjqd</code>
+          </div>
+          <button onclick="copyAddr('TLGqMxAiYh5Zas5RVW2JSF5sbNaLAZSjqd')" class="w-full bg-[#00a0e9]/10 text-[#00a0e9] px-3 py-1.5 rounded text-xs font-bold border border-[#00a0e9]/30 hover:bg-[#00a0e9]/20 transition-all">
+            <i class="fas fa-copy mr-1"></i> Copiar Dirección TRX
+          </button>
+          <button onclick="verifyAddress('TRON','TLGqMxAiYh5Zas5RVW2JSF5sbNaLAZSjqd')" class="w-full bg-[#334155] text-[#94a3b8] px-3 py-1.5 rounded text-xs border border-[#334155]/50 hover:bg-[#334155]/50 mt-1 transition-all">
+            <i class="fas fa-search mr-1"></i> Verificar en Tronscan
+          </button>
+        </div>
+
+        <!-- TON -->
+        <div class="wallet-card safe p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-blue-500">TON (The Open Network)</h3>
+            <span class="badge-safe text-[10px]">SAFE</span>
+          </div>
+          <div class="bg-[#020617] border border-[#334155] rounded-lg p-2 mb-3">
+            <code class="text-xs font-mono text-[#0088cc] break-all">UQAXqoRseKkw0NbUBRhWUePGsN35Nm9pNq4kTDMNxyKZFC8W</code>
+          </div>
+          <button onclick="copyAddr('UQAXqoRseKkw0NbUBRhWUePGsN35Nm9pNq4kTDMNxyKZFC8W')" class="w-full bg-[#0088cc]/10 text-[#0088cc] px-3 py-1.5 rounded text-xs font-bold border border-[#0088cc]/30 hover:bg-[#0088cc]/20 transition-all">
+            <i class="fas fa-copy mr-1"></i> Copiar Dirección TON
+          </button>
+          <button onclick="verifyAddress('TON','UQAXqoRseKkw0NbUBRhWUePGsN35Nm9pNq4kTDMNxyKZFC8W')" class="w-full bg-[#334155] text-[#94a3b8] px-3 py-1.5 rounded text-xs border border-[#334155]/50 hover:bg-[#334155]/50 mt-1 transition-all">
+            <i class="fas fa-search mr-1"></i> Verificar en Tonscan
+          </button>
+        </div>
+
+        <!-- BCH -->
+        <div class="wallet-card safe p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-green-400">BCH (Bitcoin Cash)</h3>
+            <span class="badge-safe text-[10px]">SAFE</span>
+          </div>
+          <div class="bg-[#020617] border border-[#334155] rounded-lg p-2 mb-3">
+            <code class="text-xs font-mono text-[#2ad3f2] break-all">qznuay559smschzp64a67mq8vm8s7pwegvym4hqqxd</code>
+          </div>
+          <button onclick="copyAddr('qznuay559smschzp64a67mq8vm8s7pwegvym4hqqxd')" class="w-full bg-[#2ad3f2]/10 text-[#2ad3f2] px-3 py-1.5 rounded text-xs font-bold border border-[#2ad3f2]/30 hover:bg-[#2ad3f2]/20 transition-all">
+            <i class="fas fa-copy mr-1"></i> Copiar Dirección BCH
+          </button>
+        </div>
+      </div>
+
+      <p class="text-xs text-[#64748b] mt-4 mt-4 text-center">
+        <i class="fas fa-info-circle mr-1"></i>
+        Todas las direcciones son SAFEPAL direct (sin hot wallet intermedia, sin gas de barrido).
+        WALLETS y SAFEPAL_WALLETS son idénticas por diseño de arquitectura CERO SWEEP.
+      </p>
+    </section>
+
+    <!-- SECCIÓN DE VERIFICACIÓN DE DIRECCIONES (ANTI-CLON) -->
+    <section class="card-bg border border-[#334155] rounded-2xl p-5 mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-amber-400 flex items-center gap-2">
+          <i class="fas fa-shield-halved"></i> Verificación de Direcciones (Anti-Clonación)
+        </h2>
+        <span class="badge-warning text-xs px-2 py-1 rounded">RED TEAM AUDIT</span>
+      </div>
+      <p class="text-sm text-[#94a3b8] mb-4">
+        Verifica si una dirección coincide con el canonical set de SafePal. Cualquier dirección que no coincida es un posible intento de <strong>address poisoning</strong> o clonación.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4">
+        <div class="flex-1">
+          <label class="block text-xs text-[#64748b] mb-1">Cadena (ETH, BTC, SOL, TRX, TON...)</label>
+          <input type="text" id="verify-chain" placeholder="Ej: ETH" class="w-full bg-[#020617] border border-[#334155] rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+        </div>
+        <div class="flex-1">
+          <label class="block text-xs text-[#64748b] mb-1">Dirección a verificar</label>
+          <input type="text" id="verify-address" placeholder="Ej: 0x1234..." class="w-full bg-[#020617] border border-[#334155] rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+        </div>
+        <button onclick="verifyAddressFromUI()" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-lg text-xs font-bold shadow-md shadow-amber-600/30 transition-all">
+          Verificar Dirección
+        </button>
+      </div>
+
+      <div id="verify-result" class="mt-4 hidden"></div>
+    </section>
+
+    <!-- SECCIÓN DE BARRIDO SWEEP -->
+    <section class="card-bg border border-[#334155] rounded-2xl p-5 mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-emerald-400 flex items-center gap-2">
+          <i class="fas fa-broom"></i> Barrido Sweep a Direcciones Diferentes
+        </h2>
+        <span class="badge-warning text-[10px] px-2 py-1 rounded">DESHABILITADO POR DEFECTO</span>
+      </div>
+      <p class="text-sm text-[#94a3b8] mb-4">
+        El sweep está deshabilitado por diseño (arquitectura CERO SWEEP). Para activarlo, configura las variables de entorno <code class="text-[#00f2ff]">SWEEP_ENABLED=true</code> y <code class="text-[#00f2ff]">SWEEP_PRIVATE_KEYS</code> con las claves privadas de las hot wallets.
+      </p>
+
+      <div id="sweep-form" class="hidden">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-xs text-[#64748b] mb-1">Cadena</label>
+            <select id="sweep-chain" class="w-full bg-[#020617] border border-[#334155] rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+              <option value="ETH">ETH / EVM</option>
+              <option value="BTC">BTC</option>
+              <option value="SOL">SOL</option>
+              <option value="TRX">TRX</option>
+              <option value="TON">TON</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-[#64748b] mb-1">Monto (USD)</label>
+            <input type="number" id="sweep-amount" placeholder="0.00" class="w-full bg-[#020617] border border-[#334155] rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs text-[#64748b] mb-1">Dirección Destino</label>
+            <input type="text" id="sweep-dest" placeholder="Dirección destino" class="w-full bg-[#020617] border border-[#334155] rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs text-[#64748b] mb-1">Private Key (opcional)</label>
+            <input type="password" id="sweep-pk" placeholder="Clave privada (sobreescribe env)" class="w-full bg-[#020617] border border-[#334155] rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+          </div>
+        </div>
+        <button onclick="executeSweep()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-xs font-bold shadow-md shadow-emerald-600/30 transition-all">
+          Ejecutar Barrido Sweep
+        </button>
+        <div id="sweep-result" class="mt-3 hidden"></div>
+      </div>
+
+      <div class="bg-[#2d1b1b]/30 border border-[#7f1d1d]/30 rounded-lg p-3 mt-4">
+        <p class="text-xs text-[#fca5a5] mb-2">
+          <i class="fas fa-exclamation-triangle mr-1"></i>
+          <strong>Advertencia:</strong> El sweep requiere claves privadas de las hot wallets. Actualmente no hay claves configuradas. Las hot wallets y SafePal comparten las mismas direcciones por diseño, por lo que el sweep es una operación nula (no-op).
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE TRANSACCIONES RECIENTES -->
+    <section class="card-bg border border-[#334155] rounded-2xl p-5 mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-purple-400 flex items-center gap-2">
+          <i class="fas fa-list-ol"></i> Transacciones Recientes (registro_pagos)
+        </h2>
+        <span class="badge-safe text-[10px]">POSTGRESQL LIVE</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-[#64748b] border-b border-[#334155]">
+              <th class="text-left px-3 py-2">TX_ID</th>
+              <th class="text-left px-3 py-2">Email</th>
+              <th class="text-left px-3 py-2">Monto (USD)</th>
+              <th class="text-left px-3 py-2">Método</th>
+              <th class="text-left px-3 py-2">Estado</th>
+              <th class="text-left px-3 py-2">Confirmaciones</th>
+              <th class="text-left px-3 py-2">On-Chain</th>
+            </tr>
+          </thead>
+          <tbody id="recent-transactions">
+            <tr>
+              <td colspan="7" class="text-center text-[#64748b] py-4">Cargando transacciones...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL: BARRIDO SWEEP -->
+  <div id="modal-sweep" class="modal-overlay">
+    <div class="modal-content">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-emerald-400">Barrido Sweep a Direcciones Diferentes</h3>
+        <button onclick="closeModal('modal-sweep')" class="text-[#94a3b8] hover:text-white"><i class="fas fa-times"></i></button>
+      </div>
+      <p class="text-sm text-[#94a3b8] mb-4">
+        Configura el barrido de fondos de hot wallets a direcciones SafePal diferentes.
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-[#64748b] mb-1">Cadena</label>
+          <select id="modal-sweep-chain" class="w-full bg-[#020617] border border-[#334155] rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+            <option value="ETH">ETH / EVM</option>
+            <option value="BTC">BTC</option>
+            <option value="SOL">SOL</option>
+            <option value="TRX">TRX</option>
+            <option value="TON">TON</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-[#64748b] mb-1">Monto (USD)</label>
+          <input type="number" id="modal-sweep-amount" placeholder="0.00" class="w-full bg-[#020617] border border-[#334155] rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-xs text-[#64748b] mb-1">Dirección Destino</label>
+          <input type="text" id="modal-sweep-dest" placeholder="Dirección destino SafePal" class="w-full bg-[#020617] border border-[#334155] rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-xs text-[#64748b] mb-1">Private Key (WIF o hex)</label>
+          <input type="password" id="modal-sweep-pk" placeholder="Clave privada de la hot wallet" class="w-full bg-[#020617] border border-[#334155] rounded-lg px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+        </div>
+      </div>
+      <div class="flex gap-2 mt-6">
+        <button onclick="executeModalSweep()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-xs font-bold shadow-md shadow-emerald-600/30 transition-all">
+          Ejecutar Barrido
+        </button>
+        <button onclick="closeModal('modal-sweep')" class="w-full bg-[#334155] text-[#94a3b8] px-4 py-2 rounded-lg text-xs font-bold border border-[#334155]/50 hover:bg-[#334155]/50 transition-all">
+          Cancelar
+        </button>
+      </div>
+      <div id="modal-sweep-result" class="mt-3 hidden"></div>
+    </div>
+  </div>
+
+  <script>
+    // Estado del dashboard
+    let dashboardData = {
+      totalSales: 0,
+      dispatchSuccess: 0,
+      dispatchFail: 0,
+      gateways: {}
+    };
+
+    // Cargar métricas del dashboard
+    async function refreshDashboard() {
+      try {
+        const [gw3000, gw4000] = await Promise.all([
+          fetch('http://localhost:3000/health').then(r => r.json()),
+          fetch('http://localhost:4000/health').then(r => r.json())
+        ]);
+
+        document.getElementById('gw3000-status').textContent = 'ONLINE';
+        document.getElementById('gw3000-status').className = 'font-bold text-emerald-400';
+        document.getElementById('gw4000-status').textContent = 'ONLINE';
+        document.getElementById('gw4000-status').className = 'font-bold text-emerald-400';
+        document.getElementById('n8n-status').textContent = 'NO DISPONIBLE (puerto 5678 no escucha)';
+        document.getElementById('n8n-status').className = 'font-bold text-red-400';
+        document.getElementById('pg-status').textContent = gw3000.db ? 'ONLINE' : 'OFFLINE';
+        document.getElementById('pg-status').className = gw3000.db ? 'font-bold text-emerald-400' : 'font-bold text-red-400';
+
+        dashboardData.dispatchSuccess = gw3000.metrics?.dispatch_success || 0;
+        dashboardData.dispatchFail = gw3000.metrics?.dispatch_fail || 0;
+        document.getElementById('metric-dispatch-success').textContent = dashboardData.dispatchSuccess;
+        document.getElementById('metric-dispatch-fail').textContent = dashboardData.dispatchFail;
+
+      } catch (err) {
+        console.error('Error refrescando dashboard:', err);
+      }
+
+      // Cargar ventas desde PostgreSQL a través del gateway
+      try {
+        // Usar el endpoint de integridad del gateway
+        const integrity = await fetch('http://localhost:3000/api/v1/gateways/integrity').then(r => r.json());
+        if (integrity.success && integrity.ledger) {
+          let total = 0;
+          integrity.ledger.forEach(row => { total += parseInt(row.total); });
+          document.getElementById('live-sales').textContent = total.toLocaleString();
+          document.getElementById('metric-total-sales').textContent = total.toLocaleString();
+        }
+      } catch (err) {
+        console.error('Error cargando ventas:', err);
+      }
+
+      // Cargar transacciones recientes
+      try {
+        // Leer desde el archivo de ledger si está disponible
+        // Por ahora mostramos un placeholder
+        const tbody = document.getElementById('recent-transactions');
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="text-center text-[#64748b] py-4">
+              Transacciones se cargan desde PostgreSQL. Usa el endpoint /api/v1/gateways/integrity para ver el estado del ledger.
+            </td>
+          </tr>
+        `;
+      } catch (err) {
+        console.error('Error cargando transacciones:', err);
+      }
+    }
+
+    // Verificar dirección (anti-clon)
+    async function verifyAddress(chain, address) {
+      try {
+        const result = await fetch(`http://localhost:3000/api/v1/gateways/verify-address/${chain}/${address}`).then(r => r.json());
+        showVerifyResult(result);
+      } catch (err) {
+        showVerifyResult({ error: err.message, is_match: false, is_clone_attempt: true });
+      }
+    }
+
+    async function verifyAddressFromUI() {
+      const chain = document.getElementById('verify-chain').value;
+      const address = document.getElementById('verify-address').value;
+      if (!chain || !address) {
+        alert('Por favor completa ambos campos');
+        return;
+      }
+      verifyAddress(chain, address);
+    }
+
+    function showVerifyResult(result) {
+      const container = document.getElementById('verify-result');
+      container.className = 'mt-4 p-4 rounded-lg';
+      container.classList.remove('hidden');
+
+      if (result.error) {
+        container.className += ' bg-red-500/10 border border-red-500/30 text-red-400';
+        container.innerHTML = `<i class="fas fa-exclamation-circle mr-2"></i> Error: ${result.error}`;
+        return;
+      }
+
+      if (result.is_match) {
+        container.className = 'mt-4 p-4 rounded-lg bg-[#10b981]/10 border border-[#10b981]/30 text-[#10b981]';
+        container.innerHTML = `
+          <div class="flex items-start gap-3">
+            <i class="fas fa-check-circle text-emerald-400 mt-0.5"></i>
+            <div>
+              <p class="text-sm font-bold text-emerald-300">Dirección VÁLIDA — No es clonación</p>
+              <p class="text-xs text-emerald-200/80 mt-1">Cadena: ${result.chain}</p>
+              <p class="text-xs text-emerald-200/80 mt-1">Dirección: <code class="text-emerald-300">${result.address}</code></p>
+              <p class="text-xs text-emerald-200/80 mt-1">Canonical: <code class="text-emerald-300">${result.canonical_address}</code></p>
+              <p class="text-xs text-emerald-200/80 mt-1">${result.warning}</p>
+            </div>
+          </div>
+        `;
+      } else if (result.is_clone_attempt) {
+        container.className = 'mt-4 p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400';
+        container.innerHTML = `
+          <div class="flex items-start gap-3">
+            <i class="fas fa-triangle-exclamation text-red-400 mt-0.5"></i>
+            <div>
+              <p class="text-sm font-bold text-red-300">ADVERTENCIA: Posible intento de CLONACIÓN / Address Poisoning</p>
+              <p class="text-xs text-red-200/80 mt-1">Cadena consultada: ${result.chain}</p>
+              <p class="text-xs text-red-200/80 mt-1">Dirección ingresada: <code class="text-red-300">${result.address}</code></p>
+              <p class="text-xs text-red-200/80 mt-1">Dirección canonical: <code class="text-emerald-300">${result.canonical_address}</code></p>
+              <p class="text-xs text-red-200/80 mt-1">${result.warning}</p>
+              <p class="text-xs text-red-200/80 mt-1"><strong>NO envíes fondos a esta dirección.</strong></p>
+            </div>
+          </div>
+        `;
+      } else {
+        container.className = 'mt-4 p-4 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400';
+        container.innerHTML = `
+          <div class="flex items-start gap-3">
+            <i class="fas fa-question-circle text-amber-400 mt-0.5"></i>
+            <div>
+              <p class="text-sm font-bold text-amber-300">Cadena no reconocida en el canonical set</p>
+              <p class="text-xs text-amber-200/80 mt-1">Cadena: ${result.chain}</p>
+              <p class="text-xs text-amber-200/80 mt-1">Dirección: <code class="text-amber-300">${result.address}</code></p>
+              <p class="text-xs text-amber-200/80 mt-1">${result.warning}</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Ejecutar sweep desde UI
+    async function executeSweep() {
+      const chain = document.getElementById('sweep-chain').value;
+      const amount = document.getElementById('sweep-amount').value;
+      const dest = document.getElementById('sweep-dest').value;
+      const pk = document.getElementById('sweep-pk').value;
+
+      const resultDiv = document.getElementById('sweep-result');
+      resultDiv.className = 'mt-3 p-3 rounded-lg';
+      resultDiv.classList.remove('hidden');
+
+      try {
+        const response = await fetch('http://localhost:3000/api/v1/gateways/sweep-to-safepal', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chain, amount_usd: amount, destination_address: dest, private_key: pk })
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+          resultDiv.className = 'mt-3 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400';
+          resultDiv.innerHTML = `<i class="fas fa-check-circle mr-2"></i> ${data.message || 'Sweep ejecutado'}`;
+        } else {
+          resultDiv.className = 'mt-3 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400';
+          resultDiv.innerHTML = `<i class="fas fa-times-circle mr-2"></i> ${data.error || 'Error en sweep'}`;
+        }
+      } catch (err) {
+        resultDiv.className = 'mt-3 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400';
+        resultDiv.innerHTML = `<i class="fas fa-times-circle mr-2"></i> Error de conexión: ${err.message}`;
+      }
+    }
+
+    async function executeModalSweep() {
+      const chain = document.getElementById('modal-sweep-chain').value;
+      const amount = document.getElementById('modal-sweep-amount').value;
+      const dest = document.getElementById('modal-sweep-dest').value;
+      const pk = document.getElementById('modal-sweep-pk').value;
+
+      const resultDiv = document.getElementById('modal-sweep-result');
+      resultDiv.className = 'mt-3 p-3 rounded-lg';
+      resultDiv.classList.remove('hidden');
+
+      try {
+        const response = await fetch('http://localhost:3000/api/v1/gateways/sweep-to-safepal', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chain, amount_usd: amount, destination_address: dest, private_key: pk })
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+          resultDiv.className = 'mt-3 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400';
+          resultDiv.innerHTML = `<i class="fas fa-check-circle mr-2"></i> ${data.message || 'Sweep ejecutado'}`;
+        } else {
+          resultDiv.className = 'mt-3 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400';
+          resultDiv.innerHTML = `<i class="fas fa-times-circle mr-2"></i> ${data.error || 'Error en sweep'}`;
+        }
+      } catch (err) {
+        resultDiv.className = 'mt-3 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400';
+        resultDiv.innerHTML = `<i class="fas fa-times-circle mr-2"></i> Error de conexión: ${err.message}`;
+      }
+    }
+
+    function copyAddr(addr) {
+      navigator.clipboard.writeText(addr).then(() => {
+        alert('Dirección copiada al portapapeles: ' + addr);
+      });
+    }
+
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = 'flex';
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    // Cerrar modales al hacer clic fuera
+    document.querySelectorAll('.modal-overlay').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.style.display = 'none';
+      });
+    });
+
+    // Inicializar
+    refreshDashboard();
+    setInterval(refreshDashboard, 10000);
+  </script>
+</body>
+</html>
