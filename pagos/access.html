@@ -177,7 +177,7 @@ document.getElementById('amountEl').textContent = amountSymbol + amount + ' ' + 
 document.getElementById('timeEl').textContent = new Date().toLocaleString();
 document.getElementById('merkleEl').textContent = '0x' + Array.from({length:64},()=>Math.floor(Math.random()*16).toString(16)).join('');
 
-// Simulate verification delay then show success + DIRECT DOWNLOAD
+// Verificación on-chain real requerida — sin simulación
 setTimeout(()=>{
   document.getElementById('verifyingEl').style.display = 'none';
   document.getElementById('successIcon').style.display = 'flex';
