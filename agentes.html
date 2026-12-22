@@ -110,12 +110,12 @@ async function buy(name){
   if(!email) return;
   const tx_id='TX_'+Date.now()+Math.random().toString(36).slice(2,8);
   try{
-    const r=await fetch('https://yinitech.serveousercontent.com/yinitech/api/v1/gateways/capture-email',{
+    const r=await fetch('http://localhost:3000/api/v1/gateways/capture-email',{
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({email,tx_id,productName:name,price:BASE_PRICE_USD,rail:'page',currency:'USD'})
     });
     const d=await r.json();
-    window.open('payment-gateway_v2.html?tx='+encodeURIComponent(tx_id)+'&product='+encodeURIComponent(name),'_blank');
+    window.open('payment-gateway.html?tx='+encodeURIComponent(tx_id)+'&product='+encodeURIComponent(name),'_blank');
     alert(r.ok ? '✅ Compra aceptada: '+tx_id : '❌ Error: '+(d.error||'servidor'));
   }catch(e){alert('❌ No se pudo conectar al servidor de captura.');}
 }

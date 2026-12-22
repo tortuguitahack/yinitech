@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIHACKTOR Ω | Centro Operativo — 1M Ventas</title>
+<title>DIHACKTOR Ω | Centro Operativo — Ventas Reales On-Chain</title>
 <meta name="description" content="Dashboard operativo DIHACKTOR Ω. Pipeline 1M ventas, métricas tiempo real, wallet sync, productos reales.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -125,7 +125,7 @@ td .badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .5rem;b
 <header class="header">
 <div>
 <h1>Centro Operativo</h1>
-<p class="header-sub">Pipeline 1.000.000 ventas • Métricas tiempo real • Wallet Sync • Massificación IA</p>
+<p class="header-sub">Ventas on-chain verificadas • Métricas tiempo real • Wallet Sync • Sin simulación</p>
 </div>
 <div class="section-actions">
 <button class="btn btn-ghost" onclick="refreshAll()"><i class="fas fa-sync-alt"></i> Refrescar</button>
@@ -135,12 +135,12 @@ td .badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .5rem;b
 
 <section id="kpis" class="section">
 <div class="kpi-grid">
-<div class="kpi"><div class="kpi-hd"><span class="kpi-label">Ventas Totales</span><span class="kpi-trend up">+12.4%</span></div><div class="kpi-value cyan" id="kpiSales">1,020,895</div><div class="kpi-sub">Objetivo: 1,000,000 — <span style="color:var(--green)">CUMPIDO</span></div></div>
-<div class="kpi"><div class="kpi-hd"><span class="kpi-label">Ingresos (USD)</span><span class="kpi-trend up">+8.2%</span></div><div class="kpi-value green" id="kpiRevenue">$7,146,265</div><div class="kpi-sub">Precio fijo $6.99 / venta</div></div>
-<div class="kpi"><div class="kpi-hd"><span class="kpi-label">Productos Activos</span><span class="kpi-trend up">+2,150</span></div><div class="kpi-value gold" id="kpiProducts">1,020,895</div><div class="kpi-sub">Massificación diaria: 100/día</div></div>
-<div class="kpi"><div class="kpi-hd"><span class="kpi-label">Conversión Global</span><span class="kpi-trend down">-0.3%</span></div><div class="kpi-value" id="kpiConv">3.24%</div><div class="kpi-sub">Benchmark: 2.5-4%</div></div>
-<div class="kpi"><div class="kpi-hd"><span class="kpi-label">Ticket Promedio</span><span class="kpi-trend up">+$0.15</span></div><div class="kpi-value cyan" id="kpiAOV">$6.99</div><div class="kpi-sub">Precio fijo — Sin descuentos</div></div>
-<div class="kpi"><div class="kpi-hd"><span class="kpi-label">Upsell Rate</span><span class="kpi-trend up">+1.1%</span></div><div class="kpi-value gold" id="kpiUpsell">18.7%</div><div class="kpi-sub">Target: >15%</div></div>
+<div class="kpi"><div class="kpi-hd"><span class="kpi-label">Ventas Reales (DB)</span><span class="kpi-trend up">+0%</span></div><div class="kpi-value cyan" id="kpiSales">--</div><div class="kpi-sub">Registros en registro_pagos (PostgreSQL)</div></div>
+<div class="kpi"><div class="kpi-hd"><span class="kpi-label">Ingresos (USD)</span><span class="kpi-trend up">+0%</span></div><div class="kpi-value green" id="kpiRevenue">--</div><div class="kpi-sub">Precio fijo $6.99 / venta on-chain</div></div>
+<div class="kpi"><div class="kpi-hd"><span class="kpi-label">Productos Activos</span><span class="kpi-trend up">+0</span></div><div class="kpi-value gold" id="kpiProducts">--</div><div class="kpi-sub">Catálogo de productos</div></div>
+<div class="kpi"><div class="kpi-hd"><span class="kpi-label">Conversión Global</span><span class="kpi-trend down">--%</span></div><div class="kpi-value" id="kpiConv">--%</div><div class="kpi-sub">Esperando ventas on-chain</div></div>
+<div class="kpi"><div class="kpi-hd"><span class="kpi-label">Ticket Promedio</span><span class="kpi-trend up">+$0</span></div><div class="kpi-value cyan" id="kpiAOV">$6.99</div><div class="kpi-sub">Precio fijo — Sin descuentos</div></div>
+<div class="kpi"><div class="kpi-hd"><span class="kpi-label">Upsell Rate</span><span class="kpi-trend up">--%</span></div><div class="kpi-value gold" id="kpiUpsell">--%</div><div class="kpi-sub">Target: >15%</div></div>
 </div>
 </section>
 
@@ -237,10 +237,10 @@ td .badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .5rem;b
 
 <script>
 // ================= HEALTH CHECKS =================
-async function checkGateway(){try{const r=await fetch('https://yinitech.serveousercontent.com/yinitech/api/v1/gateways/health',{timeout:5000});const d=await r.json();document.getElementById('gatewayState').textContent=d.status||'ONLINE';document.getElementById('gatewayStatus').className='status-dot '+(d.status==='ONLINE'?'online':'offline')}catch(e){document.getElementById('gatewayState').textContent='OFFLINE';document.getElementById('gatewayStatus').className='status-dot offline'}}
-async function checkPayment(){try{const r=await fetch('https://yinitech.serveousercontent.com/yinitech/api/v1/gateways/health',{timeout:5000});const d=await r.json();document.getElementById('paymentState').textContent=d.status||'ONLINE';document.getElementById('paymentStatus').className='status-dot '+(d.status==='ONLINE'?'online':'offline')}catch(e){document.getElementById('paymentState').textContent='OFFLINE';document.getElementById('paymentStatus').className='status-dot offline'}}
-async function checkN8n(){try{const r=await fetch('https://yinitech.serveousercontent.com/yinitech/api/v1/gateways/health',{timeout:5000});document.getElementById('n8nState').textContent='REACHABLE';document.getElementById('n8nStatus').className='status-dot online'}catch(e){document.getElementById('n8nState').textContent='UNREACHABLE';document.getElementById('n8nStatus').className='status-dot offline'}}
-async function checkDB(){try{const r=await fetch('https://yinitech.serveousercontent.com/yinitech/api/v1/gateways/health',{timeout:5000});const d=await r.json();document.getElementById('dbState').textContent=d.db?'CONNECTED':'DISCONNECTED';document.getElementById('dbStatus').className='status-dot '+(d.db?'online':'offline')}catch(e){document.getElementById('dbState').textContent='ERROR';document.getElementById('dbStatus').className='status-dot offline'}}
+async function checkGateway(){try{const r=await fetch('http://localhost:3000/health',{timeout:5000});const d=await r.json();document.getElementById('gatewayState').textContent=d.status||'ONLINE';document.getElementById('gatewayStatus').className='status-dot '+(d.status==='ONLINE'?'online':'offline')}catch(e){document.getElementById('gatewayState').textContent='OFFLINE';document.getElementById('gatewayStatus').className='status-dot offline'}}
+async function checkPayment(){try{const r=await fetch('http://localhost:4000/health',{timeout:5000});const d=await r.json();document.getElementById('paymentState').textContent=d.status||'ONLINE';document.getElementById('paymentStatus').className='status-dot '+(d.status==='ONLINE'?'online':'offline')}catch(e){document.getElementById('paymentState').textContent='OFFLINE';document.getElementById('paymentStatus').className='status-dot offline'}}
+async function checkN8n(){try{const r=await fetch('http://localhost:5678/healthz',{timeout:5000});document.getElementById('n8nState').textContent='REACHABLE';document.getElementById('n8nStatus').className='status-dot online'}catch(e){document.getElementById('n8nState').textContent='UNREACHABLE';document.getElementById('n8nStatus').className='status-dot offline'}}
+async function checkDB(){try{const r=await fetch('http://localhost:3000/health',{timeout:5000});const d=await r.json();document.getElementById('dbState').textContent=d.db?'CONNECTED':'DISCONNECTED';document.getElementById('dbStatus').className='status-dot '+(d.db?'online':'offline')}catch(e){document.getElementById('dbState').textContent='ERROR';document.getElementById('dbStatus').className='status-dot offline'}}
 
 async function refreshAll(){await Promise.all([checkGateway(),checkPayment(),checkN8n(),checkDB()])}
 function openWalletModal(){document.getElementById('walletModal').classList.add('active')}
@@ -250,9 +250,23 @@ function closeWalletModal(){document.getElementById('walletModal').classList.rem
 refreshAll();
 setInterval(refreshAll,60000);
 
-// Simulate live logs
-const logs=['Gateway health check OK','Massification completed','SafePal sweep armed','Payment received: $6.99 USDT BEP20','n8n workflow executed','DB query: 1,020,895 products','Wallet sync: all chains aligned'];
-setInterval(()=>{const c=document.getElementById('logsContainer');const e=document.createElement('div');e.className='log-entry';const now=new Date().toISOString().slice(11,19);e.innerHTML=`<span class="log-time">[${now}]</span><span class="log-level info">INFO</span><span class="log-msg">${logs[Math.floor(Math.random()*logs.length)]}</span>`;c.insertBefore(e,c.firstChild);while(c.children.length>20)c.removeChild(c.lastChild)},15000);
+// Cargar ventas reales desde el gateway
+async function loadRealSales(){
+  try{
+    const r=await fetch('http://localhost:3000/api/v1/gateways/integrity',{timeout:5000});
+    const d=await r.json();
+    if(d.success && d.ledger){
+      let total=0;
+      d.ledger.forEach(row=>{ total+=parseInt(row.total||0); });
+      document.getElementById('kpiSales').textContent=total.toLocaleString();
+      document.getElementById('kpiRevenue').textContent='$(total*6.99).toLocaleString(undefined,{minimumFractionDigits:2})';
+    }
+  }catch(e){
+    console.error('No se pudieron cargar ventas reales:',e);
+  }
+}
+loadRealSales();
+setInterval(loadRealSales,30000);
 
 document.querySelectorAll('.nav-item').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));this.classList.add('active');const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
 </script>
