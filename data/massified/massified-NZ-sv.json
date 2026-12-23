@@ -12,7 +12,7 @@
     "native": "Svenska"
   },
   "total_variants": 18,
-  "generated_at": "2026-12-23T04:22:56.634565+00:00",
+  "generated_at": "2026-12-23T10:03:36.947077+00:00",
   "items": [
     {
       "id": "prod_00001",
@@ -40,7 +40,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00001-NZ-sv",
-      "massified_at": "2026-12-23T04:22:55.756614+00:00",
+      "massified_at": "2026-12-23T10:03:35.352217+00:00",
       "title_localized": "Masterclass de Cierre de Ventas",
       "description_localized": "Masterclass de Cierre de Ventas",
       "ai_generated_by": "fallback-estatico"
@@ -71,7 +71,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00002-NZ-sv",
-      "massified_at": "2026-12-23T04:22:55.848385+00:00",
+      "massified_at": "2026-12-23T10:03:35.428519+00:00",
       "title_localized": "Estrategias High Ticket",
       "description_localized": "Estrategias High Ticket",
       "ai_generated_by": "fallback-estatico"
@@ -102,7 +102,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00003-NZ-sv",
-      "massified_at": "2026-12-23T04:22:55.914764+00:00",
+      "massified_at": "2026-12-23T10:03:35.525975+00:00",
       "title_localized": "Psicología del Comprador",
       "description_localized": "Psicología del Comprador",
       "ai_generated_by": "fallback-estatico"
@@ -133,7 +133,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00004-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.025802+00:00",
+      "massified_at": "2026-12-23T10:03:35.617186+00:00",
       "title_localized": "Llamadas de Ventas Perfectas",
       "description_localized": "Llamadas de Ventas Perfectas",
       "ai_generated_by": "fallback-estatico"
@@ -164,7 +164,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00005-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.070045+00:00",
+      "massified_at": "2026-12-23T10:03:35.670254+00:00",
       "title_localized": "Scripts de Ventas Millonarios",
       "description_localized": "Scripts de Ventas Millonarios",
       "ai_generated_by": "fallback-estatico"
@@ -195,7 +195,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00006-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.133844+00:00",
+      "massified_at": "2026-12-23T10:03:35.795363+00:00",
       "title_localized": "Manejo de Objeciones",
       "description_localized": "Manejo de Objeciones",
       "ai_generated_by": "fallback-estatico"
@@ -226,7 +226,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00007-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.190260+00:00",
+      "massified_at": "2026-12-23T10:03:35.864033+00:00",
       "title_localized": "Prospección Avanzada",
       "description_localized": "Prospección Avanzada",
       "ai_generated_by": "fallback-estatico"
@@ -257,7 +257,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00008-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.235157+00:00",
+      "massified_at": "2026-12-23T10:03:36.004717+00:00",
       "title_localized": "Negociación de Alto Nivel",
       "description_localized": "Negociación de Alto Nivel",
       "ai_generated_by": "fallback-estatico"
@@ -288,7 +288,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00009-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.282472+00:00",
+      "massified_at": "2026-12-23T10:03:36.135255+00:00",
       "title_localized": "Embudo de Ventas Premium",
       "description_localized": "Embudo de Ventas Premium",
       "ai_generated_by": "fallback-estatico"
@@ -319,7 +319,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00010-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.335175+00:00",
+      "massified_at": "2026-12-23T10:03:36.186017+00:00",
       "title_localized": "Follow-up que Convierte",
       "description_localized": "Follow-up que Convierte",
       "ai_generated_by": "fallback-estatico"
@@ -350,7 +350,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00011-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.387926+00:00",
+      "massified_at": "2026-12-23T10:03:36.265323+00:00",
       "title_localized": "Masterclass de Cierre de Ventas Vol. 2",
       "description_localized": "Masterclass de Cierre de Ventas Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -381,7 +381,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00012-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.432017+00:00",
+      "massified_at": "2026-12-23T10:03:36.387061+00:00",
       "title_localized": "Estrategias High Ticket Vol. 2",
       "description_localized": "Estrategias High Ticket Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -412,7 +412,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00013-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.461199+00:00",
+      "massified_at": "2026-12-23T10:03:36.504300+00:00",
       "title_localized": "Psicología del Comprador Vol. 2",
       "description_localized": "Psicología del Comprador Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -443,7 +443,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00014-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.487032+00:00",
+      "massified_at": "2026-12-23T10:03:36.598996+00:00",
       "title_localized": "Llamadas de Ventas Perfectas Vol. 2",
       "description_localized": "Llamadas de Ventas Perfectas Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -474,7 +474,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00015-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.520504+00:00",
+      "massified_at": "2026-12-23T10:03:36.661719+00:00",
       "title_localized": "Scripts de Ventas Millonarios Vol. 2",
       "description_localized": "Scripts de Ventas Millonarios Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -505,7 +505,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00016-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.544654+00:00",
+      "massified_at": "2026-12-23T10:03:36.705011+00:00",
       "title_localized": "Manejo de Objeciones Vol. 2",
       "description_localized": "Manejo de Objeciones Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -536,7 +536,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00017-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.569577+00:00",
+      "massified_at": "2026-12-23T10:03:36.784328+00:00",
       "title_localized": "Prospección Avanzada Vol. 2",
       "description_localized": "Prospección Avanzada Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -567,7 +567,7 @@
       "currency_symbol": "NZ$",
       "price_local": 6.99,
       "massified_id": "prod_00018-NZ-sv",
-      "massified_at": "2026-12-23T04:22:56.601591+00:00",
+      "massified_at": "2026-12-23T10:03:36.868095+00:00",
       "title_localized": "Negociación de Alto Nivel Vol. 2",
       "description_localized": "Negociación de Alto Nivel Vol. 2",
       "ai_generated_by": "fallback-estatico"
