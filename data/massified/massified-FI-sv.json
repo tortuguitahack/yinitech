@@ -12,7 +12,7 @@
     "native": "Svenska"
   },
   "total_variants": 18,
-  "generated_at": "2026-12-21T23:20:32.508080+00:00",
+  "generated_at": "2026-12-23T04:12:06.605505+00:00",
   "items": [
     {
       "id": "prod_00001",
@@ -40,7 +40,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00001-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.160867+00:00",
+      "massified_at": "2026-12-23T04:12:05.264468+00:00",
       "title_localized": "Masterclass de Cierre de Ventas",
       "description_localized": "Masterclass de Cierre de Ventas",
       "ai_generated_by": "fallback-estatico"
@@ -71,7 +71,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00002-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.185577+00:00",
+      "massified_at": "2026-12-23T04:12:05.419492+00:00",
       "title_localized": "Estrategias High Ticket",
       "description_localized": "Estrategias High Ticket",
       "ai_generated_by": "fallback-estatico"
@@ -102,7 +102,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00003-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.208537+00:00",
+      "massified_at": "2026-12-23T04:12:05.534905+00:00",
       "title_localized": "Psicología del Comprador",
       "description_localized": "Psicología del Comprador",
       "ai_generated_by": "fallback-estatico"
@@ -133,7 +133,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00004-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.226965+00:00",
+      "massified_at": "2026-12-23T04:12:05.576919+00:00",
       "title_localized": "Llamadas de Ventas Perfectas",
       "description_localized": "Llamadas de Ventas Perfectas",
       "ai_generated_by": "fallback-estatico"
@@ -164,7 +164,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00005-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.245894+00:00",
+      "massified_at": "2026-12-23T04:12:05.647857+00:00",
       "title_localized": "Scripts de Ventas Millonarios",
       "description_localized": "Scripts de Ventas Millonarios",
       "ai_generated_by": "fallback-estatico"
@@ -195,7 +195,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00006-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.263688+00:00",
+      "massified_at": "2026-12-23T04:12:05.726640+00:00",
       "title_localized": "Manejo de Objeciones",
       "description_localized": "Manejo de Objeciones",
       "ai_generated_by": "fallback-estatico"
@@ -226,7 +226,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00007-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.285365+00:00",
+      "massified_at": "2026-12-23T04:12:05.799270+00:00",
       "title_localized": "Prospección Avanzada",
       "description_localized": "Prospección Avanzada",
       "ai_generated_by": "fallback-estatico"
@@ -257,7 +257,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00008-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.312439+00:00",
+      "massified_at": "2026-12-23T04:12:05.885592+00:00",
       "title_localized": "Negociación de Alto Nivel",
       "description_localized": "Negociación de Alto Nivel",
       "ai_generated_by": "fallback-estatico"
@@ -288,7 +288,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00009-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.327897+00:00",
+      "massified_at": "2026-12-23T04:12:05.972191+00:00",
       "title_localized": "Embudo de Ventas Premium",
       "description_localized": "Embudo de Ventas Premium",
       "ai_generated_by": "fallback-estatico"
@@ -319,7 +319,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00010-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.343610+00:00",
+      "massified_at": "2026-12-23T04:12:06.090206+00:00",
       "title_localized": "Follow-up que Convierte",
       "description_localized": "Follow-up que Convierte",
       "ai_generated_by": "fallback-estatico"
@@ -350,7 +350,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00011-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.362351+00:00",
+      "massified_at": "2026-12-23T04:12:06.132755+00:00",
       "title_localized": "Masterclass de Cierre de Ventas Vol. 2",
       "description_localized": "Masterclass de Cierre de Ventas Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -381,7 +381,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00012-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.377437+00:00",
+      "massified_at": "2026-12-23T04:12:06.204499+00:00",
       "title_localized": "Estrategias High Ticket Vol. 2",
       "description_localized": "Estrategias High Ticket Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -412,7 +412,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00013-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.395875+00:00",
+      "massified_at": "2026-12-23T04:12:06.270245+00:00",
       "title_localized": "Psicología del Comprador Vol. 2",
       "description_localized": "Psicología del Comprador Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -443,7 +443,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00014-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.413854+00:00",
+      "massified_at": "2026-12-23T04:12:06.338970+00:00",
       "title_localized": "Llamadas de Ventas Perfectas Vol. 2",
       "description_localized": "Llamadas de Ventas Perfectas Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -474,7 +474,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00015-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.437604+00:00",
+      "massified_at": "2026-12-23T04:12:06.397726+00:00",
       "title_localized": "Scripts de Ventas Millonarios Vol. 2",
       "description_localized": "Scripts de Ventas Millonarios Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -505,7 +505,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00016-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.453059+00:00",
+      "massified_at": "2026-12-23T04:12:06.455984+00:00",
       "title_localized": "Manejo de Objeciones Vol. 2",
       "description_localized": "Manejo de Objeciones Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -536,7 +536,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00017-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.464704+00:00",
+      "massified_at": "2026-12-23T04:12:06.505483+00:00",
       "title_localized": "Prospección Avanzada Vol. 2",
       "description_localized": "Prospección Avanzada Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -567,7 +567,7 @@
       "currency_symbol": "€",
       "price_local": 6.99,
       "massified_id": "prod_00018-FI-sv",
-      "massified_at": "2026-12-21T23:20:32.488459+00:00",
+      "massified_at": "2026-12-23T04:12:06.559980+00:00",
       "title_localized": "Negociación de Alto Nivel Vol. 2",
       "description_localized": "Negociación de Alto Nivel Vol. 2",
       "ai_generated_by": "fallback-estatico"
