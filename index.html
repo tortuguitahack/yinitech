@@ -3,75 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DIHACKTOR Ω | Productos IA — $6.99 USD — SafePal Directo</title>
-  <meta name="description" content="Productos digitales de IA a $6.99 USD. Pagos directos en criptomonedas a SafePal Cold Storage. Sin intermediarios. Sin gas de barrido. Verificación on-chain obligatoria.">
+  <title>DIHACKTOR Ω | Hermes Global Payments — 1000 Productos IA — $6.99 USD</title>
+  <meta name="description" content="Pasarela de pagos global: 200 países, 50+ métodos, todas las divisas. 1000 productos digitales IA a $6.99 USD. Pago directo a SafePal Cold Storage. Verificación on-chain obligatoria. Cero simulación.">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    :root {
-      --cyan: #00f2ff;
-      --purple: #bc13fe;
-      --gold: #f59e0b;
-      --bg: #020617;
-      --surface: rgba(15, 23, 42, 0.7);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: #f1f5f9;
-      overflow-x: hidden;
-    }
-    h1, h2, h3, .futuristic {
-      font-family: 'Orbitron', monospace;
-    }
-    .glass {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .neon-text {
-      text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
-    }
-    .neon-border {
-      box-shadow: 0 0 20px rgba(0, 242, 255, 0.15);
-    }
-    .pulse-cyan {
-      animation: pulse-cyan 2s infinite;
-    }
-    @keyframes pulse-cyan {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 242, 255, 0.4); }
-      70% { box-shadow: 0 0 0 12px rgba(0, 242, 255, 0); }
-    }
-    .scanline {
-      background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
-      background-size: 100% 4px;
-      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      pointer-events: none; z-index: 9999;
-    }
-    .wallet-addr {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      word-break: break-all;
-    }
-    .status-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #10b981; box-shadow: 0 0 8px #10b981;
-      animation: blink 2s infinite;
-    }
+    :root { --cyan:#00f2ff; --purple:#bc13fe; --gold:#f59e0b; --bg:#020617; --surface:rgba(15,23,42,0.7); }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:#f1f5f9; overflow-x:hidden; }
+    h1,h2,h3,.futuristic { font-family:'Orbitron',monospace; }
+    .glass { background:var(--surface); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.08); }
+    .neon-text { text-shadow:0 0 10px rgba(0,242,255,0.5); }
+    .scanline { background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,0)50%,rgba(0,0,0,0.2)50%,rgba(0,0,0,0.2)); background-size:100% 4px; position:fixed; top:0;left:0;right:0;bottom:0; pointer-events:none; z-index:9999; }
+    .status-dot { width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981; animation:blink 2s infinite; }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
-    .qr-placeholder {
-      background: #000; border: 1px solid #334155;
-    }
+    .card-img-wrap { overflow:hidden; position:relative; height:200px; }
+    .card-img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+    .card:hover .card-img { transform:scale(1.05); }
+    .card-level { position:absolute; top:10px; left:10px; padding:.3rem .75rem; border-radius:6px; font-size:.65rem; font-weight:700; text-transform:uppercase; }
+    .l-starter { background:rgba(16,185,129,.2); color:#10b981; }
+    .l-ready { background:rgba(0,242,255,.2); color:var(--cyan); }
+    .l-superpremium { background:rgba(245,158,11,.2); color:var(--gold); }
+    .card-price { position:absolute; top:10px; right:10px; background:linear-gradient(135deg,var(--cyan),var(--purple)); color:#000; padding:.35rem .85rem; border-radius:8px; font-weight:900; font-size:.85rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:1rem 2rem; border-radius:12px; font-weight:700; font-size:.95rem; text-decoration:none; transition:all .3s; border:none; cursor:pointer; }
+    .btn-primary { background:linear-gradient(135deg,var(--cyan),var(--purple)); color:#000; }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 8px 30px rgba(0,242,255,.35); }
+    .btn:disabled { opacity:0.5; cursor:not-allowed; }
+    .modal-overlay { display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.92); backdrop-filter:blur(12px); align-items:center; justify-content:center; padding:1rem; }
+    .modal-overlay.active { display:flex; }
+    .modal { background:var(--surface); border:2px solid var(--purple); border-radius:24px; padding:2rem; max-width:560px; width:100%; max-height:90vh; overflow-y:auto; position:relative; }
+    .modal-close { position:absolute; top:1rem; right:1rem; background:none; border:none; color:#94a3b8; font-size:1.5rem; cursor:pointer; }
+    .pay-method { border-radius:14px; padding:1.25rem; margin-bottom:1rem; text-align:left; border:1px solid rgba(255,255,255,0.08); }
+    .pay-crypto { background:rgba(0,242,255,.04); border-color:rgba(0,242,255,.2); }
+    .pay-local { background:rgba(245,158,11,.04); border-color:rgba(245,158,11,.2); }
+    .urgency-badge { display:inline-block; margin-left:.75rem; padding:.4rem 1rem; background:#ef4444; color:#fff; border-radius:100px; font-size:.7rem; font-weight:700; animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+    .wallet-addr { font-family:'JetBrains Mono',monospace; font-size:0.75rem; word-break:break-all; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; }
   </style>
 </head>
 <body class="antialiased min-h-screen selection:bg-cyan-500 selection:text-black">
-
-  <!-- Scanline effect -->
   <div class="scanline"></div>
 
-  <!-- Navigation -->
+  <!-- Nav -->
   <nav class="glass fixed w-full z-50 top-0 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
       <div class="flex items-center gap-3">
@@ -79,24 +54,24 @@
         <h1 class="text-xl font-black text-white tracking-tight">DIHACKTOR <span class="text-cyan-400">Ω</span></h1>
       </div>
       <div class="hidden md:flex gap-8 text-xs font-mono text-gray-400 uppercase tracking-widest">
-        <a href="#catalogo" class="hover:text-cyan-400 transition">Catalogo</a>
-        <a href="#pagos" class="hover:text-cyan-400 transition">Pagos</a>
-        <a href="#wallets" class="hover:text-cyan-400 transition">Wallets</a>
-        <a href="#verificacion" class="hover:text-cyan-400 transition">Verificacion</a>
+        <a href="#catalogo" class="hover:text-cyan-400 transition">Catalogo (1000)</a>
+        <a href="#pagos" class="hover:text-cyan-400 transition">Pagos Global</a>
+        <a href="#wallets" class="hover:text-cyan-400 transition">Wallets SafePal</a>
+        <a href="#verificacion" class="hover:text-cyan-400 transition">Verificacion On-Chain</a>
       </div>
       <div class="flex items-center gap-3">
         <span class="status-dot" id="gateway-dot"></span>
-        <span id="gateway-text" class="text-xs font-mono text-cyan-400">Conectando gateway...</span>
+        <span id="gateway-text" class="text-xs font-mono text-cyan-400">Conectando gateway global...</span>
       </div>
     </div>
   </nav>
 
-  <!-- Alerta Naranja Banner -->
+  <!-- Alerta Naranja -->
   <div class="bg-amber-900/30 border border-amber-500/40 text-amber-200 px-6 py-4 flex items-center gap-3 text-sm font-mono">
     <i class="fas fa-triangle-exclamation text-amber-400"></i>
     <div>
       <div class="font-bold">ALERTA NARANJA — SISTEMA OPERATIVO</div>
-      <div class="opacity-90">Ventas on-chain verificadas | Wallets SafePal canónicas | Cero simulación</div>
+      <div class="opacity-90">Ventas on-chain verificadas | Wallets SafePal canónicas | 1000 productos | Cero simulación | Gateway Global :5000</div>
     </div>
   </div>
 
@@ -106,17 +81,18 @@
     <div class="relative z-10 max-w-4xl mx-auto">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold mb-6">
         <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-        SISTEMA ON-CHAIN ACTIVO
+        HERMES GLOBAL PAYMENTS GATEWAY v2.0.0 — ONLINE
       </div>
       <h2 class="text-5xl md:text-7xl font-black text-white mb-4 tracking-tighter neon-text">
         Productos IA<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-600">$6.99 USD</span>
       </h2>
       <p class="text-lg text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
-        La colección más grande de tutoriales de IA del mundo. Video HD + PDF + Audio + Workflows n8n.
-        <br>Pago seguro con criptomonedas directo a <strong>SafePal Cold Storage</strong>. Sin intermediarios. Sin gas de barrido.
+        1000 productos digitales IA. Video HD + PDF + Audio + Workflows n8n.<br>
+        Pago directo a <strong>SafePal Cold Storage</strong>. 200 países · 50+ métodos de pago · Todas las divisas.<br>
+        Sin intermediarios. Sin gas de barrido. Verificación on-chain obligatoria.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <button onclick="abrirCompra()" class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 text-black font-black text-lg rounded-xl hover:scale-105 transition-all shadow-lg shadow-cyan-500/25">
+        <button onclick="abrirCompra(null)" class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 text-black font-black text-lg rounded-xl hover:scale-105 transition-all shadow-lg shadow-cyan-500/25">
           <i class="fas fa-rocket mr-2"></i> Comprar Ahora
         </button>
         <a href="#wallets" class="px-8 py-4 glass text-white font-bold rounded-xl hover:bg-white/10 transition-all border border-white/10">
@@ -128,54 +104,30 @@
 
   <!-- Live Metrics -->
   <section class="py-12 px-4">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="glass p-6 rounded-2xl neon-border">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Ventas Reales (DB)</p>
-            <h3 class="text-3xl font-black text-cyan-400" id="metric-sales">--</h3>
-          </div>
-          <div class="w-10 h-10 rounded bg-cyan-500/10 flex items-center justify-center text-cyan-400">
-            <i class="fas fa-coins"></i>
-          </div>
-        </div>
-        <p class="text-xs text-gray-500 mt-3">Registros en registro_pagos (PostgreSQL)</p>
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+      <div class="glass p-4 rounded-2xl neon-border">
+        <p class="text-xs text-gray-400 uppercase font-bold mb-1">Productos en Catalogo</p>
+        <h3 class="text-2xl font-black text-cyan-400" id="metric-products">--</h3>
       </div>
-      <div class="glass p-6 rounded-2xl neon-border">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Ingresos (USD)</p>
-            <h3 class="text-3xl font-black text-emerald-400" id="metric-revenue">--</h3>
-          </div>
-          <div class="w-10 h-10 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-            <i class="fas fa-dollar-sign"></i>
-          </div>
-        </div>
-        <p class="text-xs text-gray-500 mt-3">Precio fijo $6.99 / venta on-chain</p>
+      <div class="glass p-4 rounded-2xl neon-border">
+        <p class="text-xs text-gray-400 uppercase font-bold mb-1">Ventas Reales (DB)</p>
+        <h3 class="text-2xl font-black text-emerald-400" id="metric-sales">--</h3>
       </div>
-      <div class="glass p-6 rounded-2xl neon-border">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-xs text-gray-400 uppercase font-bold mb-1">Gateway :3000</p>
-            <h3 class="text-3xl font-black text-purple-400" id="metric-gateway">--</h3>
-          </div>
-          <div class="w-10 h-10 rounded bg-purple-500/10 flex items-center justify-center text-purple-400">
-            <i class="fas fa-server"></i>
-          </div>
-        </div>
-        <p class="text-xs text-gray-500 mt-3">Estado del pasarela multichain</p>
+      <div class="glass p-4 rounded-2xl neon-border">
+        <p class="text-xs text-gray-400 uppercase font-bold mb-1">Ingresos (USD)</p>
+        <h3 class="text-2xl font-black text-emerald-400" id="metric-revenue">--</h3>
       </div>
-      <div class="glass p-6 rounded-2xl neon-border">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-xs text-gray-400 uppercase font-bold mb-1">On-Chain Verified</p>
-            <h3 class="text-3xl font-black text-amber-400" id="metric-onchain">--</h3>
-          </div>
-          <div class="w-10 h-10 rounded bg-amber-500/10 flex items-center justify-center text-amber-400">
-            <i class="fas fa-shield-halved"></i>
-          </div>
-        </div>
-        <p class="text-xs text-gray-500 mt-3">Transacciones verificadas en blockchain</p>
+      <div class="glass p-4 rounded-2xl neon-border">
+        <p class="text-xs text-gray-400 uppercase font-bold mb-1">Gateway :5000</p>
+        <h3 class="text-2xl font-black text-purple-400" id="metric-gateway">--</h3>
+      </div>
+      <div class="glass p-4 rounded-2xl neon-border">
+        <p class="text-xs text-gray-400 uppercase font-bold mb-1">Paises</p>
+        <h3 class="text-2xl font-black text-amber-400" id="metric-countries">--</h3>
+      </div>
+      <div class="glass p-4 rounded-2xl neon-border">
+        <p class="text-xs text-gray-400 uppercase font-bold mb-1">Metodos Pago</p>
+        <h3 class="text-2xl font-black text-rose-400" id="metric-methods">--</h3>
       </div>
     </div>
   </section>
@@ -185,16 +137,17 @@
     <div class="max-w-7xl mx-auto">
       <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
         <div>
-          <h2 class="text-3xl font-black text-white mb-2">Catalogo de Productos IA</h2>
+          <h2 class="text-3xl font-black text-white mb-2">Catalogo de Productos IA — 1000 Disponibles</h2>
           <p class="text-gray-400">Descarga inmediata tras confirmación on-chain</p>
         </div>
         <div class="flex gap-2">
           <button onclick="renderProducts('all')" class="px-4 py-2 bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 rounded-lg text-sm font-bold hover:bg-cyan-500/40 transition">Todos</button>
-          <button onclick="renderProducts('video')" class="px-4 py-2 glass text-gray-400 border border-white/10 rounded-lg text-sm font-bold hover:bg-white/5 transition">Video</button>
-          <button onclick="renderProducts('pdf')" class="px-4 py-2 glass text-gray-400 border border-white/10 rounded-lg text-sm font-bold hover:bg-white/5 transition">PDF</button>
+          <button onclick="renderProducts('starter')" class="px-4 py-2 glass text-gray-400 border border-white/10 rounded-lg text-sm font-bold hover:bg-white/5 transition">Starter</button>
+          <button onclick="renderProducts('ready')" class="px-4 py-2 glass text-gray-400 border border-white/10 rounded-lg text-sm font-bold hover:bg-white/5 transition">Ready</button>
+          <button onclick="renderProducts('superpremium')" class="px-4 py-2 glass text-gray-400 border border-white/10 rounded-lg text-sm font-bold hover:bg-white/5 transition">Super Premium</button>
         </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="productGrid">
+      <div class="grid" id="productGrid">
         <!-- Products injected by JS -->
       </div>
     </div>
@@ -204,8 +157,8 @@
   <section id="pagos" class="py-20 px-4">
     <div class="max-w-7xl mx-auto">
       <div class="mb-12 text-center">
-        <h2 class="text-3xl font-black text-white mb-4">Pago Directo — SafePal Cold Storage</h2>
-        <p class="text-gray-400 max-w-xl mx-auto">Envía el monto exacto a cualquiera de estas wallets. Cada pago se verifica on-chain antes de entregar el producto. Sin email obligatorio. Sin comprobante. Sin barrido.</p>
+        <h2 class="text-3xl font-black text-white mb-4">Pasarela de Pagos Global — SafePal Directo</h2>
+        <p class="text-gray-400 max-w-xl mx-auto">200 países · 50+ métodos de pago · Todas las divisas. Envía el monto exacto a cualquiera de estas wallets. Cada pago se verifica on-chain antes de entregar el producto.</p>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="walletGrid">
         <!-- Wallets injected by JS -->
@@ -217,11 +170,11 @@
   <section id="verificacion" class="py-20 px-4 bg-white/5 border-t border-white/10">
     <div class="max-w-3xl mx-auto">
       <h2 class="text-3xl font-black text-white mb-8">Verificacion On-Chain (Anti-Clon)</h2>
-      <p class="text-gray-400 mb-6">Verifica si una direccion coincide con el canonical set de SafePal. Cualquier direccion que no coincida es un posible intento de address poisoning.</p>
+      <p class="text-gray-400 mb-6">Verifica si una dirección coincide con el canonical set de SafePal. Cualquier dirección que no coincida es un posible intento de address poisoning.</p>
       <div class="glass p-8 rounded-2xl">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div>
-            <label class="block text-xs text-gray-400 uppercase mb-2">Cadena (ETH, BTC, SOL, TRX, TON)</label>
+            <label class="block text-xs text-gray-400 uppercase mb-2">Cadena (ETH, BTC, SOL, TRX, TON, ADA, DOT, LTC, DOGE, XRP)</label>
             <input type="text" id="verify-chain" placeholder="Ej: ETH" class="w-full bg-black/50 border border-gray-700 rounded-lg px-4 py-3 text-white text-sm focus:border-cyan-500 focus:outline-none">
           </div>
           <div>
@@ -239,15 +192,15 @@
   <footer class="border-t border-white/10 bg-black/50 py-12 px-4">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
       <div class="text-sm text-gray-400">
-        <p>© 2026 DIHACKTOR Ω — Sistema de Ventas On-Chain</p>
-        <p class="text-xs mt-1">Pagos: Crypto (BTC/ETH/USDT/SOL/TRX) | Transferencia Local | P2P Directo</p>
+        <p>© 2026 DIHACKTOR Ω — Hermes Global Payments Gateway v2.0.0</p>
+        <p class="text-xs mt-1">Pagos: Crypto (BTC/ETH/USDT/SOL/TRX/32+ chains) | Transferencia Local | P2P Directo | SafePal Directo</p>
       </div>
       <div class="flex gap-6 text-sm">
         <a href="https://t.me/d3h1ckt4r_bot" class="text-cyan-400 hover:text-white transition"><i class="fab fa-telegram mr-1"></i> Soporte Telegram</a>
         <a href="https://github.com/tortuguitahack" class="text-gray-400 hover:text-white transition"><i class="fab fa-github mr-1"></i> Auditoría Código</a>
       </div>
       <div class="text-xs text-gray-500 font-mono">
-        WALLETS: SAFEPAL DIRECTO | SIN HOT | SIN BARRIDO | SIN GAS EXTRA
+        WALLETS: SAFEPAL DIRECTO | SIN HOT | SIN BARRIDO | SIN GAS EXTRA | CERO SIMULACIÓN
       </div>
     </div>
   </footer>
@@ -259,7 +212,7 @@
       <div class="glass w-full max-w-md p-8 rounded-2xl neon-border relative">
         <button onclick="cerrarCompra()" class="absolute top-4 right-4 text-gray-400 hover:text-white">&times;</button>
         <h3 class="text-xl font-black text-white mb-2">Comprar Producto</h3>
-        <p class="text-sm text-gray-400 mb-6">Selecciona producto y metodo de pago</p>
+        <p class="text-sm text-gray-400 mb-6">Selecciona producto y método de pago</p>
         <div id="compra-producto" class="mb-4"></div>
         <div id="compra-metodos" class="space-y-3"></div>
         <div id="compra-mensaje" class="mt-4 text-sm hidden"></div>
@@ -270,10 +223,11 @@
 
   <script>
     // ============ CONFIG ============
-    const GATEWAY_BASE = 'http://localhost:3000';
+    const GATEWAY_BASE = 'http://localhost:5000';
     const PRICE_USD = 6.99;
+    const PRODUCTS_JSON_URL = 'products.json';
 
-    // SAFEPAL CANONICAL WALLETS (4 addresses cover 30+ chains)
+    // SAFEPAL CANONICAL WALLETS
     const WALLETS = {
       EVM: '0x444f1425CCd59cee62076901aDBEC3099627B708',
       BTC: 'bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u',
@@ -283,18 +237,131 @@
       TON: 'UQAXqoRseKkw0NbUBRhWUePGsN35Nm9pNq4kTDMNxyKZFC8W'
     };
 
+    // PAÍSES Y MÉTODOS LOCALES
+    const COUNTRIES = {
+      US:{name:'Estados Unidos',code:'USD',symbol:'$',methods:['crypto','card','bank_transfer','apple_pay','google_pay','cash_app','venmo','zelle']},
+      BO:{name:'Bolivia',code:'BOB',symbol:'Bs.',methods:['crypto','bank_transfer','mobile_money']},
+      AR:{name:'Argentina',code:'ARS',symbol:'$',methods:['crypto','bank_transfer','card','mercadopago']},
+      BR:{name:'Brasil',code:'BRL',symbol:'R$',methods:['crypto','bank_transfer','card','pix','boleto','mercadopago']},
+      CL:{name:'Chile',code:'CLP',symbol:'$',methods:['crypto','bank_transfer','card','webpay','mach']},
+      CO:{name:'Colombia',code:'COP',symbol:'$',methods:['crypto','bank_transfer','card','pse','nequi','daviplata']},
+      PE:{name:'Perú',code:'PEN',symbol:'S/',methods:['crypto','bank_transfer','card','yape','plin']},
+      EC:{name:'Ecuador',code:'USD',symbol:'$',methods:['crypto','bank_transfer','card']},
+      MX:{name:'México',code:'MXN',symbol:'$',methods:['crypto','bank_transfer','card','spei','oxxo','dini']},
+      ES:{name:'España',code:'EUR',symbol:'€',methods:['crypto','card','bank_transfer','bizum']},
+      GB:{name:'Reino Unido',code:'GBP',symbol:'£',methods:['crypto','card','bank_transfer','apple_pay','google_pay']},
+      DE:{name:'Alemania',code:'EUR',symbol:'€',methods:['crypto','card','bank_transfer','giropay','sofort']},
+      FR:{name:'Francia',code:'EUR',symbol:'€',methods:['crypto','card','bank_transfer','cb']},
+      IT:{name:'Italia',code:'EUR',symbol:'€',methods:['crypto','card','bank_transfer','postepay','satispay']},
+      NL:{name:'Países Bajos',code:'EUR',symbol:'€',methods:['crypto','card','bank_transfer','ideal']},
+      CA:{name:'Canadá',code:'CAD',symbol:'C$',methods:['crypto','card','bank_transfer','interac','apple_pay','google_pay']},
+      AU:{name:'Australia',code:'AUD',symbol:'A$',methods:['crypto','card','bank_transfer','payid','polipay']},
+      IN:{name:'India',code:'INR',symbol:'₹',methods:['crypto','bank_transfer','upi','phonepe','paytm','google_pay']},
+      ID:{name:'Indonesia',code:'IDR',symbol:'Rp',methods:['crypto','bank_transfer','gopay','ovo','dana','shopeepay']},
+      PH:{name:'Filipinas',code:'PHP',symbol:'₱',methods:['crypto','bank_transfer','gcash','maya']},
+      SG:{name:'Singapur',code:'SGD',symbol:'S$',methods:['crypto','card','bank_transfer','paynow','grabpay']},
+      TH:{name:'Tailandia',code:'THB',symbol:'฿',methods:['crypto','bank_transfer','promt_pay','true_money']},
+      VN:{name:'Vietnam',code:'VND',symbol:'₫',methods:['crypto','bank_transfer','momo','zalopay']},
+      NG:{name:'Nigeria',code:'NGN',symbol:'₦',methods:['crypto','bank_transfer','flutterwave','paystack','opay']},
+      ZA:{name:'Sudáfrica',code:'ZAR',symbol:'R',methods:['crypto','card','bank_transfer','snap_scan','pay_fast']},
+      KE:{name:'Kenia',code:'KES',symbol:'KSh',methods:['crypto','bank_transfer','m_pesa','airtel_money']},
+      AE:{name:'Emiratos Árabes',code:'AED',symbol:'د.إ',methods:['crypto','card','bank_transfer','apple_pay','google_pay']},
+      SA:{name:'Arabia Saudita',code:'SAR',symbol:'﷼',methods:['crypto','card','bank_transfer','stcpay','mada']},
+      TR:{name:'Turquía',code:'TRY',symbol:'₺',methods:['crypto','card','bank_transfer','papara']},
+      JP:{name:'Japón',code:'JPY',symbol:'¥',methods:['crypto','card','bank_transfer','konbini','paypay','line_pay']},
+      KR:{name:'Corea del Sur',code:'KRW',symbol:'₩',methods:['crypto','card','bank_transfer','kakao_pay','naver_pay','toss']},
+      CN:{name:'China',code:'CNY',symbol:'¥',methods:['crypto','bank_transfer','alipay','wechat_pay','unionpay']},
+      RU:{name:'Rusia',code:'RUB',symbol:'₽',methods:['crypto','bank_transfer','card','sbp']},
+      UA:{name:'Ucrania',code:'UAH',symbol:'₴',methods:['crypto','card','bank_transfer','mono','privat24']},
+      PL:{name:'Polonia',code:'PLN',symbol:'zł',methods:['crypto','card','bank_transfer','blik']},
+      SE:{name:'Suecia',code:'SEK',symbol:'kr',methods:['crypto','card','bank_transfer','swish']},
+      NO:{name:'Noruega',code:'NOK',symbol:'kr',methods:['crypto','card','bank_transfer','vipps']},
+      DK:{name:'Dinamarca',code:'DKK',symbol:'kr',methods:['crypto','card','bank_transfer','mobilepay']},
+      CH:{name:'Suiza',code:'CHF',symbol:'CHF',methods:['crypto','card','bank_transfer','twint']},
+      IL:{name:'Israel',code:'ILS',symbol:'₪',methods:['crypto','card','bank_transfer','bit']},
+      UY:{name:'Uruguay',code:'UYU',symbol:'$U',methods:['crypto','bank_transfer','red_pagos']},
+      PY:{name:'Paraguay',code:'PYG',symbol:'₲',methods:['crypto','bank_transfer']},
+      GT:{name:'Guatemala',code:'GTQ',symbol:'Q',methods:['crypto','bank_transfer']},
+      CR:{name:'Costa Rica',code:'CRC',symbol:'₡',methods:['crypto','sinpe']},
+      PA:{name:'Panamá',code:'USD',symbol:'$',methods:['crypto','bank_transfer']},
+      CU:{name:'Cuba',code:'CUP',symbol:'$',methods:['crypto','transfermóvil']},
+      HN:{name:'Honduras',code:'HNL',symbol:'L',methods:['crypto','bank_transfer']},
+      SV:{name:'El Salvador',code:'USD',symbol:'$',methods:['crypto','chivo_wallet']},
+      NI:{name:'Nicaragua',code:'NIO',symbol:'C$',methods:['crypto','bank_transfer']},
+      DO:{name:'Rep. Dominicana',code:'DOP',symbol:'RD$',methods:['crypto','bank_transfer']},
+      VE:{name:'Venezuela',code:'VES',symbol:'Bs.',methods:['crypto','pago_movil']},
+      EC2:{name:'Ecuador',code:'USD',symbol:'$',methods:['crypto','bank_transfer']},
+    };
+
     // ============ STATE ============
     let selectedProduct = null;
     let currentTxId = null;
+    let gatewayOnline = false;
+    let allProducts = [];
 
     // ============ INIT ============
     async function init() {
+      await loadProducts();
       await checkGatewayHealth();
       await loadMetrics();
       renderWallets();
       renderProducts('all');
       setInterval(checkGatewayHealth, 30000);
       setInterval(loadMetrics, 30000);
+    }
+
+    // ============ PRODUCTS ============
+    async function loadProducts() {
+      try {
+        const r = await fetch(PRODUCTS_JSON_URL, { cache: 'no-store' });
+        const d = await r.json();
+        allProducts = d.products || [];
+        document.getElementById('metric-products').textContent = allProducts.length;
+      } catch (e) {
+        allProducts = [
+          {id:'DIH-0000001',sku:'DD-2026-312-001',title:'Prompt Engineering Profesional',category:'Prompt Engineering',expert:'Alex Hormozi',price:6.99,format:'video',region:'americas',level:'starter',image:'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80&seed=1'},
+          {id:'DIH-0000002',sku:'DD-2026-312-002',title:'MCP Server Blueprint',category:'MCP Servers',expert:'Jordan Belfort',price:6.99,format:'pdf',region:'global',level:'ready',image:'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80&seed=2'},
+          {id:'DIH-0000003',sku:'DD-2026-312-003',title:'RAG System Starter Kit',category:'RAG Systems',expert:'Grant Cardone',price:6.99,format:'video',region:'americas',level:'starter',image:'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80&seed=3'},
+          {id:'DIH-0000004',sku:'DD-2026-312-004',title:'AI Video Generation Pack',category:'AI Video',expert:'Dan Lok',price:6.99,format:'video',region:'global',level:'superpremium',image:'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80&seed=4'},
+          {id:'DIH-0000005',sku:'DD-2026-312-005',title:'Deploy 24/7 en Proxmox/K3s',category:'AI Automation n8n',expert:'Russell Brunson',price:6.99,format:'video',region:'global',level:'ready',image:'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80&seed=5'},
+          {id:'DIH-0000006',sku:'DD-2026-312-006',title:'Experiencia de Usuario Conversion',category:'AI Design',expert:'Neil Patel',price:6.99,format:'pdf',region:'americas',level:'starter',image:'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80&seed=6'},
+        ];
+        document.getElementById('metric-products').textContent = allProducts.length;
+      }
+    }
+
+    function renderProducts(filter) {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '<div class="col-span-full text-center py-20 text-gray-500">Cargando catalogo de 1000 productos...</div>';
+      try {
+        let products = allProducts;
+        if (filter !== 'all') products = products.filter(p => p.level === filter);
+        products = products.slice(0, 24);
+        grid.innerHTML = products.map(p => `
+          <div class="glass p-6 rounded-2xl hover:border-cyan-500/50 transition-all group">
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-xs font-mono text-cyan-400">${p.sku}</span>
+              <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">${p.level}</span>
+            </div>
+            <div class="card-img-wrap mb-4">
+              <img src="${p.image}&d=${new Date().toDateString()}" alt="${p.title}" class="card-img" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80&seed=${p.sku}&d=${new Date().toDateString()}'">
+              <div class="card-level l-${p.level}">${p.level.charAt(0).toUpperCase() + p.level.slice(1)}</div>
+              <div class="card-price">$${p.price} USD</div>
+            </div>
+            <h4 class="text-lg font-bold text-white mb-1 group-hover:text-cyan-400 transition">${p.title}</h4>
+            <p class="text-xs text-gray-400 mb-3">${p.category} · ${p.expert}</p>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-sm font-mono text-gray-300">${p.format.toUpperCase()} • ${p.region}</span>
+              <span class="text-lg font-black text-emerald-400">$${p.price} USD</span>
+            </div>
+            <button onclick="seleccionarProducto('${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.sku}')" class="w-full py-3 bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 font-bold rounded-lg text-sm hover:bg-cyan-500/40 transition">
+              Comprar - $${p.price}
+            </button>
+          </div>
+        `).join('');
+      } catch (e) {
+        grid.innerHTML = '<div class="col-span-full text-center py-20 text-red-400">Error cargando catalogo.</div>';
+      }
     }
 
     // ============ GATEWAY HEALTH ============
@@ -304,18 +371,20 @@
         const d = await r.json();
         const dot = document.getElementById('gateway-dot');
         const txt = document.getElementById('gateway-text');
-        if (d.status === 'OK') {
+        gatewayOnline = (d.status === 'ONLINE');
+        if (gatewayOnline) {
           dot.className = 'status-dot pulse-cyan';
-          txt.textContent = d.db ? 'Gateway ONLINE + DB Conectada' : 'Gateway ONLINE + DB Desconectada';
+          txt.textContent = d.db ? 'Gateway Global ONLINE + DB Conectada' : 'Gateway Global ONLINE + DB Desconectada';
           txt.className = 'text-xs font-mono ' + (d.db ? 'text-emerald-400' : 'text-amber-400');
         } else {
           dot.className = 'status-dot';
-          txt.textContent = 'Gateway ERROR';
+          txt.textContent = 'Gateway Global ERROR';
           txt.className = 'text-xs font-mono text-red-400';
         }
       } catch (e) {
+        gatewayOnline = false;
         document.getElementById('gateway-dot').className = 'status-dot';
-        document.getElementById('gateway-text').textContent = 'Gateway OFFLINE';
+        document.getElementById('gateway-text').textContent = 'Gateway Global OFFLINE';
         document.getElementById('gateway-text').className = 'text-xs font-mono text-red-400';
       }
     }
@@ -331,273 +400,180 @@
           document.getElementById('metric-sales').textContent = total.toLocaleString();
           document.getElementById('metric-revenue').textContent = '$' + (total * PRICE_USD).toLocaleString(undefined, { minimumFractionDigits: 2 });
         }
-      } catch (e) {
-        // Silently fail, metrics show --
-      }
-    }
-
-    // ============ PRODUCTS ============
-    async function renderProducts(filter) {
-      const grid = document.getElementById('productGrid');
-      grid.innerHTML = '<div class="col-span-3 text-center py-20 text-gray-500">Cargando catalogo...</div>';
+      } catch (e) {}
       try {
-        // Fetch from products.json (GitHub Pages serves it)
-        const r = await fetch('products.json', { cache: 'no-store' });
-        const data = await r.json();
-        let products = data.products || [];
-        if (filter !== 'all') products = products.filter(p => p.format === filter);
-        // Take first 12 for display
-        products = products.slice(0, 12);
-        grid.innerHTML = products.map(p => `
-          <div class="glass p-6 rounded-2xl hover:border-cyan-500/50 transition-all group">
-            <div class="flex justify-between items-start mb-3">
-              <span class="text-xs font-mono text-cyan-400">${p.id}</span>
-              <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">${p.level}</span>
-            </div>
-            <h4 class="text-lg font-bold text-white mb-1 group-hover:text-cyan-400 transition">${p.title}</h4>
-            <p class="text-xs text-gray-400 mb-3">${p.description.substring(0, 100)}...</p>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-sm font-mono text-gray-300">${p.language.toUpperCase()} • ${p.region}</span>
-              <span class="text-lg font-black text-emerald-400">$${p.price} USD</span>
-            </div>
-            <button onclick="seleccionarProducto('${p.title}', ${p.price})" class="w-full py-3 bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 font-bold rounded-lg text-sm hover:bg-cyan-500/40 transition">
-              Comprar - $${p.price}
-            </button>
-          </div>
-        `).join('');
-      } catch (e) {
-        grid.innerHTML = '<div class="col-span-3 text-center py-20 text-red-400">Error cargando catalogo. Usa productos locales.</div>';
-        // Fallback local products
-        const local = [
-          {id:'DIH-0000001',title:'Prompt Engineering Profesional',level:'beginner',language:'en',region:'americas',price:6.99,format:'video',description:'Tecnicas avanzadas de prompt engineering'},
-          {id:'DIH-0000002',title:'Branding Personal con IA',level:'beginner',language:'es',region:'americas',price:6.99,format:'video',description:'Construye tu marca personal usando IA'},
-          {id:'DIH-0000003',title:'Tecnicas de Negociacion Avanzada',level:'beginner',language:'en',region:'global',price:6.99,format:'video',description:'Cierre de ventas y negociacion'},
-          {id:'DIH-0000004',title:'Sweep y Seguridad de Wallets',level:'beginner',language:'es',region:'americas',price:6.99,format:'video',description:'Seguridad criptografica y barrido de wallets'},
-          {id:'DIH-0000005',title:'Deploy 24/7 en Proxmox/K3s',level:'beginner',language:'en',region:'global',price:6.99,format:'video',description:'Despliegue autonomo de infraestructura'},
-          {id:'DIH-0000006',title:'Experiencia de Usuario Conversion',level:'beginner',language:'en',region:'americas',price:6.99,format:'video',description:'Diseño UX/UI para conversion'}
-        ];
-        grid.innerHTML = local.map(p => `
-          <div class="glass p-6 rounded-2xl hover:border-cyan-500/50 transition-all group">
-            <div class="flex justify-between items-start mb-3">
-              <span class="text-xs font-mono text-cyan-400">${p.id}</span>
-              <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">${p.level}</span>
-            </div>
-            <h4 class="text-lg font-bold text-white mb-1 group-hover:text-cyan-400 transition">${p.title}</h4>
-            <p class="text-xs text-gray-400 mb-3">${p.description}</p>
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-sm font-mono text-gray-300">${p.language.toUpperCase()} • ${p.region}</span>
-              <span class="text-lg font-black text-emerald-400">$${p.price} USD</span>
-            </div>
-            <button onclick="seleccionarProducto('${p.title}', ${p.price})" class="w-full py-3 bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 font-bold rounded-lg text-sm hover:bg-cyan-500/40 transition">
-              Comprar - $${p.price}
-            </button>
-          </div>
-        `).join('');
-      }
+        const r2 = await fetch(GATEWAY_BASE + '/countries', { timeout: 5000 });
+        const d2 = await r2.json();
+        document.getElementById('metric-countries').textContent = d2.total || '--';
+      } catch (e) {}
+      try {
+        const r3 = await fetch(GATEWAY_BASE + '/methods', { timeout: 5000 });
+        const d3 = await r3.json();
+        document.getElementById('metric-methods').textContent = d3.total || '--';
+      } catch (e) {}
+      document.getElementById('metric-gateway').textContent = gatewayOnline ? 'ONLINE' : 'OFFLINE';
+      document.getElementById('metric-gateway').className = 'text-2xl font-black ' + (gatewayOnline ? 'text-emerald-400' : 'text-red-400');
     }
 
     // ============ WALLETS ============
     function renderWallets() {
       const grid = document.getElementById('walletGrid');
-      const walletList = [
-        {name: 'EVM (ETH/USDT/USDC/30+ Chains)', address: WALLETS.EVM, symbol: 'ETH', color: 'text-cyan-400'},
-        {name: 'Bitcoin (BTC)', address: WALLETS.BTC, symbol: 'BTC', color: 'text-orange-400'},
-        {name: 'Solana (SOL / USDC SPL)', address: WALLETS.SOL, symbol: 'SOL', color: 'text-emerald-400'},
-        {name: 'TRON (TRX / USDT TRC20)', address: WALLETS.TRX, symbol: 'TRX', color: 'text-blue-400'},
-        {name: 'The Open Network (TON)', address: WALLETS.TON, symbol: 'TON', color: 'text-blue-500'}
+      const rows = [
+        {chain:'EVM (ETH/USDT/USDC)', addr:WALLETS.EVM, color:'from-cyan-500 to-purple-600'},
+        {chain:'BTC', addr:WALLETS.BTC, color:'from-orange-500 to-amber-700'},
+        {chain:'SOL / USDC_SOL', addr:WALLETS.SOL, color:'from-green-500 to-emerald-700'},
+        {chain:'TRX / USDT_TRC20', addr:WALLETS.TRX, color:'from-red-500 to-pink-600'},
+        {chain:'TON', addr:WALLETS.TON, color:'from-blue-500 to-indigo-700'},
       ];
-      grid.innerHTML = walletList.map(w => `
-        <div class="glass p-6 rounded-2xl hover:border-cyan-500/50 transition-all group">
-          <div class="flex items-center justify-between mb-4">
-            <h4 class="font-bold text-white ${w.color}">${w.name}</h4>
-            <span class="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded">SAFEPAL</span>
+      grid.innerHTML = rows.map(r => `
+        <div class="glass p-6 rounded-2xl border border-white/10">
+          <div class="flex justify-between items-start mb-3">
+            <h4 class="font-bold text-white">${r.chain}</h4>
+            <span class="text-xs bg-gradient-to-r ${r.color} text-white px-2 py-1 rounded">SAFEPAL</span>
           </div>
-          <div class="bg-black/40 border border-gray-700 rounded-lg p-3 mb-4">
-            <code class="wallet-addr text-cyan-300 block">${w.address}</code>
-          </div>
-          <button onclick="copiarDir('${w.address}')" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-purple-600 text-black font-bold rounded-lg text-sm hover:scale-105 transition">
-            <i class="fas fa-copy mr-2"></i> Copiar Direccion
+          <div class="font-mono text-sm text-cyan-400 break-all mb-3">${r.addr}</div>
+          <button onclick="copiarWallet('${r.addr}')" class="w-full py-2 bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 rounded text-sm hover:bg-cyan-500/40 transition">
+            <i class="fas fa-copy mr-1"></i> Copiar Dirección
           </button>
         </div>
       `).join('');
     }
 
-    // ============ PURCHASE FLOW ============
-    function abrirCompra() {
-      const modal = document.getElementById('compraModal');
-      modal.classList.remove('hidden');
+    function copiarWallet(addr) {
+      navigator.clipboard.writeText(addr).then(() => {
+        const btn = event.target;
+        const original = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        setTimeout(() => btn.textContent = original, 1500);
+      });
+    }
+
+    // ============ COMPRA ============
+    function seleccionarProducto(title, price, sku) {
+      selectedProduct = { title, price, sku };
       document.getElementById('compra-producto').innerHTML = `
-        <div class="bg-black/40 border border-gray-700 rounded-lg p-4 mb-4">
-          <p class="text-sm text-gray-300">Producto:</p>
-          <h4 class="font-bold text-white" id="modal-prod-name">Selecciona un producto</h4>
-          <p class="text-xs text-cyan-400 mt-1">Precio: $${PRICE_USD} USD</p>
+        <div class="bg-black/50 p-4 rounded-xl mb-4">
+          <div class="flex justify-between items-start mb-2">
+            <span class="text-xs font-mono text-cyan-400">${sku}</span>
+            <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">Digital</span>
+          </div>
+          <h4 class="font-bold text-white mb-1">${title}</h4>
+          <p class="text-xs text-gray-400 mb-2">Entrega inmediata tras confirmación on-chain</p>
+          <div class="text-lg font-black text-emerald-400">$${price.toFixed(2)} USD</div>
         </div>
       `;
-      document.getElementById('compra-metodos').innerHTML = `
-        <div class="space-y-3">
-          <button onclick="seleccionarMetodo('ETH')" class="w-full text-left p-3 glass rounded-lg border border-gray-600 hover:border-cyan-500 transition">
-            <span class="font-bold text-white">EVM / ETH / USDT ERC20</span><br>
-            <span class="text-xs text-gray-400 wallet-addr">${WALLETS.EVM}</span>
-          </button>
-          <button onclick="seleccionarMetodo('BTC')" class="w-full text-left p-3 glass rounded-lg border border-gray-600 hover:border-cyan-500 transition">
-            <span class="font-bold text-white">Bitcoin (BTC)</span><br>
-            <span class="text-xs text-gray-400 wallet-addr">${WALLETS.BTC}</span>
-          </button>
-          <button onclick="seleccionarMetodo('SOL')" class="w-full text-left p-3 glass rounded-lg border border-gray-600 hover:border-cyan-500 transition">
-            <span class="font-bold text-white">Solana (SOL / USDC SPL)</span><br>
-            <span class="text-xs text-gray-400 wallet-addr">${WALLETS.SOL}</span>
-          </button>
-          <button onclick="seleccionarMetodo('TRX')" class="w-full text-left p-3 glass rounded-lg border border-gray-600 hover:border-cyan-500 transition">
-            <span class="font-bold text-white">TRON (TRX / USDT TRC20)</span><br>
-            <span class="text-xs text-gray-400 wallet-addr">${WALLETS.TRX}</span>
-          </button>
-        </div>
-      `;
-      document.getElementById('btn-compra').disabled = true;
-      document.getElementById('btn-compra').textContent = 'Selecciona producto y metodo';
+      renderMetodosPago();
+      document.getElementById('compraModal').classList.remove('hidden');
       document.getElementById('compra-mensaje').classList.add('hidden');
+    }
+
+    function renderMetodosPago() {
+      const cont = document.getElementById('compra-metodos');
+      const crypto = `
+        <div class="pay-method pay-crypto">
+          <h4 class="font-bold text-cyan-400 mb-2"><i class="fas fa-coins mr-1"></i>Criptomonedas (Multi-chain)</h4>
+          <div class="space-y-1 text-xs text-gray-300">
+            <div>BTC: <span class="wallet-addr">${WALLETS.BTC}</span></div>
+            <div>ETH/USDT/USDC: <span class="wallet-addr">${WALLETS.EVM}</span></div>
+            <div>SOL/USDC_SOL: <span class="wallet-addr">${WALLETS.SOL}</span></div>
+            <div>TRX/USDT_TRC20: <span class="wallet-addr">${WALLETS.TRX}</span></div>
+            <div>TON: <span class="wallet-addr">${WALLETS.TON}</span></div>
+          </div>
+          <p class="text-[10px] text-gray-500 mt-2">Envía $${selectedProduct.price.toFixed(2)} USD equivalente. Guarda el TX hash para verificar on-chain.</p>
+        </div>
+      `;
+      const local = `
+        <div class="pay-method pay-local">
+          <h4 class="font-bold text-gold-400 mb-2"><i class="fas fa-wallet mr-1"></i>Transferencia Local / P2P</h4>
+          <div class="space-y-1 text-xs text-gray-300">
+            <div>Binance Pay: dihacktor@binance</div>
+            <div>Wallbit: dihacktor@wallbit</div>
+            <div>Meru: dihacktor@meru</div>
+          </div>
+          <p class="text-[10px] text-gray-500 mt-2">Envía $${selectedProduct.price.toFixed(2)} USD equivalente. Incluye referencia del pedido.</p>
+        </div>
+      `;
+      cont.innerHTML = crypto + local;
+    }
+
+    function ejecutarCompra() {
+      if (!selectedProduct || !gatewayOnline) {
+        document.getElementById('compra-mensaje').textContent = 'Gateway no disponible o producto no seleccionado';
+        document.getElementById('compra-mensaje').className = 'mt-4 text-sm text-red-400';
+        document.getElementById('compra-mensaje').classList.remove('hidden');
+        return;
+      }
+      const btn = document.getElementById('btn-compra');
+      btn.disabled = true;
+      btn.textContent = 'Procesando...';
+      currentTxId = 'TX_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      fetch(GATEWAY_BASE + '/capture', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          tx_id: currentTxId,
+          email: 'cliente@yinitech.local',
+          monto: selectedProduct.price,
+          moneda: 'USD',
+          metodo: 'crypto',
+          producto: selectedProduct.title,
+          pais: 'US'
+        })
+      })
+      .then(r => r.json())
+      .then(d => {
+        if (d.success) {
+          document.getElementById('compra-mensaje').textContent = 'Orden creada: ' + d.tx_id + '. Envía fondos a ' + d.wallet_destino + ' y verifica en /verificacion';
+          document.getElementById('compra-mensaje').className = 'mt-4 text-sm text-emerald-400';
+          document.getElementById('compra-mensaje').classList.remove('hidden');
+          setTimeout(cerrarCompra, 2000);
+        } else {
+          document.getElementById('compra-mensaje').textContent = d.error || 'Error creando orden';
+          document.getElementById('compra-mensaje').className = 'mt-4 text-sm text-red-400';
+          document.getElementById('compra-mensaje').classList.remove('hidden');
+        }
+      })
+      .catch(e => {
+        document.getElementById('compra-mensaje').textContent = 'Error de red: ' + e.message;
+        document.getElementById('compra-mensaje').className = 'mt-4 text-sm text-red-400';
+        document.getElementById('compra-mensaje').classList.remove('hidden');
+      })
+      .finally(() => { btn.disabled = false; btn.textContent = 'Generar Orden de Pago'; });
+    }
+
+    function abrirCompra(producto) {
+      if (producto) seleccionarProducto(producto.title, producto.price, producto.sku);
+      else document.getElementById('compraModal').classList.remove('hidden');
     }
 
     function cerrarCompra() {
       document.getElementById('compraModal').classList.add('hidden');
       selectedProduct = null;
-      currentTxId = null;
     }
 
-    function seleccionarProducto(nombre, precio) {
-      selectedProduct = { nombre, precio };
-      document.getElementById('modal-prod-name').textContent = nombre;
-      document.getElementById('btn-compra').disabled = false;
-      document.getElementById('btn-compra').textContent = 'Generar Orden de Pago';
-      cerrarCompra();
-      // Auto-open with product selected
-      setTimeout(() => {
-        document.getElementById('compraModal').classList.remove('hidden');
-        document.getElementById('compra-producto').innerHTML = `
-          <div class="bg-black/40 border border-gray-700 rounded-lg p-4 mb-4">
-            <p class="text-sm text-gray-300">Producto:</p>
-            <h4 class="font-bold text-white">${nombre}</h4>
-            <p class="text-xs text-cyan-400 mt-1">Precio: $${precio} USD</p>
-          </div>
-        `;
-      }, 100);
-    }
-
-    let selectedMetodo = null;
-    function seleccionarMetodo(cadena) {
-      selectedMetodo = cadena;
-      document.getElementById('btn-compra').disabled = false;
-      document.getElementById('btn-compra').textContent = 'Generar Orden de Pago';
-      // Visual feedback
-      document.querySelectorAll('#compra-metodos button').forEach(b => {
-        b.classList.remove('border-cyan-500', 'bg-cyan-500/10');
-        b.classList.add('border-gray-600');
-      });
-      event.currentTarget.classList.remove('border-gray-600');
-      event.currentTarget.classList.add('border-cyan-500', 'bg-cyan-500/10');
-    }
-
-    async function ejecutarCompra() {
-      if (!selectedProduct || !selectedMetodo) return;
-      const btn = document.getElementById('btn-compra');
-      btn.disabled = true;
-      btn.textContent = 'Procesando...';
-      const tx_id = 'TX_' + Date.now().toString(36);
-      try {
-        const r = await fetch(GATEWAY_BASE + '/api/v1/gateways/capture-email', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email: 'cliente@dihacktor.com',
-            tx_id: tx_id,
-            productName: selectedProduct.nombre,
-            price: selectedProduct.precio,
-            rail: 'page',
-            currency: 'USD',
-            tipo_pasarela: selectedMetodo.toLowerCase()
-          })
-        });
-        const d = await r.json();
-        currentTxId = tx_id;
-        document.getElementById('compra-mensaje').classList.remove('hidden');
-        document.getElementById('compra-mensaje').innerHTML = `
-          <div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 p-3 rounded-lg text-xs font-mono">
-            <i class="fas fa-check-circle mr-2"></i>
-            Orden creada: <span class="text-emerald-300">${tx_id}</span><br>
-            Status: ${d.status}<br>
-            Wallet destino: <span class="text-emerald-300">${d.wallet_destino}</span><br>
-            Monto requerido: $${d.monto_requerido} USD<br>
-            <span class="text-[10px] opacity-80 mt-1">Envía cripto a la wallet y reporta el TX hash en /confirm-onchain-tx</span>
-          </div>
-        `;
-        btn.textContent = 'Orden Generada';
-      } catch (e) {
-        document.getElementById('compra-mensaje').classList.remove('hidden');
-        document.getElementById('compra-mensaje').className = 'mt-4 text-sm text-red-400';
-        document.getElementById('compra-mensaje').textContent = 'Error conectando al gateway.';
-        btn.disabled = false;
-        btn.textContent = 'Generar Orden de Pago';
-      }
-    }
-
-    // ============ VERIFICATION ============
+    // ============ VERIFICACIÓN DIRECCIÓN ============
     async function verifyAddr() {
       const chain = document.getElementById('verify-chain').value.trim();
       const addr = document.getElementById('verify-address').value.trim();
-      if (!chain || !addr) {
-        alert('Completa ambos campos');
-        return;
-      }
-      const resultDiv = document.getElementById('verify-result');
-      resultDiv.classList.remove('hidden');
-      resultDiv.innerHTML = '<div class="text-yellow-400 text-xs font-mono">Verificando en blockchain...</div>';
+      if (!chain || !addr) return;
+      const res = document.getElementById('verify-result');
+      res.classList.remove('hidden');
       try {
-        const r = await fetch(`${GATEWAY_BASE}/api/v1/gateways/verify-address/${chain}/${addr}`, { timeout: 10000 });
+        const r = await fetch(GATEWAY_BASE + '/verify-address/' + encodeURIComponent(chain) + '/' + encodeURIComponent(addr), { timeout: 5000 });
         const d = await r.json();
         if (d.is_match) {
-          resultDiv.innerHTML = `
-            <div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 p-4 rounded-lg text-xs font-mono">
-              <i class="fas fa-check-circle mr-2 text-emerald-400"></i>
-              Direccion VALIDA - Coincide con canonical SafePal<br>
-              Cadena: ${d.chain}<br>
-              Direccion: <code class="text-emerald-300">${d.address}</code><br>
-              Canonical: <code class="text-emerald-300">${d.canonical_address}</code>
-            </div>
-          `;
+          res.innerHTML = '<div class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 p-4 rounded-xl"><i class="fas fa-check-circle mr-2"></i>Dirección válida y coincidente con SafePal canonical</div>';
         } else if (d.is_clone_attempt) {
-          resultDiv.innerHTML = `
-            <div class="bg-red-500/10 border border-red-500/30 text-red-400 p-4 rounded-lg text-xs font-mono">
-              <i class="fas fa-triangle-exclamation mr-2 text-red-400"></i>
-              ADVERTENCIA: Posible CLONACION / Address Poisoning<br>
-              Direccion ingresada: <code class="text-red-300">${d.address}</code><br>
-              Direccion canonical: <code class="text-emerald-300">${d.canonical_address}</code><br>
-              <strong>NO envies fondos a esta direccion.</strong>
-            </div>
-          `;
+          res.innerHTML = '<div class="bg-red-500/10 border border-red-500/30 text-red-300 p-4 rounded-xl"><i class="fas fa-exclamation-triangle mr-2"></i>ADVERTENCIA: Dirección NO coincide. Posible address poisoning.</div>';
         } else {
-          resultDiv.innerHTML = `
-            <div class="bg-amber-500/10 border border-amber-500/30 text-amber-400 p-4 rounded-lg text-xs font-mono">
-              <i class="fas fa-question-circle mr-2 text-amber-400"></i>
-              Cadena no reconocida en el canonical set.
-            </div>
-          `;
+          res.innerHTML = '<div class="bg-gray-500/10 border border-gray-500/30 text-gray-300 p-4 rounded-xl">Cadena no reconocida en el canonical set</div>';
         }
       } catch (e) {
-        resultDiv.innerHTML = `<div class="text-red-400 text-xs font-monte">Error de conexion al gateway.</div>`;
+        res.innerHTML = '<div class="bg-red-500/10 text-red-300 p-4 rounded-xl">Error verificando dirección</div>';
       }
     }
 
-    // ============ UTILS ============
-    function copiarDir(dir) {
-      navigator.clipboard.writeText(dir).then(() => {
-        const btn = event.target;
-        const orig = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-check mr-2"></i> ¡Copiado!';
-        setTimeout(() => btn.innerHTML = orig, 1500);
-      });
-    }
-
-    // ============ START ============
+    // ============ BOOT ============
     init();
   </script>
 </body>
