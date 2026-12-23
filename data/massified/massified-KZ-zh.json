@@ -12,7 +12,7 @@
     "native": "中文"
   },
   "total_variants": 18,
-  "generated_at": "2026-12-21T23:33:31.172748+00:00",
+  "generated_at": "2026-12-23T04:32:07.994125+00:00",
   "items": [
     {
       "id": "prod_00001",
@@ -40,7 +40,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00001-KZ-zh",
-      "massified_at": "2026-12-21T23:33:30.117970+00:00",
+      "massified_at": "2026-12-23T04:32:06.537032+00:00",
       "title_localized": "Masterclass de Cierre de Ventas",
       "description_localized": "Masterclass de Cierre de Ventas",
       "ai_generated_by": "fallback-estatico"
@@ -71,7 +71,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00002-KZ-zh",
-      "massified_at": "2026-12-21T23:33:30.214842+00:00",
+      "massified_at": "2026-12-23T04:32:06.624227+00:00",
       "title_localized": "Estrategias High Ticket",
       "description_localized": "Estrategias High Ticket",
       "ai_generated_by": "fallback-estatico"
@@ -102,7 +102,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00003-KZ-zh",
-      "massified_at": "2026-12-21T23:33:30.343014+00:00",
+      "massified_at": "2026-12-23T04:32:06.712149+00:00",
       "title_localized": "Psicología del Comprador",
       "description_localized": "Psicología del Comprador",
       "ai_generated_by": "fallback-estatico"
@@ -133,7 +133,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00004-KZ-zh",
-      "massified_at": "2026-12-21T23:33:30.463222+00:00",
+      "massified_at": "2026-12-23T04:32:06.808123+00:00",
       "title_localized": "Llamadas de Ventas Perfectas",
       "description_localized": "Llamadas de Ventas Perfectas",
       "ai_generated_by": "fallback-estatico"
@@ -164,7 +164,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00005-KZ-zh",
-      "massified_at": "2026-12-21T23:33:30.617007+00:00",
+      "massified_at": "2026-12-23T04:32:06.891003+00:00",
       "title_localized": "Scripts de Ventas Millonarios",
       "description_localized": "Scripts de Ventas Millonarios",
       "ai_generated_by": "fallback-estatico"
@@ -195,7 +195,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00006-KZ-zh",
-      "massified_at": "2026-12-21T23:33:30.662581+00:00",
+      "massified_at": "2026-12-23T04:32:07.040811+00:00",
       "title_localized": "Manejo de Objeciones",
       "description_localized": "Manejo de Objeciones",
       "ai_generated_by": "fallback-estatico"
@@ -226,7 +226,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00007-KZ-zh",
-      "massified_at": "2026-12-21T23:33:30.723869+00:00",
+      "massified_at": "2026-12-23T04:32:07.124182+00:00",
       "title_localized": "Prospección Avanzada",
       "description_localized": "Prospección Avanzada",
       "ai_generated_by": "fallback-estatico"
@@ -257,7 +257,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00008-KZ-zh",
-      "massified_at": "2026-12-21T23:33:30.765631+00:00",
+      "massified_at": "2026-12-23T04:32:07.220103+00:00",
       "title_localized": "Negociación de Alto Nivel",
       "description_localized": "Negociación de Alto Nivel",
       "ai_generated_by": "fallback-estatico"
@@ -288,7 +288,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00009-KZ-zh",
-      "massified_at": "2026-12-21T23:33:30.799835+00:00",
+      "massified_at": "2026-12-23T04:32:07.297260+00:00",
       "title_localized": "Embudo de Ventas Premium",
       "description_localized": "Embudo de Ventas Premium",
       "ai_generated_by": "fallback-estatico"
@@ -319,7 +319,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00010-KZ-zh",
-      "massified_at": "2026-12-21T23:33:30.855405+00:00",
+      "massified_at": "2026-12-23T04:32:07.369447+00:00",
       "title_localized": "Follow-up que Convierte",
       "description_localized": "Follow-up que Convierte",
       "ai_generated_by": "fallback-estatico"
@@ -350,7 +350,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00011-KZ-zh",
-      "massified_at": "2026-12-21T23:33:30.908107+00:00",
+      "massified_at": "2026-12-23T04:32:07.447242+00:00",
       "title_localized": "Masterclass de Cierre de Ventas Vol. 2",
       "description_localized": "Masterclass de Cierre de Ventas Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -381,7 +381,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00012-KZ-zh",
-      "massified_at": "2026-12-21T23:33:30.945690+00:00",
+      "massified_at": "2026-12-23T04:32:07.519235+00:00",
       "title_localized": "Estrategias High Ticket Vol. 2",
       "description_localized": "Estrategias High Ticket Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -412,7 +412,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00013-KZ-zh",
-      "massified_at": "2026-12-21T23:33:30.984066+00:00",
+      "massified_at": "2026-12-23T04:32:07.597261+00:00",
       "title_localized": "Psicología del Comprador Vol. 2",
       "description_localized": "Psicología del Comprador Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -443,7 +443,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00014-KZ-zh",
-      "massified_at": "2026-12-21T23:33:31.009143+00:00",
+      "massified_at": "2026-12-23T04:32:07.659467+00:00",
       "title_localized": "Llamadas de Ventas Perfectas Vol. 2",
       "description_localized": "Llamadas de Ventas Perfectas Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -474,7 +474,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00015-KZ-zh",
-      "massified_at": "2026-12-21T23:33:31.047446+00:00",
+      "massified_at": "2026-12-23T04:32:07.728733+00:00",
       "title_localized": "Scripts de Ventas Millonarios Vol. 2",
       "description_localized": "Scripts de Ventas Millonarios Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -505,7 +505,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00016-KZ-zh",
-      "massified_at": "2026-12-21T23:33:31.075518+00:00",
+      "massified_at": "2026-12-23T04:32:07.786901+00:00",
       "title_localized": "Manejo de Objeciones Vol. 2",
       "description_localized": "Manejo de Objeciones Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -536,7 +536,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00017-KZ-zh",
-      "massified_at": "2026-12-21T23:33:31.105492+00:00",
+      "massified_at": "2026-12-23T04:32:07.873676+00:00",
       "title_localized": "Prospección Avanzada Vol. 2",
       "description_localized": "Prospección Avanzada Vol. 2",
       "ai_generated_by": "fallback-estatico"
@@ -567,7 +567,7 @@
       "currency_symbol": "₸",
       "price_local": 6.99,
       "massified_id": "prod_00018-KZ-zh",
-      "massified_at": "2026-12-21T23:33:31.143237+00:00",
+      "massified_at": "2026-12-23T04:32:07.921696+00:00",
       "title_localized": "Negociación de Alto Nivel Vol. 2",
       "description_localized": "Negociación de Alto Nivel Vol. 2",
       "ai_generated_by": "fallback-estatico"
