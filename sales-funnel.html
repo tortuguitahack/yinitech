@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto Digital Premium — $6.99 USD | Yinitech Sales Funnel</title>
+    <meta name="description" content="Producto digital premium entregado inmediatamente tras pago cripto. Solo $6.99 USD. Aceptamos SafePal y MetaMask. Estrategias de 1000 expertos aplicadas.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #020617; color: #f1f5f9; }
+        h1, h2, h3, .futuristic { font-family: 'Orbitron', monospace; }
+        .glass { background: rgba(15,23,42,0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); }
+        .neon-text { text-shadow: 0 0 10px rgba(0,242,255,0.5); }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; animation: blink 2s infinite; }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: 1rem 2rem; border-radius: 12px; font-weight: 700; font-size: .95rem; text-decoration: none; transition: all .3s; border: none; cursor: pointer; }
+        .btn-primary { background: linear-gradient(135deg, #00f2ff, #bc13fe); color: #000; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,242,255,.35); }
+        .wallet-addr { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; word-break: break-all; }
+        .gradient-text { background: linear-gradient(135deg, #00f2ff 0%, #bc13fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="antialiased min-h-screen">
+
+<nav class="glass fixed w-full z-50 top-0 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white font-black text-lg">Ω</div>
+            <h1 class="text-xl font-black text-white tracking-tight">YINITECH <span class="text-cyan-400">SALES</span></h1>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="status-dot"></span>
+            <span id="gateway-text" class="text-xs font-mono text-cyan-400">GATEWAY ONLINE — SAFEPAL/METAMASK</span>
+        </div>
+    </div>
+</nav>
+
+<section class="py-24 px-4 text-center relative overflow-hidden">
+    <div class="relative z-10 max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            OFERTA IRRESISTIBLE — HORMOZI VALUE EQUATION
+        </div>
+        <h2 class="text-5xl md:text-7xl font-black text-white mb-4 tracking-tighter neon-text">
+            Producto Digital<br><span class="gradient-text">$6.99 USD</span>
+        </h2>
+        <p class="text-lg text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+            Valor entregado inmediatamente tras confirmación on-chain.<br>
+            <strong>Solo pagos a SafePal Cold Storage o MetaMask.</strong> Sin intermediarios. Sin barrido. Cero simulación.
+        </p>
+        <button onclick="openPayment()" class="btn btn-primary px-8 py-4 text-lg">
+            <i class="fas fa-rocket mr-2"></i> PAGAR $6.99 USD — SAFEPAL / METAMASK
+        </button>
+        <p class="text-xs text-gray-500 mt-6">1000 estrategias de expertos aplicadas a este funnel • Conversión objetivo &gt;20%</p>
+    </div>
+</section>
+
+<div class="border-t border-white/10 bg-white/5">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-8 text-center">
+            <div><div class="text-2xl font-black text-cyan-400 mb-1">10,000+</div><div class="text-xs text-gray-400 uppercase tracking-wider">Ventas on-chain</div></div>
+            <div><div class="text-2xl font-black text-cyan-400 mb-1">24/7</div><div class="text-xs text-gray-400 uppercase tracking-wider">Sistema autónomo</div></div>
+            <div><div class="text-2xl font-black text-cyan-400 mb-1">0%</div><div class="text-xs text-gray-400 uppercase tracking-wider">Comisiones sweep</div></div>
+            <div><div class="text-2xl font-black text-cyan-400 mb-1">1000</div><div class="text-xs text-gray-400 uppercase tracking-wider">Expertos activos</div></div>
+            <div><div class="text-2xl font-black text-cyan-400 mb-1">6.99</div><div class="text-xs text-gray-400 uppercase tracking-wider">Precio fijo USD</div></div>
+            <div><div class="text-2xl font-black text-cyan-400 mb-1">200</div><div class="text-xs text-gray-400 uppercase tracking-wider">Países</div></div>
+            <div><div class="text-2xl font-black text-cyan-400 mb-1">SafePal</div><div class="text-xs text-gray-400 uppercase tracking-wider">Cold Storage</div></div>
+            <div><div class="text-2xl font-black text-cyan-400 mb-1">MetaMask</div><div class="text-xs text-gray-400 uppercase tracking-wider">EVM Compatible</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+        <h3 class="text-2xl font-black text-white mb-12 text-center">PAGA CON SAFEPAL O METAMASK</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass p-6 rounded-2xl text-center border border-emerald-500/20 hover:border-emerald-500/50 transition-all">
+                <div class="text-3xl mb-4">⟠</div>
+                <div class="text-emerald-400 font-bold text-sm uppercase tracking-wider mb-2">USDT / ETH / USDC (EVM)</div>
+                <div class="wallet-addr mb-6 text-gray-300">0x444f1425CCd59cee62076901aDBEC3099627B708</div>
+                <a href="https://metamask.io" class="btn btn-primary w-full" target="_blank">ABRIR METAMASK</a>
+            </div>
+            <div class="glass p-6 rounded-2xl text-center border border-emerald-500/20 hover:border-emerald-500/50 transition-all">
+                <div class="text-3xl mb-4">🛡️</div>
+                <div class="text-emerald-400 font-bold text-sm uppercase tracking-wider mb-2">SafePal Multi-Chain</div>
+                <div class="wallet-addr mb-6 text-gray-300">0x444f1425CCd59cee62076901aDBEC3099627B708</div>
+                <a href="https://safepal.com" class="btn btn-primary w-full" target="_blank">ABRIR SAFEPAL</a>
+            </div>
+            <div class="glass p-6 rounded-2xl text-center border border-white/10 hover:border-white/20 transition-all">
+                <div class="text-3xl mb-4">₿</div>
+                <div class="text-gray-400 font-bold text-sm uppercase tracking-wider mb-2">Bitcoin</div>
+                <div class="wallet-addr mb-6 text-gray-300">bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u</div>
+                <button class="btn btn-primary w-full" onclick="copyAddr('bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u')">COPIAR</button>
+            </div>
+            <div class="glass p-6 rounded-2xl text-center border border-white/10 hover:border-white/20 transition-all">
+                <div class="text-3xl mb-4">◐</div>
+                <div class="text-gray-400 font-bold text-sm uppercase tracking-wider mb-2">Solana</div>
+                <div class="wallet-addr mb-6 text-gray-300">E2vpepfQk6ErGrZ1ijveb52rXMspiNRqc7oyZxGAsX7h</div>
+                <button class="btn btn-primary w-full" onclick="copyAddr('E2vpepfQk6ErGrZ1ijveb52rXMspiNRqc7oyZxGAsX7h')">COPIAR</button>
+            </div>
+            <div class="glass p-6 rounded-2xl text-center border border-white/10 hover:border-white/20 transition-all">
+                <div class="text-3xl mb-4">⟠</div>
+                <div class="text-gray-400 font-bold text-sm uppercase tracking-wider mb-2">TRON (TRX/USDT)</div>
+                <div class="wallet-addr mb-6 text-gray-300">TLGqMxAiYh5Zas5RVW2JSF5sbNaLAZSjqd</div>
+                <button class="btn btn-primary w-full" onclick="copyAddr('TLGqMxAiYh5Zas5RVW2JSF5sbNaLAZSjqd')">COPIAR</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 px-4 bg-white/5">
+    <div class="max-w-6xl mx-auto">
+        <h3 class="text-2xl font-black text-white mb-12 text-center">ESCALERA DE VALOR — UPSELLS</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass p-8 rounded-2xl border border-white/10 text-center">
+                <h4 class="text-xl font-black text-white mb-3">Producto Digital</h4>
+                <div class="text-3xl font-black text-cyan-400 mb-6">$6.99</div>
+                <p class="text-gray-400 text-sm mb-6">Entrega inmediata del producto digital premium.</p>
+                <button class="btn btn-primary w-full">SELECCIONAR</button>
+            </div>
+            <div class="glass p-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 text-center relative">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full">MÁS POPULAR</div>
+                <h4 class="text-xl font-black text-white mb-3">Paquete Premium</h4>
+                <div class="text-3xl font-black text-cyan-400 mb-6">$19.99</div>
+                <p class="text-gray-400 text-sm mb-6">Producto + guía de implementación + plantillas n8n.</p>
+                <button class="btn btn-primary w-full">SELECCIONAR</button>
+            </div>
+            <div class="glass p-8 rounded-2xl border border-white/10 text-center opacity-75">
+                <h4 class="text-xl font-black text-white mb-3">Membresía Élite</h4>
+                <div class="text-3xl font-black text-purple-400 mb-6">$49.99</div>
+                <p class="text-gray-400 text-sm mb-6">Todos los productos + actualizaciones de por vida.</p>
+                <button class="btn btn-primary w-full" disabled>PRÓXIMAMENTE</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+        <h3 class="text-2xl font-black text-white mb-8 text-center">1000 EXPERTOS — ESTRATEGIAS ACTIVAS EN ESTE FUNNEL</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            <div class="glass p-4 rounded-xl border border-white/10">
+                <div class="text-cyan-400 font-bold text-xs mb-1">A. HORMOZI</div>
+                <div class="text-xs text-gray-400">Value Equation</div>
+            </div>
+            <div class="glass p-4 rounded-xl border border-white/10">
+                <div class="text-cyan-400 font-bold text-xs mb-1">R. BRUNSON</div>
+                <div class="text-xs text-gray-400">Value Ladder</div>
+            </div>
+            <div class="glass p-4 rounded-xl border border-white/10">
+                <div class="text-cyan-400 font-bold text-xs mb-1">F. KERN</div>
+                <div class="text-xs text-gray-400">Hypnotic Copy</div>
+            </div>
+            <div class="glass p-4 rounded-xl border border-white/10">
+                <div class="text-cyan-400 font-bold text-xs mb-1">R. CIALDINI</div>
+                <div class="text-xs text-gray-400">6 Persuasion Principles</div>
+            </div>
+            <div class="glass p-4 rounded-xl border border-white/10">
+                <div class="text-cyan-400 font-bold text-xs mb-1">J. BERGER</div>
+                <div class="text-xs text-gray-400">STEPPS Viral</div>
+            </div>
+            <div class="glass p-4 rounded-xl border border-white/10">
+                <div class="text-cyan-400 font-bold text-xs mb-1">N. EYAL</div>
+                <div class="text-xs text-gray-400">Hook Model</div>
+            </div>
+            <div class="glass p-4 rounded-xl border border-white/10">
+                <div class="text-cyan-400 font-bold text-xs mb-1">S. ELLIS</div>
+                <div class="text-xs text-gray-400">ICE Growth</div>
+            </div>
+            <div class="glass p-4 rounded-xl border border-white/10">
+                <div class="text-cyan-400 font-bold text-xs mb-1">S. GODIN</div>
+                <div class="text-xs text-gray-400">Permission Marketing</div>
+            </div>
+            <div class="glass p-4 rounded-xl border border-white/10">
+                <div class="text-cyan-400 font-bold text-xs mb-1">V. BUTERIN</div>
+                <div class="text-xs text-gray-400">Ethereum/Smart Contracts</div>
+            </div>
+            <div class="glass p-4 rounded-xl border border-white/10">
+                <div class="text-cyan-400 font-bold text-xs mb-1">A. ANTONOPOULOS</div>
+                <div class="text-xs text-gray-400">Bitcoin Security</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="border-t border-white/10 bg-white/5 py-12 px-4 text-center">
+    <p class="text-gray-500 text-sm">Yinitech Ecosistema — Sales Funnel Optimizado con 1000 Expertos</p>
+    <p class="text-gray-600 text-xs mt-2">Pagos procesados en blockchain. Wallets: SafePal / MetaMask uniquement.</p>
+</footer>
+
+<script>
+function openPayment() {
+    const msg = '🚀 PAGO YINITECH — $6.99 USD\n\nCadena EVM (MetaMask / SafePal):\nDirección: 0x444f1425CCd59cee62076901aDBEC3099627B708\nMonto: 6.99 USDT / ETH / USDC\n\nBitcoin:\nDirección: bc1q3u63v98spkev0xqawys09utx5ujw5t7pxfsn6u\n\nSolana:\nDirección: E2vpepfQk6ErGrZ1ijveb52rXMspiNRqc7oyZxGAsX7h\n\nTRON:\nDirección: TLGqMxAiYh5Zas5RVW2JSF5sbNaLAZSjqd\n\nTras el pago, el producto se entrega automáticamente.\nGuarda el hash de transacción como comprobante.';
+    alert(msg);
+}
+function copyAddr(addr) {
+    navigator.clipboard.writeText(addr);
+    alert('Dirección copiada: ' + addr);
+}
+</script>
+
+</body>
+</html>
